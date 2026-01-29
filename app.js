@@ -61,7 +61,7 @@ async function submitForm(event) {
   };
   
   try {
-    const response = await fetch('https://https://marketing.cucina656.workers.dev//submit-form', {
+    const response = await fetch('https://marketing.cucina656.workers.dev//submit-form', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -370,4 +370,5 @@ document.addEventListener('DOMContentLoaded', function() {
       e.preventDefault();
     }
   }, { passive: false });
+
 });
