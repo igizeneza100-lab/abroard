@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TO Abroad - Your Journey Abroad Starts Here</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌍</text></svg">
+    
+    <!-- MODERN FONT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- BOOTSTRAP -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- CUSTOM CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- FIXED NAVBAR -->
+    <header id="mainHeader">
+        <div class="nav-container">
+            <div class="nav">
+                <!-- HAMBURGER MENU (MOBILE) -->
+                <button class="menu-toggle" onclick="toggleMobileMenu()">☰</button>
+
+                <!-- LOGO -->
+                <div class="logo">
+                    <img src="https://pub-fac3fb20828a40ab9c230b96116b9481.r2.dev/logo.png" alt="TO Abroad">
+                </div>
+
+                <!-- DESKTOP NAV LINKS -->
+                <nav class="nav-links">
+                    <a href="#home" class="nav-link active" data-section="home">Home</a>
+                    <a href="#how-it-works" class="nav-link" data-section="how-it-works">How It Works</a>
+                    <a href="#services" class="nav-link" data-section="services">Services</a>
+                    <a href="#opportunities" class="nav-link" data-section="opportunities">Opportunities</a>
+                    <a href="#about" class="nav-link" data-section="about">About</a>
+                    <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+
+                    <div class="language-switcher">
+                        <a href="?lang=en" class="lang-btn active">EN</a>
+                        <a href="?lang=fr" class="lang-btn">FR</a>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- MOBILE NAVIGATION PANEL -->
+    <div class="mobile-overlay" id="mobileOverlay" onclick="closeMobileMenu()"></div>
+    <div class="mobile-nav-panel" id="mobileNavPanel">
+        <button class="mobile-close" onclick="closeMobileMenu()">×</button>
+        
+        <nav class="mobile-nav-links">
+            <a href="#home" class="mobile-nav-link active" data-section="home" onclick="closeMobileMenu(); showSection('home'); return false;">Home</a>
+            <a href="#how-it-works" class="mobile-nav-link" data-section="how-it-works" onclick="closeMobileMenu(); showSection('how-it-works'); return false;">How It Works</a>
+            <a href="#services" class="mobile-nav-link" data-section="services" onclick="closeMobileMenu(); showSection('services'); return false;">Services</a>
+            <a href="#opportunities" class="mobile-nav-link" data-section="opportunities" onclick="closeMobileMenu(); showSection('opportunities'); return false;">Opportunities</a>
+            <a href="#about" class="mobile-nav-link" data-section="about" onclick="closeMobileMenu(); showSection('about'); return false;">About</a>
+            <a href="#contact" class="mobile-nav-link" data-section="contact" onclick="closeMobileMenu(); showSection('contact'); return false;">Contact</a>
+            
+            <div class="mobile-language-switcher">
+                <a href="?lang=en" class="lang-btn active" onclick="closeMobileMenu()">EN</a>
+                <a href="?lang=fr" class="lang-btn" onclick="closeMobileMenu()">FR</a>
+            </div>
+        </nav>
+    </div>
+
+    <!-- MAIN CONTENT AREA -->
+    <main id="mainContent">
+        <!-- HOME SECTION (Default visible) -->
+        <section id="home" class="section hero-section">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-subtitle" id="dynamicSubtitle">YOUR JOURNEY ABROAD STARTS HERE</div>
+                    <h1 class="hero-title">Your Journey Abroad Starts Here</h1>
+                    <p class="hero-description">TO Abroad guides you abroad with honesty, structure, and confidence—no confusion, no guesswork.</p>
+                    <div class="hero-btns">
+                        <button onclick="openWhatsApp()" class="btn-primary-hero">
+                            Talk to an Expert
+                        </button>
+                        <button class="btn-secondary-hero" data-bs-toggle="modal" data-bs-target="#consultationModal">
+                            Book a Consultation
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- JOURNEY TEXT SECTION -->
+        <section class="section">
+            <div class="container">
+                <div class="journey-text-card">
+                    Moving abroad can feel overwhelming with too many options, unclear requirements, and conflicting information.
+                    At TO Abroad, we guide you through your journey step by step.
+                    We start by understanding your goals, assess what is realistic for you, and help you move forward with clarity and confidence.
+
+                    • Study abroad pathways (Bachelor's, Master's, Postgraduate)
+                    • Work and career exposure pathways (internships, training, early career routes)
+                    • Visits and short-term mobility
+                    • Long-term relocation planning
+                </div>
+            </div>
+        </section>
+
+        <!-- DESTINATIONS -->
+        <section class="section destinations">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Opportunities aren't limited to one country.</h2>
+                    <p>We do not focus on selling a single destination. Instead, we guide you toward countries and regions where your profile fits best.</p>
+                </div>
+                
+                <div class="marquee-container">
+                    <div class="marquee-track" id="marqueeTrack">
+                        <div class="dest-card"><img src="https://pub-fac3fb20828a40ab9c230b96116b9481.r2.dev/Italy.jpg" alt="Italy"><h4>Italy</h4></div>
+                        <div class="dest-card"><img src="https://pub-fac3fb20828a40ab9c230b96116b9481.r2.dev/Germany.jpg" alt="Germany"><h4>Germany</h4></div>
+                        <div class="dest-card"><img src="https://pub-fac3fb20828a40ab9c230b96116b9481.r2.dev/France.jpg" alt="France"><h4>France</h4></div>
+                        <div class="dest-card"><img src="https://pub-fac3fb20828a40ab9c230b96116b9481.r2.dev/Switzerland.jpg" alt="Switzerland"><h4>Switzerland</h4></div>
+                        <div class="dest-card"><img src="https://pub-fac3fb20828a40ab9c230b96116b9481.r2.dev/UK.jpg" alt="United Kingdom"><h4>United Kingdom</h4></div>
+                        <div class="dest-card"><img src="https://pub-fac3fb20828a40ab9c230b96116b9481.r2.dev/Netherlands.jpg" alt="Netherlands"><h4>Netherlands</h4></div>
+                        <div class="dest-card"><img src="https://pub-fac3fb20828a40ab9c230b96116b9481.r2.dev/Spain.jpg" alt="Spain"><h4>Spain</h4></div>
+                        <div class="dest-card"><img src="https://pub-fac3fb20828a40ab9c230b96116b9481.r2.dev/Portugal.jpg" alt="Portugal"><h4>Portugal</h4></div>
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <button onclick="openWhatsAppChannel()" class="destination-link">Explore one of the destinations →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS SECTION -->
+        <section class="testimonials-section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Success Stories</h2>
+                    <p>Hear from individuals who achieved their dreams abroad with our guidance</p>
+                </div>
+                
+                <div id="testimonialsContainer" class="row">
+                    <!-- Testimonials will be loaded here -->
+                    <div class="col-md-4 mb-4">
+                        <div class="testimonial-card">
+                            <div class="testimonial-text">TO Abroad helped me navigate the complex visa process for studying in Germany. Their guidance was precise and their support was continuous throughout my journey.</div>
+                            <div class="testimonial-author">
+                                <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Marie K.">
+                                <div class="author-info">
+                                    <h4>Marie K.</h4>
+                                    <p>Student in Berlin</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="testimonial-card">
+                            <div class="testimonial-text">Moving to Switzerland for work seemed impossible until I connected with TO Abroad. They provided realistic options and step-by-step guidance that made my relocation smooth.</div>
+                            <div class="testimonial-author">
+                                <img src="https://randomuser.me/api/portraits/men/54.jpg" alt="David L.">
+                                <div class="author-info">
+                                    <h4>David L.</h4>
+                                    <p>Software Engineer in Zurich</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="testimonial-card">
+                            <div class="testimonial-text">As a family looking to relocate, we needed comprehensive support. TO Abroad not only helped with visas but also connected us with local resources. Highly recommended!</div>
+                            <div class="testimonial-author">
+                                <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Sarah M.">
+                                <div class="author-info">
+                                    <h4>Sarah M.</h4>
+                                    <p>Relocated to France</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHY TO ABROAD -->
+        <section class="section">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Why Choose TO Abroad</h2>
+                </div>
+                
+                <div class="why-grid">
+                    <div class="why-item">
+                        <h3>Honest and realistic guidance</h3>
+                        <p>No false promises — we focus on what's truly achievable for your situation.</p>
+                    </div>
+                    <div class="why-item">
+                        <h3>Structured processes</h3>
+                        <p>Clear communication and organized steps throughout your journey.</p>
+                    </div>
+                    <div class="why-item">
+                        <h3>Continuous support</h3>
+                        <p>Guidance before and after you move abroad, adapting to your needs.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FINAL CTA -->
+        <section class="section">
+            <div class="container">
+                <div class="cta-section">
+                    <h2>Let's Talk About Your Journey Abroad</h2>
+                    <div class="cta-btns">
+                        <button onclick="openWhatsApp()" class="cta-btn">Start a Conversation</button>
+                        <button class="cta-btn cta-btn-outline" data-bs-toggle="modal" data-bs-target="#consultationModal">
+                            Book a Consultation
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- OTHER SECTIONS (Hidden by default) -->
+        <div id="pageSections">
+            <!-- How It Works Section -->
+            <section id="how-it-works-section" class="section" style="display: none;">
+                <div class="container">
+                    <div class="journey-text-card">
+                        <h2>How It Works</h2>
+                        <p>Moving abroad isn't one straight path — and it shouldn't be treated like one.</p>
+                        <p>At TO Abroad, we focus on your goal, not a fixed process.</p>
+                        <p>We review your profile, explain what's realistic, and guide only the steps that apply to you.</p>
+                        
+                        <div style="text-align: center; margin: 40px 0;">
+                            <div style="display: inline-block; text-align: left;">
+                                <div style="margin: 20px 0;">
+                                    <strong>Your Plan</strong><br>
+                                    <div style="width: 100px; height: 100px; margin: 10px auto; background: #e6f0ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #0066cc; font-size: 24px;">🎯</div>
+                                </div>
+                                <div style="margin: 20px 0; text-align: center;">↓</div>
+                                <div style="margin: 20px 0;">
+                                    <strong>Profile Review</strong><br>
+                                    <div style="width: 100px; height: 100px; margin: 10px auto; background: #e6f0ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #0066cc; font-size: 24px;">📋</div>
+                                </div>
+                                <div style="margin: 20px 0; text-align: center;">↓</div>
+                                <div style="margin: 20px 0;">
+                                    <strong>Relevant Steps Only</strong><br>
+                                    <div style="width: 100px; height: 100px; margin: 10px auto; background: #e6f0ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #0066cc; font-size: 24px;">⚡</div>
+                                </div>
+                                <div style="margin: 20px 0; text-align: center;">↓</div>
+                                <div style="margin: 20px 0;">
+                                    <strong>Visa (if required)</strong><br>
+                                    <div style="width: 100px; height: 100px; margin: 10px auto; background: #e6f0ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #0066cc; font-size: 24px;">📄</div>
+                                </div>
+                                <div style="margin: 20px 0; text-align: center;">↓</div>
+                                <div style="margin: 20px 0;">
+                                    <strong>Arrival Support (if applicable)</strong><br>
+                                    <div style="width: 100px; height: 100px; margin: 10px auto; background: #e6f0ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #0066cc; font-size: 24px;">🤝</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <p style="font-style: italic; color: #888;">Note: Steps may change depending on your destination and purpose.</p>
+                        
+                        <p><strong>No pressure. No confusion. Just clear direction.</strong></p>
+                        <p>Whether you want to study, work, visit, or relocate, we help you:</p>
+                        <ul>
+                            <li>Understand your real options</li>
+                            <li>Prepare the right documents and applications (if needed)</li>
+                            <li>Navigate visa requirements clearly</li>
+                            <li>Feel supported before and after arrival</li>
+                        </ul>
+                        
+                        <p>There's no single path that fits everyone.<br>There is a path that fits you.</p>
+                        
+                        <div style="text-align: center; margin-top: 40px;">
+                            <button onclick="openWhatsApp()" class="btn-primary-hero" style="margin: 10px;">Talk to an Expert</button>
+                            <button class="btn-secondary-hero" data-bs-toggle="modal" data-bs-target="#consultationModal" style="margin: 10px;">Book a Consultation</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Services Section -->
+            <section id="services-section" class="section" style="display: none;">
+                <div class="container">
+                    <div class="journey-text-card">
+                        <h2>Our Services</h2>
+                        <p>Moving abroad isn't about buying a service — it's about getting the right guidance at the right time.</p>
+                        <p>At TO Abroad, our support adapts to your goals, background, and destination. Whether you're just exploring or ready to move forward, we guide you with clarity and structure.</p>
+                        
+                        <hr style="margin: 40px 0; border: 1px solid #e0e0e0;">
+                        
+                        <h3>What We Support You With</h3>
+                        
+                        <h4>📚 Study Abroad Guidance</h4>
+                        <p>Program and university direction, application guidance, document preparation, English-taught pathways, and funding guidance where applicable.</p>
+                        
+                        <h4>💼 Work, Training & Exposure Pathways</h4>
+                        <p>Guidance on suitable work or training options, eligibility, applications, and step-by-step process support.</p>
+                        
+                        <h4>🛂 Visa & Relocation Guidance</h4>
+                        <p>Clear explanation of visa requirements, document guidance, appointment preparation, and pre-departure support.</p>
+                        
+                        <h4>💰 Scholarships & Funding Guidance</h4>
+                        <p>Support in understanding options, eligibility, application preparation, and timelines.</p>
+                        
+                        <h4>🏠 Arrival & First-Step Support</h4>
+                        <p>Guidance on health insurance, residence permits, and first-month orientation.</p>
+                        
+                        <hr style="margin: 40px 0; border: 1px solid #e0e0e0;">
+                        
+                        <h3>Support That Adapts to You</h3>
+                        <p>You may need one service or several.<br>You may join the journey at different stages.<br>We guide you through what applies to your situation — clearly and professionally.</p>
+                        
+                        <hr style="margin: 40px 0; border: 1px solid #e0e0e0;">
+                        
+                        <h3>Not Sure Where to Start?</h3>
+                        <p>That's completely normal.<br>Let's talk about your goal and identify the right next steps together.</p>
+                        
+                        <div style="text-align: center; margin-top: 40px;">
+                            <button onclick="openWhatsApp()" class="btn-primary-hero" style="margin: 10px;">Talk to an Expert</button>
+                            <button class="btn-secondary-hero" data-bs-toggle="modal" data-bs-target="#consultationModal" style="margin: 10px;">Book a Consultation</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Opportunities Section -->
+            <section id="opportunities-section" class="section" style="display: none;">
+                <div class="container">
+                    <div class="journey-text-card">
+                        <h2>Opportunities</h2>
+                        <h3>Pathways to Move, Explore, and Relocate</h3>
+                        <p>Opportunity abroad isn't limited to one country or one method.<br>There are many ways to move, explore, and position yourself internationally — and the right path depends on where you are now and what you're aiming for.<br>This page is about opening perspectives, not pushing destinations.</p>
+                        
+                        <hr style="margin: 40px 0; border: 1px solid #e0e0e0;">
+                        
+                        <h3>What Opportunity Abroad Means</h3>
+                        <p>Opportunity doesn't always mean studying or working right away.<br>It can mean:</p>
+                        <ul>
+                            <li>Relocating through education</li>
+                            <li>Exploring through short-term programs or visits</li>
+                            <li>Gaining exposure through training or fellowships</li>
+                            <li>Positioning yourself for long-term opportunities</li>
+                        </ul>
+                        <p>There's no single route. The best option is the one that fits your situation.</p>
+                        
+                        <hr style="margin: 40px 0; border: 1px solid #e0e0e0;">
+                        
+                        <h3>Types of Opportunities</h3>
+                        
+                        <h4>🎓 Education-Based Pathways</h4>
+                        <p>Academic programs that allow relocation through structured learning and often lead to long-term experience.</p>
+                        
+                        <h4>🎯 Training & Exposure Pathways</h4>
+                        <p>Skill-based or professional programs designed to build experience and open future opportunities.</p>
+                        
+                        <h4>✈️ Visit & Short-Term Pathways</h4>
+                        <p>Options that allow exploration, orientation, or short programs before making long-term decisions.</p>
+                        
+                        <h4>💰 Funded & Supported Pathways</h4>
+                        <p>Opportunities that include financial support through institutions, programs, or partnerships.</p>
+                        
+                        <hr style="margin: 40px 0; border: 1px solid #e0e0e0;">
+                        
+                        <h3>Regions Where Opportunities Commonly Exist</h3>
+                        
+                        <h4>🌍 Europe</h4>
+                        <p>Structured systems supporting education, training, visits, and long-term mobility.</p>
+                        
+                        <h4>🌏 Asia</h4>
+                        <p>Academic and training opportunities offering strong exposure and international experience.</p>
+                        
+                        <h4>🌍 Middle East</h4>
+                        <p>Visit, work-related, and exposure-based pathways in selected sectors.</p>
+                        
+                        <h4>🌍 Africa</h4>
+                        <p>Regional programs, fellowships, and mobility opportunities across multiple countries.</p>
+                        
+                        <h4>🌎 North America</h4>
+                        <p>Selective pathways that may exist depending on profile, timing, and preparation.</p>
+                        
+                        <hr style="margin: 40px 0; border: 1px solid #e0e0e0;">
+                        
+                        <h3>Why Preparation Matters</h3>
+                        <p>Opportunities rarely appear fully formed.<br>They're accessed through clarity, preparation, and correct positioning.<br>We help you:</p>
+                        <ul>
+                            <li>Identify pathways that match your goal</li>
+                            <li>Prepare documents and profiles correctly</li>
+                            <li>Plan the right sequence of steps</li>
+                            <li>Avoid common mistakes</li>
+                        </ul>
+                        <p>Whether your aim is to study, visit, train, or relocate long-term, preparation makes the difference.</p>
+                        
+                        <div style="text-align: center; margin: 30px 0;">
+                            <button onclick="openWhatsApp()" class="btn-primary-hero">Talk to an Expert</button>
+                        </div>
+                        
+                        <hr style="margin: 40px 0; border: 1px solid #e0e0e0;">
+                        
+                        <h3>Our Role</h3>
+                        <p>We don't push everyone toward the same destination or route.<br>Instead, we:</p>
+                        <ul>
+                            <li>Listen to your goal</li>
+                            <li>Explain available pathways</li>
+                            <li>Help you choose wisely</li>
+                            <li>Guide your preparation step by step</li>
+                        </ul>
+                        
+                        <hr style="margin: 40px 0; border: 1px solid #e0e0e0;">
+                        
+                        <h3>Not Sure Which Path Fits You?</h3>
+                        <p>You don't need to have everything figured out.<br>TO Abroad is here to guide you.<br>Start with a conversation.</p>
+                        
+                        <div style="text-align: center; margin-top: 40px;">
+                            <button onclick="openWhatsApp()" class="btn-primary-hero" style="margin: 10px;">Talk to an Expert</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Section -->
+            <section id="about-section" class="section" style="display: none;">
+                <div class="container">
+                    <div class="journey-text-card">
+                        <h2>About</h2>
+                        <p>Moving abroad is more than a decision — it's a life shift.<br>At TO Abroad, we help you navigate that shift with clarity, confidence, and calm. We're here to turn uncertainty into a clear path forward, without pressure or unrealistic promises.<br>We support people who want to move abroad by helping them understand the right pathways, prepare strategically, and make informed decisions — at the pace that fits them.</p>
+                        
+                        <hr style="margin: 40px 0; border: 1px solid #e0e0e0;">
+                        
+                        <h3>Our Philosophy</h3>
+                        <h4>Preparation Creates Opportunity</h4>
+                        <p>True mobility isn't about chasing a destination.<br>It's about building a strategy.<br>We believe the most powerful opportunities are created through preparation — understanding the process, knowing what's required, and acting at the right time.<br>When you're prepared, the possibilities become real.</p>
+                        
+                        <hr style="margin: 40px 0; border: 1px solid #e0e0e0;">
+                        
+                        <h3>Our Approach</h3>
+                        <p>We offer guidance, not shortcuts.<br>Every journey is unique. That's why our support adapts to your goals, background, and situation. Some people need full guidance from start to finish. Others need clarity at one specific stage.<br>Either way, our role is the same: to help you move forward with confidence.</p>
+                        
+                        <hr style="margin: 40px 0; border: 1px solid #e0e0e0;">
+                        
+                        <h3>Our Team</h3>
+                        
+                        <div style="display: flex; flex-wrap: wrap; gap: 40px; margin: 40px 0; justify-content: center;">
+                            <div style="text-align: center; max-width: 250px;">
+                                <div style="width: 180px; height: 180px; border-radius: 50%; background: #e6f0ff; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; color: #0066cc; font-size: 48px;">👨‍💼</div>
+                                <h4 style="margin: 10px 0 5px;">Sezerano Vainqueur</h4>
+                                <p style="color: #666; font-size: 0.9rem;">Founder & Lead Consultant</p>
+                                <p style="font-size: 0.95rem; line-height: 1.6;">With experience across multiple countries and educational systems, Sezerano brings practical insight into international mobility pathways.</p>
+                            </div>
+                            
+                            <div style="text-align: center; max-width: 250px;">
+                                <div style="width: 180px; height: 180px; border-radius: 50%; background: #e6f0ff; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; color: #0066cc; font-size: 48px;">👥</div>
+                                <h4 style="margin: 10px 0 5px;">Regional Consultants</h4>
+                                <p style="color: #666; font-size: 0.9rem;">Local Expertise Network</p>
+                                <p style="font-size: 0.95rem; line-height: 1.6;">Our network of trusted local consultants provides region-specific insight while maintaining consistent guidance standards.</p>
+                            </div>
+                        </div>
+                        
+                        <hr style="margin: 40px 0; border: 1px solid #e0e0e0;">
+                        
+                        <h3>Our Values</h3>
+                        <ul>
+                            <li><strong>Clarity over confusion:</strong> We explain processes in understandable terms</li>
+                            <li><strong>Realism over promises:</strong> We focus on what's genuinely achievable</li>
+                            <li><strong>Preparation over pressure:</strong> We help you get ready, not just decide</li>
+                            <li><strong>Support over sales:</strong> We're here to guide, not just to sell services</li>
+                        </ul>
+                        
+                        <div style="text-align: center; margin-top: 40px;">
+                            <button onclick="openWhatsApp()" class="btn-primary-hero" style="margin: 10px;">Talk to an Expert</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact-section" class="section" style="display: none;">
+                <div class="container">
+                    <div class="journey-text-card">
+                        <h2>Contact Us</h2>
+                        <p>Ready to start your journey abroad? We're here to help you every step of the way.</p>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin: 40px 0;">
+                            <div style="text-align: center;">
+                                <div style="width: 80px; height: 80px; background: #e6f0ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #0066cc; font-size: 32px; margin: 0 auto 20px;">📱</div>
+                                <h4 style="margin: 0 0 10px;">WhatsApp</h4>
+                                <p style="color: #666; margin: 0 0 15px;">Fastest way to reach us</p>
+                                <button onclick="openWhatsApp()" class="btn-primary-hero" style="margin: 0;">Message Us</button>
+                            </div>
+                            
+                            <div style="text-align: center;">
+                                <div style="width: 80px; height: 80px; background: #e6f0ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #0066cc; font-size: 32px; margin: 0 auto 20px;">📧</div>
+                                <h4 style="margin: 0 0 10px;">Email</h4>
+                                <p style="color: #666; margin: 0 0 15px;">info@toabroad.com</p>
+                                <a href="mailto:info@toabroad.com" class="btn-secondary-hero" style="display: inline-block;">Send Email</a>
+                            </div>
+                            
+                            <div style="text-align: center;">
+                                <div style="width: 80px; height: 80px; background: #e6f0ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #0066cc; font-size: 32px; margin: 0 auto 20px;">🗓️</div>
+                                <h4 style="margin: 0 0 10px;">Consultation</h4>
+                                <p style="color: #666; margin: 0 0 15px;">Book a personalized session</p>
+                                <button class="btn-primary-hero" data-bs-toggle="modal" data-bs-target="#consultationModal" style="margin: 0;">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- CONSULTATION FORM MODAL -->
+    <div class="modal fade" id="consultationModal" tabindex="-1" aria-labelledby="consultationModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="consultationModalLabel">Let's Talk About Your Plans</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p style="color: #666; margin-bottom: 25px;">You don't need to have everything figured out. Tell us what you're exploring.</p>
+                    
+                    <form id="consultationForm" onsubmit="submitForm(event)">
+                        <div class="mb-3">
+                            <label for="fullName" class="form-label">Full Name *</label>
+                            <input type="text" class="form-control" id="fullName" name="fullName" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email Address *</label>
+                            <input type="email" class="form-control" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">Phone / WhatsApp (optional)</label>
+                            <input type="tel" class="form-control" id="phone" name="phone">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="country" class="form-label">Country</label>
+                            <input type="text" class="form-control" id="country" name="country">
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label">What would you like to talk about?</label>
+                            <div class="row">
+                                <div class="col-6 mb-2">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="topics" value="Study abroad" id="topic0">
+                                        <label class="form-check-label" for="topic0">
+                                            Study abroad
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-6 mb-2">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="topics" value="Work / Training" id="topic1">
+                                        <label class="form-check-label" for="topic1">
+                                            Work / Training
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-6 mb-2">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="topics" value="Visit" id="topic2">
+                                        <label class="form-check-label" for="topic2">
+                                            Visit
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-6 mb-2">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="topics" value="Relocation" id="topic3">
+                                        <label class="form-check-label" for="topic3">
+                                            Relocation
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-6 mb-2">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="topics" value="General question" id="topic4">
+                                        <label class="form-check-label" for="topic4">
+                                            General question
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-6 mb-2">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="topics" value="Not sure yet" id="topic5">
+                                        <label class="form-check-label" for="topic5">
+                                            Not sure yet
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Message</label>
+                            <textarea class="form-control" id="message" name="message" rows="3"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-submit">
+                            Send Message
+                        </button>
+                        
+                        <p style="color: #666; font-size: 0.9rem; margin-top: 20px; text-align: center;">
+                            We'll review your message and get back to you as soon as possible.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="https://pub-fac3fb20828a40ab9c230b96116b9481.r2.dev/logo.png" alt="TO Abroad">
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home" onclick="showSection('home'); return false;">Home</a></li>
+                        <li><a href="#how-it-works" onclick="showSection('how-it-works'); return false;">How It Works</a></li>
+                        <li><a href="#services" onclick="showSection('services'); return false;">Services</a></li>
+                        <li><a href="#opportunities" onclick="showSection('opportunities'); return false;">Opportunities</a></li>
+                        <li><a href="#about" onclick="showSection('about'); return false;">About us</a></li>
+                        <li><a href="#contact" onclick="showSection('contact'); return false;">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="#" onclick="openWhatsApp()">WhatsApp: +39 350 998 54</a></li>
+                        <li><a href="mailto:info@toabroad.com">info@toabroad.com</a></li>
+                        <li><a href="#" data-bs-toggle="modal" data-bs-target="#consultationModal">Book a Consultation</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                © Copyright Reserved by TO Abroad
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
