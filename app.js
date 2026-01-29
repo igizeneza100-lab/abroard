@@ -61,7 +61,7 @@ async function submitForm(event) {
   };
   
   try {
-    const response = await fetch('https://marketing.cucina656.workers.dev//submit-form', {
+    const response = await fetch('https://marketing.cucina656.workers.dev/submit-form', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -316,7 +316,7 @@ async function loadTestimonials() {
   if (!container) return;
 
   try {
-    const response = await fetch('https://marketing.cucina656.workers.dev//api/testimonials');
+    const response = await fetch('https://marketing.cucina656.workers.dev/api/testimonials');
     const testimonials = await response.json();
 
     if (testimonials.length > 0) {
@@ -372,3 +372,4 @@ document.addEventListener('DOMContentLoaded', function() {
   }, { passive: false });
 
 });
+
