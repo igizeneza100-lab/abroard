@@ -31,7 +31,7 @@ Purpose of travel:
 
 Please share the available options and outline the next steps in the process.
 Thank you. I look forward to your response.`;
-  
+
   const encodedMessage = encodeURIComponent(message);
   const whatsappUrl = `https://wa.me/3935099854?text=${encodedMessage}`;
   window.open(whatsappUrl, '_blank');
@@ -44,37 +44,44 @@ function openWhatsAppChannel() {
 // Form submission
 async function submitForm(event) {
   event.preventDefault();
-  
+
   const form = event.target;
   const formData = new FormData(form);
   const data = Object.fromEntries(formData);
-  
+
   // Get checkbox values
-  const topics = Array.from(form.querySelectorAll('input[name="topics"]:checked'))
-    .map(checkbox => checkbox.value);
-  
+  const topics = Array.from(
+    form.querySelectorAll('input[name="topics"]:checked')
+  ).map(checkbox => checkbox.value);
+
   const submission = {
     ...data,
     topics: topics,
     timestamp: new Date().toISOString(),
     lang: document.documentElement.lang
   };
-  
+
   try {
-    const response = await fetch('https://marketing.cucina656.workers.dev/submit-form', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(submission)
-    });
-    
+    const response = await fetch(
+      'https://marketing.cucina656.workers.dev/submit-form',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(submission)
+      }
+    );
+
     const result = await response.json();
-    
+
     if (result.success) {
       alert('Thank you for your message! We will get back to you soon.');
       form.reset();
-      const modal = bootstrap.Modal.getInstance(document.getElementById('consultationModal'));
+
+      const modal = bootstrap.Modal.getInstance(
+        document.getElementById('consultationModal')
+      );
       if (modal) modal.hide();
     } else {
       alert('Something went wrong. Please try again.');
@@ -89,7 +96,7 @@ function toggleMobileMenu() {
   const mobilePanel = document.getElementById('mobileNavPanel');
   const overlay = document.getElementById('mobileOverlay');
   const body = document.body;
-  
+
   if (mobilePanel.classList.contains('active')) {
     closeMobileMenu();
   } else {
@@ -103,47 +110,56 @@ function closeMobileMenu() {
   const mobilePanel = document.getElementById('mobileNavPanel');
   const overlay = document.getElementById('mobileOverlay');
   const body = document.body;
-  
+
   mobilePanel.classList.remove('active');
   overlay.classList.remove('active');
   body.classList.remove('menu-open');
 }
 
 // Close mobile menu when clicking outside on overlay
-document.getElementById('mobileOverlay')?.addEventListener('click', closeMobileMenu);
+document
+  .getElementById('mobileOverlay')
+  ?.addEventListener('click', closeMobileMenu);
 
 // ================= SECTION MANAGEMENT =================
 let currentSection = 'home';
-const sections = ['home', 'how-it-works', 'services', 'opportunities', 'about', 'contact'];
+const sections = [
+  'home',
+  'how-it-works',
+  'services',
+  'opportunities',
+  'about',
+  'contact'
+];
 
 function showSection(sectionId) {
   // Hide current section
   if (currentSection !== 'home') {
-    const currentSectionElement = document.getElementById(currentSection + '-section');
+    const currentSectionElement = document.getElementById(
+      currentSection + '-section'
+    );
     if (currentSectionElement) {
       currentSectionElement.style.display = 'none';
     }
   }
-  
+
   // Hide main content sections
   if (sectionId !== 'home') {
     const mainContent = document.getElementById('mainContent');
     if (mainContent) {
       const sections = mainContent.querySelectorAll('.section');
-      sections.forEach(s => s.style.display = 'none');
+      sections.forEach(s => (s.style.display = 'none'));
     }
   }
-  
+
   // Show selected section
   if (sectionId === 'home') {
-    // Show main content
     const mainContent = document.getElementById('mainContent');
     if (mainContent) {
       const sections = mainContent.querySelectorAll('.section');
-      sections.forEach(s => s.style.display = 'block');
+      sections.forEach(s => (s.style.display = 'block'));
     }
-    
-    // Hide other sections
+
     sections.slice(1).forEach(s => {
       const sectionElement = document.getElementById(s + '-section');
       if (sectionElement) {
@@ -154,33 +170,30 @@ function showSection(sectionId) {
     const sectionElement = document.getElementById(sectionId + '-section');
     if (sectionElement) {
       sectionElement.style.display = 'block';
-      // Scroll to the section
+
       setTimeout(() => {
-        sectionElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        sectionElement.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
       }, 50);
     }
   }
-  
-  // Update active nav links
+
   updateActiveNavLink(sectionId);
-  
-  // Update current section
   currentSection = sectionId;
-  
-  // Update URL hash without scrolling
+
   history.pushState(null, '', '#' + sectionId);
 }
 
 function updateActiveNavLink(sectionId) {
-  // Update desktop nav links
   document.querySelectorAll('.nav-link').forEach(link => {
     link.classList.remove('active');
     if (link.getAttribute('data-section') === sectionId) {
       link.classList.add('active');
     }
   });
-  
-  // Update mobile nav links
+
   document.querySelectorAll('.mobile-nav-link').forEach(link => {
     link.classList.remove('active');
     if (link.getAttribute('data-section') === sectionId) {
@@ -200,7 +213,7 @@ function handleInitialHash() {
 }
 
 // Handle hash changes
-window.addEventListener('hashchange', function() {
+window.addEventListener('hashchange', function () {
   const hash = window.location.hash.substring(1);
   if (hash && sections.includes(hash)) {
     showSection(hash);
@@ -209,7 +222,7 @@ window.addEventListener('hashchange', function() {
 
 // Close mobile menu when clicking a link
 document.querySelectorAll('.mobile-nav-link').forEach(link => {
-  link.addEventListener('click', function(e) {
+  link.addEventListener('click', function () {
     const sectionId = this.getAttribute('data-section');
     showSection(sectionId);
     closeMobileMenu();
@@ -218,7 +231,7 @@ document.querySelectorAll('.mobile-nav-link').forEach(link => {
 
 // Desktop nav link clicks
 document.querySelectorAll('.nav-link').forEach(link => {
-  link.addEventListener('click', function(e) {
+  link.addEventListener('click', function (e) {
     e.preventDefault();
     const sectionId = this.getAttribute('data-section');
     showSection(sectionId);
@@ -234,10 +247,10 @@ const subtitleTimeline = [
 ];
 
 function updateSubtitle() {
-  const now = Date.now() / 1000 % 16; // 16-second cycle
+  const now = (Date.now() / 1000) % 16;
   const subtitle = document.getElementById('dynamicSubtitle');
   if (!subtitle) return;
-  
+
   for (const item of subtitleTimeline) {
     if (now >= item.start && now < item.end) {
       if (subtitle.textContent !== item.text) {
@@ -250,82 +263,71 @@ function updateSubtitle() {
       return;
     }
   }
-  
-  // Fallback to first subtitle
-  if (subtitle.textContent !== subtitleTimeline[0].text) {
-    subtitle.style.opacity = '0';
-    setTimeout(() => {
-      subtitle.textContent = subtitleTimeline[0].text;
-      subtitle.style.opacity = '1';
-    }, 500);
-  }
 }
 
 // ================= MARQUEE ANIMATION =================
 function setupMarquee() {
   const track = document.getElementById('marqueeTrack');
   if (!track) return;
-  
+
   const items = track.querySelectorAll('.dest-card');
-  const itemWidth = 200 + 30; // width + gap
-  
-  // Duplicate items for seamless loop
+  const itemWidth = 200 + 30;
+
   items.forEach(item => {
     const clone = item.cloneNode(true);
     track.appendChild(clone);
   });
-  
+
   let position = 0;
   let isPaused = false;
-  let pauseTimer = null;
-  
+
   function animate() {
     if (!isPaused) {
-      position -= 0.5; // Slower speed
+      position -= 0.5;
       track.style.transform = `translateX(${position}px)`;
-      
-      // Reset position when scrolled halfway
+
       if (Math.abs(position) >= (items.length * itemWidth) / 2) {
         position = 0;
       }
     }
-    
+
     requestAnimationFrame(animate);
   }
-  
-  // Pause every 2 seconds for 0.5 seconds
+
   function startPauseCycle() {
-    if (pauseTimer) clearTimeout(pauseTimer);
-    
-    pauseTimer = setTimeout(() => {
+    setTimeout(() => {
       isPaused = true;
+
       setTimeout(() => {
         isPaused = false;
         startPauseCycle();
-      }, 500); // Pause duration
-    }, 2000); // Move duration
+      }, 500);
+    }, 2000);
   }
-  
+
   animate();
   startPauseCycle();
 }
 
-// ================= LOAD TESTIMONIALS =================
+// ================= LOAD TESTIMONIALS (FIXED) =================
 async function loadTestimonials() {
   const container = document.getElementById('testimonialsContainer');
   if (!container) return;
 
   try {
-    const response = await fetch('https://marketing.cucina656.workers.dev/api/testimonials');
-    const testimonials = await response.json();
+    const response = await fetch(
+      'https://marketing.cucina656.workers.dev/api/testimonials'
+    );
 
-    if (testimonials.length > 0) {
-      displayTestimonials(testimonials);
+    const result = await response.json();
+
+    // Worker returns: { success: true, testimonials: [...] }
+    if (result.success && result.testimonials.length > 0) {
+      displayTestimonials(result.testimonials);
     }
-    // If no testimonials from DB, keep the default ones
+
   } catch (error) {
     console.error('Error loading testimonials:', error);
-    // Keep default testimonials if fetch fails
   }
 }
 
@@ -333,43 +335,49 @@ function displayTestimonials(testimonials) {
   const container = document.getElementById('testimonialsContainer');
   if (!container) return;
 
-  container.innerHTML = testimonials.map(testimonial =>
-    `<div class="col-md-4 mb-4">
-        <div class="testimonial-card">
-          <div class="testimonial-text">${testimonial.text}</div>
-          <div class="testimonial-author">
-            <img src="${testimonial.image}" alt="${testimonial.author}">
-            <div class="author-info">
-              <h4>${testimonial.author}</h4>
-              <p>${testimonial.role}</p>
-            </div>
+  container.innerHTML = testimonials.map(testimonial => `
+    <div class="col-md-4 mb-4">
+      <div class="testimonial-card">
+        <div class="testimonial-text">
+          ${testimonial.text}
+        </div>
+
+        <div class="testimonial-author">
+          <img
+            src="${testimonial.image}"
+            alt="${testimonial.author}"
+            onerror="this.src='https://randomuser.me/api/portraits/lego/1.jpg';"
+          >
+
+          <div class="author-info">
+            <h4>${testimonial.author}</h4>
+            <p>${testimonial.role}</p>
           </div>
         </div>
-      </div>`
-  ).join('');
+      </div>
+    </div>
+  `).join('');
 }
 
 // ================= INITIALIZATION =================
-document.addEventListener('DOMContentLoaded', function() {
-  // Initialize subtitle animation
+document.addEventListener('DOMContentLoaded', function () {
   updateSubtitle();
   setInterval(updateSubtitle, 1000);
-  
-  // Initialize marquee
+
   setupMarquee();
-  
-  // Load testimonials from database
+
+  // ✅ Load testimonials correctly
   loadTestimonials();
-  
-  // Handle initial page state
+
   handleInitialHash();
-  
-  // Prevent mobile scrolling issues
-  document.addEventListener('touchmove', function(e) {
-    if (document.body.classList.contains('menu-open')) {
-      e.preventDefault();
-    }
-  }, { passive: false });
 
+  document.addEventListener(
+    'touchmove',
+    function (e) {
+      if (document.body.classList.contains('menu-open')) {
+        e.preventDefault();
+      }
+    },
+    { passive: false }
+  );
 });
-
