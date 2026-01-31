@@ -68,7 +68,7 @@ header {
   height: 60px; /* Change to: height: 70px; */
   width: 200px; /* Change to: width: 220px; */
   object-fit: contain;
-  margin-top: -5px; /* ADD THIS LINE */
+  margin-top: -15px; /* ADD THIS LINE */
 }
 
 
