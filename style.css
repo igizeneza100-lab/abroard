@@ -52,25 +52,26 @@ header {
   padding: 0 24px;
 }
 
+/* FIXED NAV - ALLOWS LOGO POSITIONING */
 .nav {
   display: flex;
-  align-items: center;
+  align-items: flex-start; /* Changed from center to flex-start */
   justify-content: space-between;
   gap: 40px;
+  padding-top: 5px; /* Added padding to move everything down slightly */
 }
 
-/* LOGO - Fixed to prevent 'x' */
+/* FIXED LOGO - MOVED UP AND LARGER */
 .logo {
   flex-shrink: 0;
+  margin-top: -10px; /* MOVES LOGO UP */
 }
 
 .logo img {
-  height: 60px; /* Change to: height: 70px; */
-  width: 200px; /* Change to: width: 220px; */
+  height: 70px; /* INCREASED SIZE from 60px */
+  width: 220px; /* INCREASED SIZE from 200px */
   object-fit: contain;
-  margin-top: -15px; /* ADD THIS LINE */
 }
-
 
 /* DESKTOP NAV LINKS - Always visible */
 .nav-links {
@@ -78,6 +79,7 @@ header {
   gap: 35px;
   font-weight: 600;
   align-items: center;
+  margin-top: 10px; /* Aligns nav links with logo */
 }
 
 .nav-links a {
@@ -120,6 +122,7 @@ header {
   display: flex;
   gap: 10px;
   margin-left: 20px;
+  margin-top: 10px; /* Aligns language switcher with logo */
 }
 
 .lang-btn {
@@ -159,21 +162,27 @@ header {
     border: none;
     padding: 5px;
     flex-shrink: 0;
+    margin-top: 5px; /* Aligns hamburger with logo */
   }
   
   .logo {
     order: 1;
     flex: 1;
     text-align: center;
+    margin-top: -5px; /* Adjust for mobile */
   }
   
+  /* FIXED MOBILE LOGO SIZE */
   .logo img {
-    width: 180px;
-    height: 50px;
+    width: 200px; /* INCREASED from 180px */
+    height: 60px; /* INCREASED from 50px */
+    margin-top: -5px; /* MOVES LOGO UP on mobile */
   }
   
   .nav {
     gap: 15px;
+    padding-top: 0; /* Reset for mobile */
+    align-items: center; /* Keep center for mobile */
   }
   
   /* Mobile navigation panel */
