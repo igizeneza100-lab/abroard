@@ -2,102 +2,82 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>ToAbroad</title>
 
   <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Your CSS -->
+  <!-- CSS -->
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<!-- ================= HEADER / NAVBAR ================= -->
-<header>
-  <div class="nav-container">
-    <nav class="nav">
+<!-- ================= BBC-STYLE NAVBAR ================= -->
+<header class="site-header">
+  <div class="nav-wrapper">
 
-      <!-- LEFT: Hamburger (mobile) -->
-      <button class="menu-toggle" aria-label="Open menu">
-        &#9776;
-      </button>
+    <!-- Logo -->
+    <a href="/" class="nav-logo">
+      <img src="assets/logo.png" alt="ToAbroad Logo">
+    </a>
 
-      <!-- CENTER: LOGO -->
-      <div class="logo">
-        <a href="/">
-          <img src="/logo.png" alt="ToAbroad Logo">
-        </a>
-      </div>
-
-      <!-- RIGHT: DESKTOP NAV -->
-      <div class="nav-links">
-        <a href="#study" class="active">Study Abroad</a>
-        <a href="#destinations">Destinations</a>
-        <a href="#services">Services</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-
-        <div class="language-switcher">
-          <a href="#" class="lang-btn active">EN</a>
-          <a href="#" class="lang-btn">FR</a>
-        </div>
-      </div>
-
+    <!-- Desktop Navigation -->
+    <nav class="nav-menu">
+      <a href="#study">Study Abroad</a>
+      <a href="#destinations">Destinations</a>
+      <a href="#services">Services</a>
+      <a href="#testimonials">Stories</a>
+      <a href="#contact">Contact</a>
     </nav>
+
+    <!-- Language -->
+    <div class="nav-lang">
+      <a href="#" class="lang active">EN</a>
+      <a href="#" class="lang">FR</a>
+    </div>
+
+    <!-- Mobile Hamburger -->
+    <button class="nav-toggle" aria-label="Open menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
   </div>
 </header>
 
-<!-- ================= MOBILE NAV ================= -->
-<div class="mobile-overlay"></div>
-
-<aside class="mobile-nav-panel">
-  <button class="mobile-close" aria-label="Close menu">&times;</button>
-
-  <div class="mobile-nav-links">
-    <a href="#study" class="active">Study Abroad</a>
+<!-- ================= MOBILE NAV DRAWER ================= -->
+<div class="mobile-nav">
+  <nav class="mobile-menu">
+    <a href="#study">Study Abroad</a>
     <a href="#destinations">Destinations</a>
     <a href="#services">Services</a>
-    <a href="#about">About</a>
+    <a href="#testimonials">Stories</a>
     <a href="#contact">Contact</a>
-  </div>
 
-  <div class="mobile-language-switcher">
-    <a href="#" class="lang-btn active">EN</a>
-    <a href="#" class="lang-btn">FR</a>
-  </div>
-</aside>
-
-<!-- ================= HERO (NO OVERLAP ISSUE) ================= -->
-<section class="hero-section">
-  <div class="hero-content">
-    <div class="hero-subtitle">
-      Your trusted study abroad partner
+    <div class="mobile-lang">
+      <a href="#" class="lang active">EN</a>
+      <a href="#" class="lang">FR</a>
     </div>
+  </nav>
+</div>
 
-    <h1 class="hero-title">
-      Study Abroad With Confidence
-    </h1>
-
-    <p class="hero-description">
-      We help students find the best universities, visas, and pathways to success abroad.
-    </p>
-
-    <div class="hero-btns">
-      <button class="btn-primary-hero">Get Started</button>
-      <button class="btn-secondary-hero">Explore Destinations</button>
-    </div>
-  </div>
-</section>
-
-<!-- PAGE CONTENT CONTINUES -->
+<!-- ================= HERO SECTION ================= -->
 <main>
-  <!-- your sections here -->
+
+  <section class="hero-section">
+    <div class="hero-content">
+      <p class="hero-subtitle">Your Journey Starts Here</p>
+      <h1 class="hero-title">Study, Work & Live Abroad</h1>
+      <p class="hero-description">
+        We guide students and professionals to trusted international opportunities.
+      </p>
+    </div>
+  </section>
+
 </main>
 
-<script src="app.js"></script>
 </body>
 </html>
