@@ -1,147 +1,103 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TO Abroad - Your Journey Abroad Starts Here</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ToAbroad</title>
 
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌍</text></svg">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- GOOGLE FONT -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- FONT AWESOME -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- BOOTSTRAP -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- CUSTOM CSS -->
-    <link rel="stylesheet" href="style.css">
+  <!-- Your CSS -->
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<!-- ================= NAVBAR ================= -->
-<header id="mainHeader">
-    <div class="nav-container">
-        <div class="nav">
-            <button class="menu-toggle" onclick="toggleMobileMenu()">☰</button>
+<!-- ================= HEADER / NAVBAR ================= -->
+<header>
+  <div class="nav-container">
+    <nav class="nav">
 
-            <div class="logo">
-                <img src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/logo.jpg" alt="TO Abroad">
-            </div>
+      <!-- LEFT: Hamburger (mobile) -->
+      <button class="menu-toggle" aria-label="Open menu">
+        &#9776;
+      </button>
 
-            <nav class="nav-links">
-                <a href="#home" class="nav-link active">Home</a>
-                <a href="#how-it-works" class="nav-link">How It Works</a>
-                <a href="#services" class="nav-link">Services</a>
-                <a href="#opportunities" class="nav-link">Opportunities</a>
-                <a href="#about" class="nav-link">About</a>
-                <a href="#contact" class="nav-link">Contact</a>
+      <!-- CENTER: LOGO -->
+      <div class="logo">
+        <a href="/">
+          <img src="/logo.png" alt="ToAbroad Logo">
+        </a>
+      </div>
 
-                <div class="language-switcher">
-                    <a href="?lang=en" class="lang-btn active">EN</a>
-                    <a href="?lang=fr" class="lang-btn">FR</a>
-                </div>
-            </nav>
+      <!-- RIGHT: DESKTOP NAV -->
+      <div class="nav-links">
+        <a href="#study" class="active">Study Abroad</a>
+        <a href="#destinations">Destinations</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+
+        <div class="language-switcher">
+          <a href="#" class="lang-btn active">EN</a>
+          <a href="#" class="lang-btn">FR</a>
         </div>
-    </div>
+      </div>
+
+    </nav>
+  </div>
 </header>
 
-<!-- ================= HERO ================= -->
-<section id="home" class="hero-section">
+<!-- ================= MOBILE NAV ================= -->
+<div class="mobile-overlay"></div>
 
-    <!-- HERO TITLE -->
-    <h1 class="hero-title"
-        data-en="Let Toabroad guide your dreams"
-        data-fr="Laissez Toabroad guider vos rêves">
-        Let Toabroad guide your dreams
+<aside class="mobile-nav-panel">
+  <button class="mobile-close" aria-label="Close menu">&times;</button>
+
+  <div class="mobile-nav-links">
+    <a href="#study" class="active">Study Abroad</a>
+    <a href="#destinations">Destinations</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <div class="mobile-language-switcher">
+    <a href="#" class="lang-btn active">EN</a>
+    <a href="#" class="lang-btn">FR</a>
+  </div>
+</aside>
+
+<!-- ================= HERO (NO OVERLAP ISSUE) ================= -->
+<section class="hero-section">
+  <div class="hero-content">
+    <div class="hero-subtitle">
+      Your trusted study abroad partner
+    </div>
+
+    <h1 class="hero-title">
+      Study Abroad With Confidence
     </h1>
 
-    <!-- HERO MARQUEE -->
-    <div class="hero-marquee-wrapper">
-        <div class="hero-marquee-track">
+    <p class="hero-description">
+      We help students find the best universities, visas, and pathways to success abroad.
+    </p>
 
-            <!-- CARD 1 -->
-            <div class="hero-card">
-                <img src="IMAGE_URL_1" alt="Study">
-                <div class="hero-card-text"
-                     data-en="Study"
-                     data-fr="Étudier">
-                    Study
-                </div>
-            </div>
-
-            <!-- CARD 2 -->
-            <div class="hero-card">
-                <img src="IMAGE_URL_2" alt="Work">
-                <div class="hero-card-text"
-                     data-en="Work"
-                     data-fr="Travailler">
-                    Work
-                </div>
-            </div>
-
-            <!-- CARD 3 -->
-            <div class="hero-card">
-                <img src="IMAGE_URL_3" alt="Visit">
-                <div class="hero-card-text"
-                     data-en="Visit"
-                     data-fr="Visiter">
-                    Visit
-                </div>
-            </div>
-
-            <!-- CARD 4 -->
-            <div class="hero-card">
-                <img src="IMAGE_URL_4" alt="Relocate">
-                <div class="hero-card-text"
-                     data-en="Relocate"
-                     data-fr="S’installer">
-                    Relocate
-                </div>
-            </div>
-
-            <!-- CARD 5 -->
-            <div class="hero-card">
-                <img src="IMAGE_URL_5" alt="Invest in him">
-                <div class="hero-card-text long"
-                     data-en="Invest in his dream today and watch him shine worldwide tomorrow"
-                     data-fr="Investissez dans son rêve aujourd’hui et regardez-le briller dans le monde demain">
-                    Invest in his dream today and watch him shine worldwide tomorrow
-                </div>
-            </div>
-
-            <!-- CARD 6 -->
-            <div class="hero-card">
-                <img src="IMAGE_URL_6" alt="Invest in her">
-                <div class="hero-card-text long"
-                     data-en="Invest in her dream today and watch her shine worldwide tomorrow"
-                     data-fr="Investissez dans son rêve aujourd’hui et regardez-la briller dans le monde demain">
-                    Invest in her dream today and watch her shine worldwide tomorrow
-                </div>
-            </div>
-
-        </div>
+    <div class="hero-btns">
+      <button class="btn-primary-hero">Get Started</button>
+      <button class="btn-secondary-hero">Explore Destinations</button>
     </div>
-
+  </div>
 </section>
 
-<!-- ================= FOOTER (unchanged) ================= -->
-<footer>
-    <div class="footer-container">
-        <div class="copyright">
-            © Copyright Reserved by TO Abroad
-        </div>
-    </div>
-</footer>
+<!-- PAGE CONTENT CONTINUES -->
+<main>
+  <!-- your sections here -->
+</main>
 
-<!-- BOOTSTRAP JS -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
-<!-- APP JS -->
 <script src="app.js"></script>
-
 </body>
 </html>
