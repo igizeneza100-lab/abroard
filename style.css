@@ -65,10 +65,12 @@ header {
 }
 
 .logo img {
-  height: 60px;
-  width: 200px;
+  height: 60px; /* Change to: height: 70px; */
+  width: 200px; /* Change to: width: 220px; */
   object-fit: contain;
+  margin-top: -5px; /* ADD THIS LINE */
 }
+
 
 /* DESKTOP NAV LINKS - Always visible */
 .nav-links {
