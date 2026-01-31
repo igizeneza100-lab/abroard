@@ -340,7 +340,7 @@ header {
 
 @media (max-width: 768px) {
   .hero-main-title {
-    font-size: 2.5rem;
+    font-size: 1rem;
   }
   .marquee-images-section {
     padding-top: 100px;
