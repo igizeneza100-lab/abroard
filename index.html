@@ -452,6 +452,122 @@
 </div>
 
 
+
+
+<!-- CONTACT / CONSULTATION SECTION -->
+<section id="consultation" style="padding: 90px 20px; background: #0b0f1a;">
+  <div style="max-width: 700px; margin: auto; text-align: center;">
+
+    <h2 style="font-size: 2.3rem; font-weight: 800; color: white;">
+      Let’s Talk About Your Plans
+    </h2>
+
+    <p style="color: rgba(255,255,255,0.7); margin-top: 12px;">
+      You don’t need to have everything figured out. Tell us what you're exploring.
+    </p>
+
+    <!-- FORM -->
+    <form id="consultationForm" style="margin-top: 40px; text-align: left;">
+
+      <!-- Full Name -->
+      <label style="color: white; font-weight: 600;">Full Name *</label>
+      <input
+        type="text"
+        id="fullName"
+        required
+        style="width:100%; padding:14px; margin-top:8px; margin-bottom:20px; border-radius:12px; border:none;"
+      />
+
+      <!-- Email -->
+      <label style="color: white; font-weight: 600;">Email Address *</label>
+      <input
+        type="email"
+        id="email"
+        required
+        style="width:100%; padding:14px; margin-top:8px; margin-bottom:20px; border-radius:12px; border:none;"
+      />
+
+      <!-- Phone -->
+      <label style="color: white; font-weight: 600;">Phone / WhatsApp (optional)</label>
+      <input
+        type="text"
+        id="whatsappNumber"
+        style="width:100%; padding:14px; margin-top:8px; margin-bottom:20px; border-radius:12px; border:none;"
+      />
+
+      <!-- Country -->
+      <label style="color: white; font-weight: 600;">Country</label>
+      <input
+        type="text"
+        id="countryInterest"
+        placeholder="Example: Italy"
+        style="width:100%; padding:14px; margin-top:8px; margin-bottom:20px; border-radius:12px; border:none;"
+      />
+
+      <!-- Topic -->
+      <label style="color: white; font-weight: 600;">What would you like to talk about?</label>
+      <select
+        id="topic"
+        required
+        style="width:100%; padding:14px; margin-top:8px; margin-bottom:20px; border-radius:12px; border:none;"
+      >
+        <option value="">Select one</option>
+        <option>Study abroad</option>
+        <option>Work / Training</option>
+        <option>Visit</option>
+        <option>Relocation</option>
+        <option>General question</option>
+        <option>Not sure yet</option>
+      </select>
+
+      <!-- Message -->
+      <label style="color: white; font-weight: 600;">Message</label>
+      <textarea
+        id="userMessage"
+        rows="5"
+        required
+        style="width:100%; padding:14px; margin-top:8px; margin-bottom:25px; border-radius:12px; border:none;"
+      ></textarea>
+
+      <!-- Submit -->
+      <button
+        type="submit"
+        style="
+          width:100%;
+          padding:15px;
+          background:#2563eb;
+          color:white;
+          font-weight:700;
+          border:none;
+          border-radius:14px;
+          cursor:pointer;
+          font-size:1rem;
+        "
+      >
+        Send Message
+      </button>
+
+      <p style="margin-top: 15px; color: rgba(255,255,255,0.6); font-size: 0.9rem;">
+        We'll review your message and get back to you as soon as possible.
+      </p>
+
+    </form>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script src="app.js"></script>
 
