@@ -306,6 +306,100 @@
                 display: block;
             }
         }
+
+
+<style>
+/* ✅ Modal Background Blur */
+.modal-content {
+  background: #ffffff;
+  border: none;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+  font-family: "Inter", sans-serif;
+}
+
+/* ✅ Header Styling */
+.modal-header {
+  padding: 20px 25px;
+  border-bottom: none;
+}
+
+.modal-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+/* ✅ Body Padding */
+.modal-body {
+  padding: 25px;
+}
+
+/* ✅ Labels */
+.form-label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 6px;
+  color: #111827;
+}
+
+/* ✅ Inputs + Textarea */
+.form-control {
+  border-radius: 14px;
+  padding: 13px 15px;
+  border: 1px solid #e5e7eb;
+  font-size: 0.95rem;
+  transition: 0.25s;
+}
+
+/* ✅ Input Focus Glow */
+.form-control:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37,99,235,0.2);
+}
+
+/* ✅ Checkbox spacing */
+.form-check {
+  margin-top: 8px;
+}
+
+.form-check-label {
+  font-size: 0.95rem;
+  color: #374151;
+}
+
+/* ✅ Button Modern Look */
+.btn-primary {
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #2563eb, #1d4ed8);
+  border: none;
+  transition: 0.3s ease;
+}
+
+/* ✅ Button Hover Effect */
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(37,99,235,0.35);
+}
+
+/* ✅ Modal Animation Smooth */
+.modal.fade .modal-dialog {
+  transform: scale(0.95);
+  transition: all 0.25s ease;
+}
+
+.modal.show .modal-dialog {
+  transform: scale(1);
+}
+</style>
+
+
+
+
+
+
+
     </style>
 </head>
 
