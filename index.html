@@ -1,448 +1,87 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TO Abroad - Your Journey Abroad Starts Here</title>
-
-  <!-- FONT -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- ICONS -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-  <!-- BOOTSTRAP -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-
-  <style>
-    :root {
-      --primary: #00aaff;
-      --primary-dark: #0077cc;
-      --dark: #000;
-      --card: rgba(255,255,255,0.06);
-      --border: rgba(255,255,255,0.12);
-      --text: #fff;
-      --muted: rgba(255,255,255,0.7);
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: "Inter", sans-serif;
-      background: black;
-      color: var(--text);
-    }
-
-    a { text-decoration: none; }
-
-    /* NAVBAR */
-    header {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 999;
-      background: rgba(0,0,0,0.9);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 0;
-    }
-
-    .nav-container {
-      max-width: 1300px;
-      margin: auto;
-      padding: 0 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .logo img { height: 55px; }
-
-    .desktop-nav {
-      display: flex;
-      gap: 25px;
-    }
-
-    .desktop-nav a {
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .desktop-nav a.active,
-    .desktop-nav a:hover {
-      color: var(--primary);
-    }
-
-    .hamburger {
-      display: none;
-      font-size: 1.8rem;
-      color: white;
-      cursor: pointer;
-    }
-
-    .mobile-menu {
-      position: fixed;
-      top: 75px;
-      left: 0;
-      right: 0;
-      background: rgba(0,0,0,0.96);
-      padding: 18px;
-      display: none;
-      z-index: 999;
-    }
-
-    .mobile-scroll-nav {
-      display: flex;
-      gap: 18px;
-      overflow-x: auto;
-    }
-
-    .mobile-scroll-nav a {
-      flex-shrink: 0;
-      color: white;
-      padding: 10px 18px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.05);
-      font-weight: 600;
-    }
-
-    /* PAGE SYSTEM */
-    .page-section { display: none; }
-    .page-section.active { display: block; }
-
-    /* HERO */
-    .hero {
-      padding-top: 90px;
-      min-height: 100vh;
-      display: flex;
-      gap: 40px;
-      padding: 120px 40px 60px;
-      align-items: center;
-    }
-
-    .hero-left, .hero-right { flex: 1; }
-
-    .video-wrapper {
-      border-radius: 22px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: 0 0 35px rgba(0,170,255,0.25);
-    }
-
-    video {
-      width: 100%;
-      height: 480px;
-      object-fit: cover;
-    }
-
-    .subtitles-box {
-      margin-top: 18px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      min-height: 90px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      position: relative;
-    }
-
-    .subtitle-line {
-      position: absolute;
-      opacity: 0;
-      transition: 0.7s;
-      font-weight: 700;
-      color: var(--primary);
-      font-size: 1.2rem;
-    }
-
-    .subtitle-line.active { opacity: 1; }
-
-    .cta-btn {
-      margin-top: 20px;
-      padding: 16px 34px;
-      border-radius: 14px;
-      font-weight: 700;
-      border: none;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .cta-primary {
-      background: var(--primary);
-      color: black;
-    }
-
-    .cta-whatsapp {
-      background: #25D366;
-      color: white;
-    }
-
-    /* FOOTER */
-    footer {
-      padding: 60px 20px;
-      background: #05070f;
-      border-top: 1px solid var(--border);
-      margin-top: 80px;
-    }
-
-    footer h4 {
-      font-weight: 800;
-      margin-bottom: 15px;
-    }
-
-    footer a {
-      display: block;
-      margin: 6px 0;
-      color: rgba(255,255,255,0.7);
-    }
-
-    footer a:hover { color: var(--primary); }
-
-    @media(max-width: 992px) {
-      .hero { flex-direction: column; }
-      .desktop-nav { display: none; }
-      .hamburger { display: block; }
-      video { height: 320px; }
-    }
-  </style>
-</head>
-
-<body>
-
-<!-- NAVBAR -->
-<header>
-  <div class="nav-container">
-    <div class="logo">
-      <img src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/logo.jpg">
-    </div>
-
-    <nav class="desktop-nav">
-      <a href="#home" class="nav-link active">Home</a>
-      <a href="#how-it-works" class="nav-link">How It Works</a>
-      <a href="#services" class="nav-link">Services</a>
-      <a href="#opportunities" class="nav-link">Opportunities</a>
-      <a href="#about" class="nav-link">About</a>
-      <a href="#contact" class="nav-link">Contact</a>
-    </nav>
-
-    <div class="hamburger" onclick="toggleMenu()">
-      <i class="fas fa-bars"></i>
-    </div>
-  </div>
-
-  <div class="mobile-menu" id="mobileMenu">
-    <div class="mobile-scroll-nav">
-      <a href="#home" class="nav-link">Home</a>
-      <a href="#how-it-works" class="nav-link">How It Works</a>
-      <a href="#services" class="nav-link">Services</a>
-      <a href="#opportunities" class="nav-link">Opportunities</a>
-      <a href="#about" class="nav-link">About</a>
-      <a href="#contact" class="nav-link">Contact</a>
-    </div>
-  </div>
-</header>
-
-<!-- HOME -->
-<section id="home" class="page-section active">
-  <div class="hero">
-
-    <div class="hero-left">
-      <div class="video-wrapper">
-        <video autoplay muted loop playsinline>
-          <source src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/i%5B1%5D.mp4">
-        </video>
-      </div>
-
-      <div class="subtitles-box" id="subtitlesTrack"></div>
-
-      <a href="https://wa.me/393509985488" target="_blank" class="cta-btn cta-whatsapp">
-        <i class="fab fa-whatsapp"></i> Chat on WhatsApp
-      </a>
-    </div>
-
-    <div class="hero-right">
-      <h1>Explore Opportunities Worldwide 🌍</h1>
-      <p>Discover countries where your profile fits best for study, work, or relocation.</p>
-
-      <button class="cta-btn cta-primary" data-bs-toggle="modal" data-bs-target="#consultationModal">
-        🚀 Start Your Journey Now
-      </button>
-    </div>
-  </div>
-
-  <!-- SUCCESS STORIES -->
-  <section style="padding:80px 20px; background:#060913;">
-    <h2 style="text-align:center; font-weight:800;">Success Stories</h2>
-    <p style="text-align:center; color:rgba(255,255,255,0.7);">
-      Hear from individuals who achieved their dreams abroad with our guidance.
-    </p>
-  </section>
-</section>
-
-<!-- HOW IT WORKS -->
-<section id="how-it-works" class="page-section">
-  <div style="padding:120px 20px; text-align:center;">
-    <h2>Get Started in 3 Simple Steps</h2>
-    <p>Moving abroad doesn’t have to be confusing. We guide you step by step.</p>
-
-    <h3>01 - Submit Online Form</h3>
-    <p>Tell us about your goals — work, study, or training abroad.</p>
-
-    <h3>02 - We Match Opportunities</h3>
-    <p>Our team connects you with the best programs and guidance for your needs.</p>
-
-    <h3>03 - Begin Your Journey</h3>
-    <p>Complete requirements, secure your placement, and move to your dream.</p>
-
-    <button class="cta-btn cta-primary" data-bs-toggle="modal" data-bs-target="#consultationModal">
-      🚀 Start Your Journey
-    </button>
-  </div>
-</section>
-
-<!-- SERVICES -->
-<section id="services" class="page-section">
-  <div style="padding:120px 20px; max-width:1000px; margin:auto;">
-    <h2>Our Services</h2>
-    <p>
-      Moving abroad isn’t about buying a service — it’s about getting the right guidance at the right time.
-    </p>
-
-    <h3>📚 Study Abroad Guidance</h3>
-    <p>Program direction, applications, document preparation, and funding guidance.</p>
-
-    <h3>💼 Work, Training & Exposure Pathways</h3>
-    <p>Eligibility support, applications, and step-by-step process guidance.</p>
-
-    <h3>🛂 Visa & Relocation Guidance</h3>
-    <p>Visa requirements, appointments, and pre-departure support.</p>
-
-    <h3>💰 Scholarships & Funding Guidance</h3>
-    <p>Understanding options, eligibility, and preparation timelines.</p>
-
-    <h3>🏠 Arrival & First-Step Support</h3>
-    <p>Residence permits, insurance, and first-month orientation.</p>
-
-    <a href="https://wa.me/393509985488" target="_blank" class="cta-btn cta-whatsapp">
-      Talk to an Expert
-    </a>
-  </div>
-</section>
-
-<!-- OPPORTUNITIES -->
-<section id="opportunities" class="page-section">
-  <div style="padding:120px 20px; max-width:1000px; margin:auto;">
-    <h2>Pathways to Move, Explore, and Relocate</h2>
-    <p>
-      Opportunity abroad isn’t limited to one country or one method.
-      The right path depends on where you are now and what you're aiming for.
-    </p>
-
-    <h3>🎓 Education-Based Pathways</h3>
-    <h3>🎯 Training & Exposure Pathways</h3>
-    <h3>✈️ Visit & Short-Term Pathways</h3>
-    <h3>💰 Funded & Supported Pathways</h3>
-
-    <a href="https://wa.me/393509985488" target="_blank" class="cta-btn cta-whatsapp">
-      Talk to an Expert
-    </a>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about" class="page-section">
-  <div style="padding:120px 20px; max-width:1000px; margin:auto;">
-    <h2>About TO Abroad</h2>
-    <p>
-      Moving abroad is more than a decision — it’s a life shift.
-      We help you navigate that shift with clarity and confidence.
-    </p>
-
-    <a href="https://wa.me/393509985488" target="_blank" class="cta-btn cta-whatsapp">
-      Talk to an Expert
-    </a>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact" class="page-section">
-  <div style="padding:120px 20px; text-align:center;">
-    <h2>Contact Us</h2>
-    <p>Ready to start your journey abroad? We're here to help.</p>
-
-    <p><b>WhatsApp:</b> +39 350 998 54</p>
-    <p><b>Email:</b> info@toabroad.com</p>
-
-    <button class="cta-btn cta-primary" data-bs-toggle="modal" data-bs-target="#consultationModal">
-      Book Now
-    </button>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div style="max-width:1100px; margin:auto; display:grid; grid-template-columns:1fr 1fr; gap:40px;">
-
-    <div>
-      <h4>Quick Links</h4>
-      <a href="#home" class="nav-link">Home</a>
-      <a href="#how-it-works" class="nav-link">How It Works</a>
-      <a href="#services" class="nav-link">Services</a>
-      <a href="#opportunities" class="nav-link">Opportunities</a>
-      <a href="#about" class="nav-link">About</a>
-      <a href="#contact" class="nav-link">Contact</a>
-    </div>
-
-    <div>
-      <h4>Contact</h4>
-      <p>WhatsApp: +39 350 998 54</p>
-      <p>Email: info@oad.com</p>
-      <p><b>Book a Consultation</b></p>
-    </div>
-
-  </div>
-
-  <p style="text-align:center; margin-top:40px; color:rgba(255,255,255,0.5);">
-    © Copyright Reserved by OAD
-  </p>
-</footer>
-
-<!-- MODAL -->
-<div class="modal fade" id="consultationModal" tabindex="-1">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content">
-
-      <div class="modal-header">
-        <h5 class="modal-title">Book a Consultation</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-      </div>
-
-      <div class="modal-body">
-        <form>
-          <input class="form-control mb-3" placeholder="Full Name" required>
-          <input class="form-control mb-3" placeholder="Email" required>
-          <button class="btn btn-primary w-100">Send Message</button>
-        </form>
-      </div>
-
-    </div>
-  </div>
-</div>
-
-<!-- SCRIPTS -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script src="app.js"></script>
-</body>
-</html>
+// ✅ Mobile Hamburger Toggle
+function toggleMenu() {
+  const menu = document.getElementById("mobileMenu");
+
+  if (menu.style.display === "block") {
+    menu.style.display = "none";
+  } else {
+    menu.style.display = "block";
+  }
+}
+
+// ✅ Show ONLY One Section
+function showOnly(sectionId) {
+  // Hide all sections
+  document.querySelectorAll(".page-section").forEach((section) => {
+    section.classList.remove("active");
+  });
+
+  // Show selected section
+  const target = document.getElementById(sectionId);
+  if (target) {
+    target.classList.add("active");
+  }
+
+  // Close mobile menu automatically
+  const mobileMenu = document.getElementById("mobileMenu");
+  if (mobileMenu) {
+    mobileMenu.style.display = "none";
+  }
+
+  // Update active link highlight
+  document.querySelectorAll(".nav-link").forEach((link) => {
+    link.classList.remove("active");
+  });
+
+  document.querySelectorAll(`a[href="#${sectionId}"]`).forEach((link) => {
+    link.classList.add("active");
+  });
+
+  // Scroll to top of page
+  window.scrollTo(0, 0);
+}
+
+// ✅ Navigation Click Handling
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll("a.nav-link").forEach((link) => {
+    link.addEventListener("click", function (e) {
+      e.preventDefault();
+
+      // Get target id
+      const sectionId = this.getAttribute("href").replace("#", "");
+
+      // Show only that page
+      showOnly(sectionId);
+    });
+  });
+
+  // ✅ Subtitle Rotation
+  const subtitles = [
+    "Study abroad made simple ✈️",
+    "Work opportunities worldwide 💼",
+    "Relocate with confidence 🌍",
+    "Trusted guidance step by step ✅",
+    "Your future starts today 🚀",
+  ];
+
+  const track = document.getElementById("subtitlesTrack");
+
+  if (track) {
+    subtitles.forEach((text, i) => {
+      const line = document.createElement("div");
+      line.className = "subtitle-line";
+      line.textContent = text;
+      if (i === 0) line.classList.add("active");
+      track.appendChild(line);
+    });
+
+    const lines = document.querySelectorAll(".subtitle-line");
+    let current = 0;
+
+    setInterval(() => {
+      lines[current].classList.remove("active");
+      current = (current + 1) % subtitles.length;
+      lines[current].classList.add("active");
+    }, 3000);
+  }
+});
