@@ -20,7 +20,7 @@ Please share the available options and outline the next steps in the process.
 Thank you.`;
 
     window.open(
-        `https://wa.me/3935099854?text=${encodeURIComponent(message)}`,
+        `https://wa.me/39350998548?text=${encodeURIComponent(message)}`,
         "_blank"
     );
 }
