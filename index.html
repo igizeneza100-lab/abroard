@@ -401,105 +401,105 @@
 <!-- KEEP EVERYTHING ELSE BELOW EXACTLY AS IT IS -->
 <!-- Your Journey Section, Testimonials, Footer, Modal etc remain untouched -->
 
-<!-- CONTACT / CONSULTATION SECTION (ONLY ONE FORM) -->
-<section id="consultation" style="padding: 90px 20px; background: #0b0f1a;">
-  <div style="max-width: 700px; margin: auto; text-align: center;">
 
-    <h2 style="font-size: 2.3rem; font-weight: 800; color: white;">
-      Let’s Talk About Your Plans
-    </h2>
+<!-- ✅ CONSULTATION FORM MODAL (ONLY FORM ON SITE) -->
+<div class="modal fade" id="consultationModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="border-radius:18px; overflow:hidden;">
 
-    <p style="color: rgba(255,255,255,0.7); margin-top: 12px;">
-      You don’t need to have everything figured out. Tell us what you're exploring.
-    </p>
+      <!-- Header -->
+      <div class="modal-header" style="background:#2563eb; color:white;">
+        <h5 class="modal-title">Book a Consultation</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
 
-    <!-- FORM -->
-    <form id="consultationForm" style="margin-top: 40px; text-align: left;">
+      <!-- Body -->
+      <div class="modal-body" style="padding:30px;">
 
-      <!-- Full Name -->
-      <label style="color: white; font-weight: 600;">Full Name *</label>
-      <input
-        type="text"
-        id="fullName"
-        required
-        style="width:100%; padding:14px; margin-top:8px; margin-bottom:20px; border-radius:12px; border:none;"
-      />
+        <p style="color:#555; margin-bottom:20px;">
+          Tell us what you are exploring and our team will contact you quickly.
+        </p>
 
-      <!-- Email -->
-      <label style="color: white; font-weight: 600;">Email Address *</label>
-      <input
-        type="email"
-        id="email"
-        required
-        style="width:100%; padding:14px; margin-top:8px; margin-bottom:20px; border-radius:12px; border:none;"
-      />
+        <form id="consultationForm" onsubmit="submitForm(event)">
 
-      <!-- WhatsApp -->
-      <label style="color: white; font-weight: 600;">Phone / WhatsApp (optional)</label>
-      <input
-        type="text"
-        id="whatsappNumber"
-        style="width:100%; padding:14px; margin-top:8px; margin-bottom:20px; border-radius:12px; border:none;"
-      />
+          <!-- Full Name -->
+          <div class="mb-3">
+            <label class="form-label">Full Name *</label>
+            <input type="text" class="form-control" name="fullName" required>
+          </div>
 
-      <!-- Country -->
-      <label style="color: white; font-weight: 600;">Country</label>
-      <input
-        type="text"
-        id="countryInterest"
-        placeholder="Example: Italy"
-        style="width:100%; padding:14px; margin-top:8px; margin-bottom:20px; border-radius:12px; border:none;"
-      />
+          <!-- Email -->
+          <div class="mb-3">
+            <label class="form-label">Email Address *</label>
+            <input type="email" class="form-control" name="email" required>
+          </div>
 
-      <!-- Topic -->
-      <label style="color: white; font-weight: 600;">What would you like to talk about?</label>
-      <select
-        id="topic"
-        required
-        style="width:100%; padding:14px; margin-top:8px; margin-bottom:20px; border-radius:12px; border:none;"
-      >
-        <option value="">Select one</option>
-        <option>Study abroad</option>
-        <option>Work / Training</option>
-        <option>Visit</option>
-        <option>Relocation</option>
-        <option>General question</option>
-        <option>Not sure yet</option>
-      </select>
+          <!-- WhatsApp -->
+          <div class="mb-3">
+            <label class="form-label">Phone / WhatsApp (optional)</label>
+            <input type="text" class="form-control" name="phone">
+          </div>
 
-      <!-- Message -->
-      <label style="color: white; font-weight: 600;">Message</label>
-      <textarea
-        id="userMessage"
-        rows="5"
-        required
-        style="width:100%; padding:14px; margin-top:8px; margin-bottom:25px; border-radius:12px; border:none;"
-      ></textarea>
+          <!-- Country -->
+          <div class="mb-3">
+            <label class="form-label">Country</label>
+            <input
+              type="text"
+              class="form-control"
+              name="country"
+              placeholder="Example: Italy"
+            >
+          </div>
 
-      <!-- Submit -->
-      <button
-        type="submit"
-        style="
-          width:100%;
-          padding:15px;
-          background:#2563eb;
-          color:white;
-          font-weight:700;
-          border:none;
-          border-radius:14px;
-          cursor:pointer;
-          font-size:1rem;
-        "
-      >
-        Send Message
-      </button>
+          <!-- Topic -->
+          <div class="mb-3">
+            <label class="form-label">What would you like to talk about?</label>
 
-      <p style="margin-top: 15px; color: rgba(255,255,255,0.6); font-size: 0.9rem;">
-        We'll review your message and get back to you as soon as possible.
-      </p>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" name="topics" value="Study abroad">
+              <label class="form-check-label">Study abroad</label>
+            </div>
 
-    </form>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" name="topics" value="Work / Training">
+              <label class="form-check-label">Work / Training</label>
+            </div>
+
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" name="topics" value="Visit">
+              <label class="form-check-label">Visit</label>
+            </div>
+
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" name="topics" value="Relocation">
+              <label class="form-check-label">Relocation</label>
+            </div>
+
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" name="topics" value="Not sure yet">
+              <label class="form-check-label">Not sure yet</label>
+            </div>
+          </div>
+
+          <!-- Message -->
+          <div class="mb-3">
+            <label class="form-label">Message</label>
+            <textarea class="form-control" name="message" rows="3"></textarea>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" class="btn btn-primary w-100" style="padding:14px; font-weight:700;">
+            Send Message
+          </button>
+
+        </form>
+
+      </div>
+    </div>
   </div>
+</div>
+
+
 </section>
 
 <!-- Scripts -->
