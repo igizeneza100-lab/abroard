@@ -42,7 +42,6 @@
             font-family: "Inter", sans-serif;
             background: black;
             color: var(--text);
-            min-height: 100vh;
         }
 
         a { text-decoration: none; }
@@ -72,6 +71,34 @@
         .logo img {
             height: 55px;
             object-fit: contain;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .language-switcher {
+            display: flex;
+            gap: 10px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .lang-btn.active {
+            background: var(--primary);
+            color: black;
+            border-color: var(--primary);
         }
 
         .desktop-nav {
@@ -136,27 +163,7 @@
             color: black;
         }
 
-        /* ================= SECTIONS STYLING ================= */
-        .content-section {
-            display: none;
-            min-height: calc(100vh - 160px);
-            padding: 120px 20px 60px;
-        }
-
-        .content-section.active {
-            display: block;
-        }
-
-        .section-content {
-            max-width: 1300px;
-            margin: 0 auto;
-        }
-
         /* ================= HERO SECTION ================= */
-        #home-section {
-            display: block;
-        }
-
         .hero {
             padding-top: 90px;
             min-height: 100vh;
@@ -314,10 +321,15 @@
             background: var(--primary);
         }
 
-        /* ================= SUCCESS STORIES ================= */
-        .success-stories {
-            padding: 100px 20px;
-            background: #060913;
+        /* ================= CONTENT SECTIONS ================= */
+        .content-section {
+            display: none;
+            min-height: 100vh;
+            padding: 120px 40px 60px;
+        }
+
+        .content-section.active {
+            display: block;
         }
 
         .section-title {
@@ -334,6 +346,12 @@
             font-size: 1.05rem;
             max-width: 700px;
             margin: 0 auto 60px;
+        }
+
+        /* Success Stories */
+        .success-stories {
+            padding: 100px 20px;
+            background: #060913;
         }
 
         .testimonials-grid {
@@ -383,67 +401,6 @@
             font-size: 0.9rem;
         }
 
-        /* ================= CONTENT SECTIONS ================= */
-        .section-container {
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            margin: 40px 0;
-        }
-
-        .service-card {
-            background: rgba(255,255,255,0.05);
-            border-radius: 20px;
-            padding: 25px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
-        }
-
-        .service-icon {
-            font-size: 2rem;
-            margin-bottom: 15px;
-        }
-
-        .service-image {
-            width: 100%;
-            border-radius: 16px;
-            margin-bottom: 20px;
-            height: 200px;
-            object-fit: cover;
-        }
-
-        .opportunities-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            margin: 30px 0;
-        }
-
-        .opportunity-item {
-            background: rgba(255,255,255,0.05);
-            padding: 20px;
-            border-radius: 16px;
-            text-align: center;
-        }
-
-        .region-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 15px;
-            margin: 30px 0;
-        }
-
-        .region-item {
-            background: rgba(255,255,255,0.05);
-            padding: 15px;
-            border-radius: 12px;
-            text-align: center;
-        }
-
         /* ================= FOOTER ================= */
         footer {
             background: rgba(0,0,0,0.9);
@@ -478,6 +435,7 @@
         .footer-links a {
             color: var(--muted);
             transition: 0.3s;
+            cursor: pointer;
         }
 
         .footer-links a:hover {
@@ -510,20 +468,22 @@
                 height: 340px;
             }
 
-            .desktop-nav {
+            .nav-right .desktop-nav {
                 display: none;
             }
 
             .hamburger {
                 display: block;
             }
-            
-            .mobile-menu {
-                display: none;
+
+            .content-section {
+                padding: 120px 20px 60px;
             }
-            
-            .mobile-menu.show {
-                display: block;
+        }
+
+        @media(min-width: 993px) {
+            .mobile-menu {
+                display: none !important;
             }
         }
 
@@ -618,38 +578,45 @@
     <header>
         <div class="nav-container">
             <div class="logo">
-                <img src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/logo.jpg" alt="TO Abroad Logo">
+                <img src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/logo.jpg">
             </div>
 
-            <nav class="desktop-nav">
-                <a href="#" class="nav-link active" data-section="home-section">Home</a>
-                <a href="#" class="nav-link" data-section="how-it-works-section">How It Works</a>
-                <a href="#" class="nav-link" data-section="services-section">Services</a>
-                <a href="#" class="nav-link" data-section="opportunities-section">Opportunities</a>
-                <a href="#" class="nav-link" data-section="about-section">About</a>
-                <a href="#" class="nav-link" data-section="contact-section">Contact</a>
-            </nav>
+            <div class="nav-right">
+                <div class="language-switcher">
+                    <button class="lang-btn active" data-lang="en">EN</button>
+                    <button class="lang-btn" data-lang="fr">FR</button>
+                </div>
 
-            <div class="hamburger" onclick="toggleMenu()">
-                <i class="fas fa-bars"></i>
+                <nav class="desktop-nav">
+                    <a href="#" class="nav-link active" data-section="home">Home</a>
+                    <a href="#" class="nav-link" data-section="how-it-works">How It Works</a>
+                    <a href="#" class="nav-link" data-section="services">Services</a>
+                    <a href="#" class="nav-link" data-section="opportunities">Opportunities</a>
+                    <a href="#" class="nav-link" data-section="about">About</a>
+                    <a href="#" class="nav-link" data-section="contact">Contact</a>
+                </nav>
+
+                <div class="hamburger" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </div>
             </div>
         </div>
 
         <!-- Mobile Menu -->
         <div class="mobile-menu" id="mobileMenu">
             <div class="mobile-scroll-nav">
-                <a href="#" class="nav-link" data-section="home-section">Home</a>
-                <a href="#" class="nav-link" data-section="how-it-works-section">How It Works</a>
-                <a href="#" class="nav-link" data-section="services-section">Services</a>
-                <a href="#" class="nav-link" data-section="opportunities-section">Opportunities</a>
-                <a href="#" class="nav-link" data-section="about-section">About</a>
-                <a href="#" class="nav-link" data-section="contact-section">Contact</a>
+                <a href="#" class="nav-link" data-section="home">Home</a>
+                <a href="#" class="nav-link" data-section="how-it-works">How It Works</a>
+                <a href="#" class="nav-link" data-section="services">Services</a>
+                <a href="#" class="nav-link" data-section="opportunities">Opportunities</a>
+                <a href="#" class="nav-link" data-section="about">About</a>
+                <a href="#" class="nav-link" data-section="contact">Contact</a>
             </div>
         </div>
     </header>
 
     <!-- HOME SECTION -->
-    <section id="home-section" class="content-section active">
+    <section id="home" class="content-section active">
         <div class="hero">
             <!-- LEFT VIDEO -->
             <div class="hero-left">
@@ -665,24 +632,24 @@
                 <a href="https://wa.me/393509985488?text=Hello%20TO%20Abroad,%20I%20want%20help%20to%20go%20abroad."
                    target="_blank"
                    class="cta-btn cta-whatsapp">
-                    <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                    <i class="fab fa-whatsapp"></i> <span data-translate="chat_whatsapp">Chat on WhatsApp</span>
                 </a>
             </div>
 
             <!-- RIGHT SLIDER -->
             <div class="hero-right">
-                <h1>Explore Opportunities Worldwide 🌍</h1>
-                <p>Discover countries where your profile fits best for study, work, or relocation.</p>
+                <h1 data-translate="hero_title">Explore Opportunities Worldwide 🌍</h1>
+                <p data-translate="hero_subtitle">Discover countries where your profile fits best for study, work, or relocation.</p>
 
                 <div class="slide-card">
                     <div id="countrySlideArea"></div>
 
                     <!-- Start Journey Button -->
                     <button class="cta-btn cta-primary" data-bs-toggle="modal" data-bs-target="#consultationModal">
-                        🚀 Start Your Journey Now
+                        🚀 <span data-translate="start_journey">Start Your Journey Now</span>
                     </button>
 
-                    <p style="margin-top: 14px; font-size: 0.95rem; color: rgba(255,255,255,0.7);">
+                    <p style="margin-top: 14px; font-size: 0.95rem; color: rgba(255,255,255,0.7);" data-translate="form_info">
                         Fill the form and our team will contact you quickly.
                     </p>
 
@@ -693,55 +660,57 @@
 
         <!-- SUCCESS STORIES SECTION -->
         <div class="success-stories">
-            <div class="section-container">
-                <h2 class="section-title">Success Stories</h2>
-                <p class="section-subtitle">
+            <div style="max-width: 1100px; margin: auto; text-align: center;">
+                <!-- Title -->
+                <h2 class="section-title" data-translate="success_stories">Success Stories</h2>
+                <p class="section-subtitle" data-translate="success_subtitle">
                     Hear from individuals who achieved their dreams abroad with our guidance.
                 </p>
 
+                <!-- Testimonials Grid -->
                 <div class="testimonials-grid">
                     <!-- Testimonial 1 -->
                     <div class="testimonial-card">
-                        <p class="testimonial-text">
+                        <p class="testimonial-text" data-translate="testimonial_1">
                             "TO Abroad helped me navigate the complex visa process for studying in Germany.
                             Their guidance was precise and their support was continuous throughout my journey."
                         </p>
                         <div class="testimonial-author">
-                            <img src="https://randomuser.me/api/portraits/women/32.jpg" class="author-img" alt="Marie">
+                            <img src="https://randomuser.me/api/portraits/women/32.jpg" class="author-img">
                             <div>
                                 <h4 class="author-name">Marie K.</h4>
-                                <p class="author-location">Student in Berlin</p>
+                                <p class="author-location" data-translate="location_1">Student in Berlin</p>
                             </div>
                         </div>
                     </div>
 
                     <!-- Testimonial 2 -->
                     <div class="testimonial-card">
-                        <p class="testimonial-text">
+                        <p class="testimonial-text" data-translate="testimonial_2">
                             "Moving to Switzerland for work seemed impossible until I connected with TO Abroad.
                             They provided realistic options and step-by-step guidance that made my relocation smooth."
                         </p>
                         <div class="testimonial-author">
-                            <img src="https://randomuser.me/api/portraits/men/54.jpg" class="author-img" alt="David">
+                            <img src="https://randomuser.me/api/portraits/men/54.jpg" class="author-img">
                             <div>
                                 <h4 class="author-name">David L.</h4>
-                                <p class="author-location">Software Engineer in Zurich</p>
+                                <p class="author-location" data-translate="location_2">Software Engineer in Zurich</p>
                             </div>
                         </div>
                     </div>
 
                     <!-- Testimonial 3 -->
                     <div class="testimonial-card">
-                        <p class="testimonial-text">
+                        <p class="testimonial-text" data-translate="testimonial_3">
                             "As a family looking to relocate, we needed comprehensive support.
                             TO Abroad not only helped with visas but also connected us with local resources.
                             Highly recommended!"
                         </p>
                         <div class="testimonial-author">
-                            <img src="https://randomuser.me/api/portraits/women/68.jpg" class="author-img" alt="Sarah">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" class="author-img">
                             <div>
                                 <h4 class="author-name">Sarah M.</h4>
-                                <p class="author-location">Relocated to France</p>
+                                <p class="author-location" data-translate="location_3">Relocated to France</p>
                             </div>
                         </div>
                     </div>
@@ -751,45 +720,44 @@
     </section>
 
     <!-- HOW IT WORKS SECTION -->
-    <section id="how-it-works-section" class="content-section">
-        <div class="section-content" style="padding: 100px 20px;">
-            <h2 class="section-title">Get Started in 3 Simple Steps.</h2>
-            <p class="section-subtitle">
+    <section id="how-it-works" class="content-section">
+        <div style="max-width: 1100px; margin: auto; text-align: center; padding: 100px 20px;">
+            <h2 class="section-title" data-translate="how_it_works_title">Get Started in 3 Simple Steps.</h2>
+            <p class="section-subtitle" data-translate="how_it_works_subtitle">
                 Moving abroad doesn't have to be confusing. We guide you step by step.
             </p>
 
-            <div class="services-grid">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 60px;">
                 <!-- Step 01 -->
-                <div class="service-card">
-                    <img src="https://thetoabroad.com/images/new/submit.jpg" alt="Submit Form" class="service-image">
+                <div style="background: rgba(255,255,255,0.05); border-radius: 20px; padding: 25px; text-align: left; box-shadow: 0 10px 30px rgba(0,0,0,0.25);">
+                    <img src="https://thetoabroad.com/images/new/submit.jpg" style="width: 100%; border-radius: 16px; margin-bottom: 20px;">
                     <h3 style="color: #2563eb; font-size: 1.4rem; font-weight: 800;">01</h3>
-                    <h4 style="color: white; font-weight: 700;">Submit Online Form</h4>
-                    <p style="color: rgba(255,255,255,0.7); margin-top: 10px;">
+                    <h4 style="color: white; font-weight: 700;" data-translate="step1_title">Submit Online Form</h4>
+                    <p style="color: rgba(255,255,255,0.7); margin-top: 10px;" data-translate="step1_desc">
                         Tell us about your goals — work, study, or training abroad.
                     </p>
                 </div>
 
                 <!-- Step 02 -->
-                <div class="service-card">
-                    <img src="https://thetoabroad.com/images/new/opportunities.jpg" alt="Match Opportunities" class="service-image">
+                <div style="background: rgba(255,255,255,0.05); border-radius: 20px; padding: 25px; text-align: left; box-shadow: 0 10px 30px rgba(0,0,0,0.25);">
+                    <img src="https://thetoabroad.com/images/new/opportunities.jpg" style="width: 100%; border-radius: 16px; margin-bottom: 20px;">
                     <h3 style="color: #2563eb; font-size: 1.4rem; font-weight: 800;">02</h3>
-                    <h4 style="color: white; font-weight: 700;">We Match Opportunities</h4>
-                    <p style="color: rgba(255,255,255,0.7); margin-top: 10px;">
+                    <h4 style="color: white; font-weight: 700;" data-translate="step2_title">We Match Opportunities</h4>
+                    <p style="color: rgba(255,255,255,0.7); margin-top: 10px;" data-translate="step2_desc">
                         Our team connects you with the best programs and guidance for your needs.
                     </p>
                 </div>
 
                 <!-- Step 03 -->
-                <div class="service-card">
-                    <img src="https://thetoabroad.com/images/new/jonurney.jpg" alt="Begin Journey" class="service-image">
+                <div style="background: rgba(255,255,255,0.05); border-radius: 20px; padding: 25px; text-align: left; box-shadow: 0 10px 30px rgba(0,0,0,0.25);">
+                    <img src="https://thetoabroad.com/images/new/jonurney.jpg" style="width: 100%; border-radius: 16px; margin-bottom: 20px;">
                     <h3 style="color: #2563eb; font-size: 1.4rem; font-weight: 800;">03</h3>
-                    <h4 style="color: white; font-weight: 700;">Begin Your Journey</h4>
-                    <p style="color: rgba(255,255,255,0.7); margin-top: 10px;">
+                    <h4 style="color: white; font-weight: 700;" data-translate="step3_title">Begin Your Journey</h4>
+                    <p style="color: rgba(255,255,255,0.7); margin-top: 10px;" data-translate="step3_desc">
                         Complete requirements, secure your placement, and move to your dream.
                     </p>
-                    <button class="cta-btn cta-primary w-100" style="margin-top: 20px;"
-                            data-bs-toggle="modal" data-bs-target="#consultationModal">
-                        🚀 Start Your Journey
+                    <button class="cta-btn cta-primary" style="margin-top: 18px; width: 100%;" data-bs-toggle="modal" data-bs-target="#consultationModal">
+                        🚀 <span data-translate="start_journey">Start Your Journey</span>
                     </button>
                 </div>
             </div>
@@ -797,173 +765,63 @@
     </section>
 
     <!-- SERVICES SECTION -->
-    <section id="services-section" class="content-section">
-        <div class="section-content" style="padding: 100px 20px;">
-            <h2 class="section-title">Our Services</h2>
-            <p class="section-subtitle">
+    <section id="services" class="content-section">
+        <div style="max-width: 1100px; margin: auto; padding: 100px 20px;">
+            <h2 class="section-title" data-translate="services_title">Our Services</h2>
+            <p class="section-subtitle" data-translate="services_subtitle">
                 Moving abroad isn't about buying a service — it's about getting the right guidance at the right time.
                 At TO Abroad, our support adapts to your goals, background, and destination. Whether you're just
                 exploring or ready to move forward, we guide you with clarity and structure.
             </p>
 
-            <h3 style="color: white; margin: 40px 0 20px; font-size: 1.8rem;">What We Support You With</h3>
+            <h3 style="color: white; margin: 40px 0 20px; font-size: 1.8rem;" data-translate="what_we_support">What We Support You With</h3>
 
-            <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-icon">📚</div>
-                    <h4 style="color: white; margin-bottom: 10px;">Study Abroad Guidance</h4>
-                    <p style="color: rgba(255,255,255,0.7);">
-                        Program and university direction, application guidance, document preparation, 
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 40px;">
+                <!-- Service cards would go here -->
+                <div style="background: rgba(255,255,255,0.05); border-radius: 20px; padding: 25px;">
+                    <div style="font-size: 2rem; margin-bottom: 15px;">📚</div>
+                    <h4 style="color: white; margin-bottom: 10px;" data-translate="service1_title">Study Abroad Guidance</h4>
+                    <p style="color: rgba(255,255,255,0.7);" data-translate="service1_desc">
+                        Program and university direction, application guidance, document preparation,
                         English-taught pathways, and funding guidance where applicable.
                     </p>
-                    <img src="https://thetoabroad.com/images/new/hero2.jpg" alt="Study Abroad" class="service-image">
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">💼</div>
-                    <h4 style="color: white; margin-bottom: 10px;">Work, Training & Exposure Pathways</h4>
-                    <p style="color: rgba(255,255,255,0.7);">
-                        Guidance on suitable work or training options, eligibility, applications, 
-                        and step-by-step process support.
-                    </p>
-                    <img src="https://thetoabroad.com/images/new/opportunities1.jpg" alt="Work Pathways" class="service-image">
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">🛂</div>
-                    <h4 style="color: white; margin-bottom: 10px;">Visa & Relocation Guidance</h4>
-                    <p style="color: rgba(255,255,255,0.7);">
-                        Clear explanation of visa requirements, document guidance, appointment 
-                        preparation, and pre-departure support.
-                    </p>
-                    <img src="https://thetoabroad.com/images/new/Hero.jpg" alt="Visa Guidance" class="service-image">
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">💰</div>
-                    <h4 style="color: white; margin-bottom: 10px;">Scholarships & Funding Guidance</h4>
-                    <p style="color: rgba(255,255,255,0.7);">
-                        Support in understanding options, eligibility, application preparation, and timelines.
-                    </p>
-                    <img src="https://thetoabroad.com/images/new/Hero.jpg" alt="Funding" class="service-image">
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon">🏠</div>
-                    <h4 style="color: white; margin-bottom: 10px;">Arrival & First-Step Support</h4>
-                    <p style="color: rgba(255,255,255,0.7);">
-                        Guidance on health insurance, residence permits, and first-month orientation.
-                    </p>
                 </div>
             </div>
 
-            <div style="background: rgba(255,255,255,0.05); padding: 30px; border-radius: 20px; margin: 40px 0;">
-                <h3 style="color: white; margin-bottom: 15px;">Support That Adapts to You</h3>
-                <p style="color: rgba(255,255,255,0.7); margin-bottom: 15px;">
-                    • You may need one service or several.<br>
-                    • You may join the journey at different stages.<br>
-                    • We guide you through what applies to your situation — clearly and professionally.
-                </p>
-            </div>
-
-            <div style="text-align: center; margin: 40px 0;">
-                <h3 style="color: white; margin-bottom: 15px;">Not Sure Where to Start?</h3>
-                <p style="color: rgba(255,255,255,0.7); margin-bottom: 25px;">
-                    That's completely normal.<br>
-                    Let's talk about your goal and identify the right next steps together.
-                </p>
+            <div style="text-align: center; margin-top: 50px;">
                 <a href="https://wa.me/39350998548?text=Hello%20TO%20Abroad,%20I%20need%20guidance%20on%20services"
                    target="_blank"
                    class="cta-btn cta-whatsapp">
-                    <i class="fab fa-whatsapp"></i> Talk to an Expert
+                    <i class="fab fa-whatsapp"></i> <span data-translate="talk_expert">Talk to an Expert</span>
                 </a>
             </div>
         </div>
     </section>
 
     <!-- OPPORTUNITIES SECTION -->
-    <section id="opportunities-section" class="content-section">
-        <div class="section-content" style="padding: 100px 20px;">
-            <h2 class="section-title">Pathways to Move, Explore, and Relocate</h2>
-            <p class="section-subtitle">
+    <section id="opportunities" class="content-section">
+        <div style="max-width: 1100px; margin: auto; padding: 100px 20px; text-align: center;">
+            <h2 class="section-title" data-translate="opportunities_title">Pathways to Move, Explore, and Relocate</h2>
+            <p class="section-subtitle" data-translate="opportunities_subtitle">
                 Opportunity abroad isn't limited to one country or one method.
-                There are many ways to move, explore, and position yourself internationally — 
+                There are many ways to move, explore, and position yourself internationally —
                 and the right path depends on where you are now and what you're aiming for.
             </p>
-
-            <div style="background: rgba(255,255,255,0.05); padding: 30px; border-radius: 20px; margin: 40px 0;">
-                <h3 style="color: white; margin-bottom: 15px;">What Opportunity Abroad Means</h3>
-                <p style="color: rgba(255,255,255,0.7);">
-                    Opportunity doesn't always mean studying or working right away.
-                    It can mean:<br><br>
-                    • Relocating through education<br>
-                    • Exploring through short-term programs or visits<br>
-                    • Gaining exposure through training or fellowships<br>
-                    • Positioning yourself for long-term opportunities
-                </p>
-            </div>
-
-            <h3 style="color: white; margin: 40px 0 20px; font-size: 1.8rem;">Types of Opportunities</h3>
-            
-            <div class="opportunities-list">
-                <div class="opportunity-item">
-                    <div style="font-size: 2rem; margin-bottom: 10px;">🎓</div>
-                    <h4 style="color: white; margin-bottom: 10px;">Education-Based Pathways</h4>
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLcsDmi8Uv_OOPuPjSXBGwcp-tjqQ1w5FWsg&s"
-                         alt="Education" style="width: 100%; border-radius: 10px; margin-top: 10px;">
-                </div>
-                
-                <div class="opportunity-item">
-                    <div style="font-size: 2rem; margin-bottom: 10px;">🎯</div>
-                    <h4 style="color: white; margin-bottom: 10px;">Training & Exposure Pathways</h4>
-                </div>
-                
-                <div class="opportunity-item">
-                    <div style="font-size: 2rem; margin-bottom: 10px;">✈️</div>
-                    <h4 style="color: white; margin-bottom: 10px;">Visit & Short-Term Pathways</h4>
-                </div>
-                
-                <div class="opportunity-item">
-                    <div style="font-size: 2rem; margin-bottom: 10px;">💰</div>
-                    <h4 style="color: white; margin-bottom: 10px;">Funded & Supported Pathways</h4>
-                </div>
-            </div>
-
-            <h3 style="color: white; margin: 40px 0 20px; font-size: 1.8rem;">Regions Where Opportunities Commonly Exist</h3>
-            
-            <div class="region-grid">
-                <div class="region-item">🌍 Europe</div>
-                <div class="region-item">🌏 Asia</div>
-                <div class="region-item">🌍 Middle East</div>
-                <div class="region-item">🌍 Africa</div>
-                <div class="region-item">🌎 North America</div>
-            </div>
-
-            <div style="background: rgba(255,255,255,0.05); padding: 30px; border-radius: 20px; margin: 40px 0;">
-                <h3 style="color: white; margin-bottom: 15px;">Why Preparation Matters</h3>
-                <p style="color: rgba(255,255,255,0.7);">
-                    We help you:<br><br>
-                    • Identify pathways that match your goal<br>
-                    • Prepare documents and profiles correctly<br>
-                    • Plan the right sequence of steps<br>
-                    • Avoid common mistakes
-                </p>
-            </div>
 
             <div style="text-align: center; margin-top: 50px;">
                 <a href="https://wa.me/39350998548?text=Hello%20TO%20Abroad,%20I%20want%20to%20explore%20opportunities"
                    target="_blank"
                    class="cta-btn cta-primary">
-                    <i class="fab fa-whatsapp"></i> Talk to an Expert
+                    <i class="fab fa-whatsapp"></i> <span data-translate="talk_expert">Talk to an Expert</span>
                 </a>
             </div>
         </div>
     </section>
 
     <!-- ABOUT SECTION -->
-    <section id="about-section" class="content-section">
-        <div class="section-content" style="padding: 100px 20px;">
-            <h2 class="section-title">About TO Abroad</h2>
+    <section id="about" class="content-section">
+        <div style="max-width: 1100px; margin: auto; padding: 100px 20px; text-align: center;">
+            <h2 class="section-title" data-translate="about_title">About</h2>
             
             <div class="video-wrapper" style="margin-bottom: 40px;">
                 <video autoplay muted loop playsinline style="width: 100%; height: 400px; border-radius: 20px;">
@@ -971,72 +829,32 @@
                 </video>
             </div>
 
-            <div style="background: rgba(255,255,255,0.05); padding: 30px; border-radius: 20px; margin: 40px 0;">
-                <h3 style="color: white; margin-bottom: 15px;">Our Philosophy</h3>
-                <p style="color: rgba(255,255,255,0.7);">
-                    We believe that international mobility should be accessible, transparent, and tailored to individual 
-                    aspirations. Our approach combines professional guidance with personal understanding to help you 
-                    navigate the complexities of moving abroad.
-                </p>
-            </div>
-
-            <div style="background: rgba(255,255,255,0.05); padding: 30px; border-radius: 20px; margin: 40px 0;">
-                <h3 style="color: white; margin-bottom: 15px;">Our Approach</h3>
-                <p style="color: rgba(255,255,255,0.7);">
-                    1. <strong>Personal Assessment:</strong> Understanding your background, goals, and constraints<br>
-                    2. <strong>Pathway Identification:</strong> Matching you with suitable opportunities<br>
-                    3. <strong>Step-by-Step Guidance:</strong> Clear roadmap and continuous support<br>
-                    4. <strong>Adaptive Support:</strong> Adjusting to your changing needs and circumstances<br>
-                    5. <strong>Post-Arrival Assistance:</strong> Ensuring smooth transition and settlement
-                </p>
-            </div>
-
-            <div style="background: rgba(255,255,255,0.05); padding: 30px; border-radius: 20px; margin: 40px 0;">
-                <h3 style="color: white; margin-bottom: 15px;">Our Team</h3>
-                <p style="color: rgba(255,255,255,0.7);">
-                    Our team consists of experienced professionals who have navigated international mobility 
-                    themselves. We combine expertise in education consulting, visa processing, career guidance, 
-                    and cultural adaptation to provide comprehensive support.
-                </p>
-            </div>
-
-            <div style="background: rgba(255,255,255,0.05); padding: 30px; border-radius: 20px; margin: 40px 0;">
-                <h3 style="color: white; margin-bottom: 15px;">Our Values</h3>
-                <p style="color: rgba(255,255,255,0.7);">
-                    • <strong>Integrity:</strong> Honest and transparent advice<br>
-                    • <strong>Empathy:</strong> Understanding your unique situation<br>
-                    • <strong>Excellence:</strong> High-quality, up-to-date information<br>
-                    • <strong>Commitment:</strong> Support throughout your journey<br>
-                    • <strong>Innovation:</strong> Adapting to changing global landscapes
-                </p>
-            </div>
-
             <div style="text-align: center; margin-top: 50px;">
                 <a href="https://wa.me/39350998548?text=Hello%20TO%20Abroad,%20I'd%20like%20to%20learn%20more%20about%20you"
                    target="_blank"
                    class="cta-btn cta-primary">
-                    <i class="fab fa-whatsapp"></i> Talk to an Expert
+                    <i class="fab fa-whatsapp"></i> <span data-translate="talk_expert">Talk to an Expert</span>
                 </a>
             </div>
         </div>
     </section>
 
     <!-- CONTACT SECTION -->
-    <section id="contact-section" class="content-section">
-        <div class="section-content" style="padding: 100px 20px; text-align: center;">
-            <h2 class="section-title">Contact Us</h2>
-            <p class="section-subtitle" style="max-width: 600px;">
+    <section id="contact" class="content-section">
+        <div style="max-width: 1100px; margin: auto; padding: 100px 20px; text-align: center;">
+            <h2 class="section-title" data-translate="contact_title">Contact Us</h2>
+            <p class="section-subtitle" data-translate="contact_subtitle">
                 Ready to start your journey abroad? We're here to help you every step of the way.
             </p>
 
             <div style="max-width: 600px; margin: 50px auto; text-align: left;">
                 <div style="background: rgba(255,255,255,0.05); padding: 30px; border-radius: 20px; margin-bottom: 30px;">
-                    <h3 style="color: white; margin-bottom: 20px; font-size: 1.5rem;">📱 WhatsApp — Fastest way to reach us</h3>
+                    <h3 style="color: white; margin-bottom: 20px; font-size: 1.5rem;" data-translate="whatsapp_title">📱 WhatsApp — Fastest way to reach us</h3>
                     <a href="https://wa.me/39350998548" 
                        target="_blank"
                        class="cta-btn cta-whatsapp"
                        style="display: inline-flex; margin-top: 0;">
-                        <i class="fab fa-whatsapp"></i> Message Us
+                        <i class="fab fa-whatsapp"></i> <span data-translate="message_us">Message Us</span>
                     </a>
                 </div>
 
@@ -1048,15 +866,15 @@
                 </div>
 
                 <div style="background: rgba(255,255,255,0.05); padding: 30px; border-radius: 20px; margin-bottom: 30px;">
-                    <h3 style="color: white; margin-bottom: 20px; font-size: 1.5rem;">Consultation</h3>
-                    <p style="color: rgba(255,255,255,0.7); margin-bottom: 20px;">
+                    <h3 style="color: white; margin-bottom: 20px; font-size: 1.5rem;" data-translate="consultation_title">Consultation</h3>
+                    <p style="color: rgba(255,255,255,0.7); margin-bottom: 20px;" data-translate="consultation_desc">
                         Book a personalized session to discuss your goals and create a tailored plan.
                     </p>
                     <button class="cta-btn cta-primary" 
                             data-bs-toggle="modal" 
                             data-bs-target="#consultationModal"
                             style="width: 100%;">
-                        Book Now / Start Your Journey
+                        <span data-translate="book_now">Book Now / Start Your Journey</span>
                     </button>
                 </div>
             </div>
@@ -1068,29 +886,29 @@
         <div class="footer-container">
             <!-- Quick Links -->
             <div class="footer-section">
-                <h4>Quick Links</h4>
+                <h4 data-translate="quick_links">Quick Links</h4>
                 <ul class="footer-links">
-                    <li><a href="#" class="nav-link" data-section="home-section">Home</a></li>
-                    <li><a href="#" class="nav-link" data-section="how-it-works-section">How It Works</a></li>
-                    <li><a href="#" class="nav-link" data-section="services-section">Services</a></li>
-                    <li><a href="#" class="nav-link" data-section="opportunities-section">Opportunities</a></li>
-                    <li><a href="#" class="nav-link" data-section="about-section">About</a></li>
-                    <li><a href="#" class="nav-link" data-section="contact-section">Contact</a></li>
+                    <li><a href="#" class="nav-link" data-section="home" data-translate="home_link">Home</a></li>
+                    <li><a href="#" class="nav-link" data-section="how-it-works" data-translate="how_it_works_link">How It Works</a></li>
+                    <li><a href="#" class="nav-link" data-section="services" data-translate="services_link">Services</a></li>
+                    <li><a href="#" class="nav-link" data-section="opportunities" data-translate="opportunities_link">Opportunities</a></li>
+                    <li><a href="#" class="nav-link" data-section="about" data-translate="about_link">About</a></li>
+                    <li><a href="#" class="nav-link" data-section="contact" data-translate="contact_link">Contact</a></li>
                 </ul>
             </div>
 
             <!-- Contact -->
             <div class="footer-section">
-                <h4>Contact</h4>
+                <h4 data-translate="contact_footer">Contact</h4>
                 <div class="contact-info">
-                    <p><strong>WhatsApp:</strong> +39 350 998 54</p>
-                    <p><strong>Email:</strong> info@oad.com</p>
+                    <p><strong data-translate="whatsapp_label">WhatsApp:</strong> +39 350 998 54</p>
+                    <p><strong data-translate="email_label">Email:</strong> info@oad.com</p>
                     <br>
                     <button class="cta-btn cta-primary" 
                             data-bs-toggle="modal" 
                             data-bs-target="#consultationModal"
                             style="padding: 12px 24px; font-size: 1rem;">
-                        Book a Consultation
+                        <span data-translate="book_consultation">Book a Consultation</span>
                     </button>
                 </div>
             </div>
@@ -1099,18 +917,17 @@
             <div class="footer-section">
                 <h4>TO Abroad</h4>
                 <div class="contact-info">
-                    <p>Your trusted partner for international mobility and opportunities.</p>
-                    <p>Guidance for study, work, training, and relocation abroad.</p>
+                    <p data-translate="footer_desc">Your trusted partner for international mobility and opportunities.</p>
                     <br>
-                    <p><strong>Operating Hours:</strong><br>
-                    Mon-Fri: 9:00 AM - 6:00 PM CET<br>
-                    Sat: 10:00 AM - 2:00 PM CET</p>
+                    <p><strong data-translate="operating_hours">Operating Hours:</strong><br>
+                    <span data-translate="weekdays">Mon-Fri: 9:00 AM - 6:00 PM CET</span><br>
+                    <span data-translate="saturday">Sat: 10:00 AM - 2:00 PM CET</span></p>
                 </div>
             </div>
         </div>
 
         <div class="copyright">
-            © Copyright Reserved by oad
+            © <span data-translate="copyright">Copyright Reserved by oad</span>
         </div>
     </footer>
 
@@ -1119,59 +936,59 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content" style="border-radius: 18px; overflow: hidden;">
                 <div class="modal-header" style="background: #2563eb; color: white;">
-                    <h5 class="modal-title">Book a Consultation</h5>
+                    <h5 class="modal-title" data-translate="modal_title">Book a Consultation</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body" style="padding: 30px;">
-                    <p style="color: #555; margin-bottom: 20px;">
+                    <p style="color: #555; margin-bottom: 20px;" data-translate="modal_desc">
                         Tell us what you are exploring and our team will contact you quickly.
                     </p>
                     <form id="consultationForm" onsubmit="submitForm(event)">
                         <div class="mb-3">
-                            <label class="form-label">Full Name *</label>
+                            <label class="form-label" data-translate="full_name">Full Name *</label>
                             <input type="text" class="form-control" name="fullName" required>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Email Address *</label>
+                            <label class="form-label" data-translate="email_address">Email Address *</label>
                             <input type="email" class="form-control" name="email" required>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Phone / WhatsApp (optional)</label>
+                            <label class="form-label" data-translate="phone_label">Phone / WhatsApp (optional)</label>
                             <input type="text" class="form-control" name="phone">
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Country</label>
-                            <input type="text" class="form-control" name="country" placeholder="Example: Italy">
+                            <label class="form-label" data-translate="country_label">Country</label>
+                            <input type="text" class="form-control" name="country" placeholder="Example: Italy" data-translate-placeholder="country_placeholder">
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">What would you like to talk about?</label>
+                            <label class="form-label" data-translate="topics_label">What would you like to talk about?</label>
                             <div class="form-check">
                                 <input class="form-check-input" type="checkbox" name="topics" value="Study abroad">
-                                <label class="form-check-label">Study abroad</label>
+                                <label class="form-check-label" data-translate="topic1">Study abroad</label>
                             </div>
                             <div class="form-check">
                                 <input class="form-check-input" type="checkbox" name="topics" value="Work / Training">
-                                <label class="form-check-label">Work / Training</label>
+                                <label class="form-check-label" data-translate="topic2">Work / Training</label>
                             </div>
                             <div class="form-check">
                                 <input class="form-check-input" type="checkbox" name="topics" value="Visit">
-                                <label class="form-check-label">Visit</label>
+                                <label class="form-check-label" data-translate="topic3">Visit</label>
                             </div>
                             <div class="form-check">
                                 <input class="form-check-input" type="checkbox" name="topics" value="Relocation">
-                                <label class="form-check-label">Relocation</label>
+                                <label class="form-check-label" data-translate="topic4">Relocation</label>
                             </div>
                             <div class="form-check">
                                 <input class="form-check-input" type="checkbox" name="topics" value="Not sure yet">
-                                <label class="form-check-label">Not sure yet</label>
+                                <label class="form-check-label" data-translate="topic5">Not sure yet</label>
                             </div>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Message</label>
+                            <label class="form-label" data-translate="message_label">Message</label>
                             <textarea class="form-control" name="message" rows="3"></textarea>
                         </div>
                         <button type="submit" class="btn btn-primary w-100" style="padding: 14px; font-weight: 700;">
-                            Send Message
+                            <span data-translate="send_message">Send Message</span>
                         </button>
                     </form>
                 </div>
