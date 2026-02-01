@@ -1,4 +1,10 @@
-// WhatsApp functions
+// Hamburger Menu
+function toggleMenu() {
+    const menu = document.getElementById("mobileMenu");
+    menu.style.display = menu.style.display === "block" ? "none" : "block";
+}
+
+// WhatsApp
 function openWhatsApp() {
     const message = `Hello,
 I am contacting you to obtain information and guidance regarding opportunities to go abroad.
@@ -11,158 +17,89 @@ Purpose of travel:
 – Not sure yet
 
 Please share the available options and outline the next steps in the process.
-Thank you. I look forward to your response.`;
+Thank you.`;
 
-    const encodedMessage = encodeURIComponent(message);
-    const whatsappUrl = `https://wa.me/3935099854?text=${encodedMessage}`;
-    window.open(whatsappUrl, '_blank');
+    window.open(
+        `https://wa.me/3935099854?text=${encodeURIComponent(message)}`,
+        "_blank"
+    );
 }
 
-// Form submission
-async function submitForm(event) {
-    event.preventDefault();
+// Subtitle Rotation
+document.addEventListener("DOMContentLoaded", function () {
 
-    const form = event.target;
-    const formData = new FormData(form);
-    const data = Object.fromEntries(formData);
+    const subtitles = [
+        "Study abroad made simple ✈️",
+        "Work opportunities worldwide 💼",
+        "Relocate with confidence 🌍",
+        "Trusted guidance step by step ✅",
+        "Your future starts today 🚀"
+    ];
 
-    // Get checkbox values
-    const topics = Array.from(
-        form.querySelectorAll('input[name="topics"]:checked')
-    ).map(checkbox => checkbox.value);
+    const track = document.getElementById("subtitlesTrack");
 
-    const submission = {
-        ...data,
-        topics: topics,
-        timestamp: new Date().toISOString(),
-        lang: document.documentElement.lang
-    };
-
-    try {
-        const response = await fetch(
-            'https://marketing.cucina656.workers.dev/submit-form',
-            {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(submission)
-            }
-        );
-
-        const result = await response.json();
-
-        if (result.success) {
-            alert('Thank you for your message! We will get back to you soon.');
-            form.reset();
-
-            const modal = bootstrap.Modal.getInstance(
-                document.getElementById('consultationModal')
-            );
-            if (modal) modal.hide();
-        } else {
-            alert('Something went wrong. Please try again.');
-        }
-    } catch (error) {
-        alert('Network error. Please try again.');
-    }
-}
-
-// Smooth scrolling for anchor links
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const targetId = this.getAttribute('href');
-        if (targetId === '#') return;
-        
-        const targetElement = document.querySelector(targetId);
-        if (targetElement) {
-            window.scrollTo({
-                top: targetElement.offsetTop - 80,
-                behavior: 'smooth'
-            });
-        }
+    subtitles.forEach((text, i) => {
+        const line = document.createElement("div");
+        line.className = "subtitle-line";
+        line.textContent = text;
+        if (i === 0) line.classList.add("active");
+        track.appendChild(line);
     });
-});
 
-// Load testimonials
-async function loadTestimonials() {
-    const container = document.getElementById('testimonialsContainer');
-    if (!container) return;
+    const lines = document.querySelectorAll(".subtitle-line");
+    let current = 0;
 
-    try {
-        const response = await fetch(
-            'https://marketing.cucina656.workers.dev/api/testimonials'
-        );
+    setInterval(() => {
+        lines[current].classList.remove("active");
+        current = (current + 1) % subtitles.length;
+        lines[current].classList.add("active");
+    }, 3500);
 
-        const result = await response.json();
+    // Countries Slider
+    const countries = [
+        { name: "Italy", image: "https://m.media-amazon.com/images/I/41NotqJk87L._AC_UF894,1000_QL80_.jpg" },
+        { name: "Germany", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRG9KUhsTGBBoqQ7UQT0b4xRJ-5Td68nOi37g&s" },
+        { name: "France", image: "https://thumbs.dreamstime.com/b/france-flag-texture-background-wave-silk-159396328.jpg" },
+        { name: "Switzerland", image: "https://t3.ftcdn.net/jpg/01/88/35/18/360_F_188351842_K1myEKHTfThn9KNA4DiOfFPRTiZ6MEfX.jpg" },
+        { name: "United Kingdom", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9AWMMkrIGvrBOo7egHV5hA-xRgaPFBInIdw&s" }
+    ];
 
-        if (result.success && result.testimonials.length > 0) {
-            displayTestimonials(result.testimonials);
-        }
+    const slideArea = document.getElementById("countrySlideArea");
+    const dotsArea = document.getElementById("countryDots");
 
-    } catch (error) {
-        console.error('Error loading testimonials:', error);
-    }
-}
+    let index = 0;
 
-function displayTestimonials(testimonials) {
-    const container = document.getElementById('testimonialsContainer');
-    if (!container) return;
-
-    container.innerHTML = testimonials.map(testimonial => `
-        <div class="col-md-4 mb-4">
-            <div class="testimonial-card">
-                <div class="testimonial-text">
-                    ${testimonial.text}
-                </div>
-
-                <div class="testimonial-author">
-                    <img
-                        src="${testimonial.image}"
-                        alt="${testimonial.author}"
-                        onerror="this.src='https://randomuser.me/api/portraits/lego/1.jpg';"
-                    >
-
-                    <div class="author-info">
-                        <h4>${testimonial.author}</h4>
-                        <p>${testimonial.role}</p>
-                    </div>
-                </div>
+    function renderSlide(i) {
+        slideArea.innerHTML = `
+            <div class="country-image">
+                <img src="${countries[i].image}" alt="${countries[i].name}">
             </div>
-        </div>
-    `).join('');
-}
+            <h2 class="country-name">${countries[i].name}</h2>
+        `;
 
-// Initialize on DOMContentLoaded
-document.addEventListener('DOMContentLoaded', function () {
-    // Load testimonials
-    loadTestimonials();
-    
-    // Set active nav link based on scroll position
-    function setActiveNavLink() {
-        const sections = document.querySelectorAll('section[id]');
-        const scrollPos = window.scrollY + 100;
-        
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.clientHeight;
-            const sectionId = section.getAttribute('id');
-            
-            if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
-                document.querySelectorAll('.desktop-nav a').forEach(link => {
-                    link.classList.remove('active');
-                    if (link.getAttribute('href') === `#${sectionId}`) {
-                        link.classList.add('active');
-                    }
-                });
-            }
-        });
+        document.querySelectorAll(".dot").forEach(dot => dot.classList.remove("active"));
+        document.querySelector(`.dot[data-i="${i}"]`).classList.add("active");
     }
-    
-    // Listen for scroll events
-    window.addEventListener('scroll', setActiveNavLink);
-    
-    // Set initial active link
-    setActiveNavLink();
+
+    countries.forEach((c, i) => {
+        const dot = document.createElement("div");
+        dot.className = "dot";
+        dot.dataset.i = i;
+        if (i === 0) dot.classList.add("active");
+
+        dot.onclick = () => {
+            index = i;
+            renderSlide(index);
+        };
+
+        dotsArea.appendChild(dot);
+    });
+
+    renderSlide(0);
+
+    setInterval(() => {
+        index = (index + 1) % countries.length;
+        renderSlide(index);
+    }, 3200);
+
 });
