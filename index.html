@@ -3,26 +3,212 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TO Abroad - Your Journey Abroad Starts Here</title>
+  <title>TO Abroad</title>
 
   <!-- FONT -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
 
-  <!-- FONT AWESOME -->
+  <!-- ICONS -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-  <!-- BOOTSTRAP -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+:root{
+  --primary:#00aaff;
+  --border:rgba(255,255,255,0.15);
+  --card:rgba(255,255,255,0.06);
+  --muted:rgba(255,255,255,0.7);
+}
 
-  <!-- MAIN CSS -->
-  <link rel="stylesheet" href="style.css">
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:Inter,sans-serif;
+  background:black;
+  color:white;
+  scroll-behavior:smooth;
+}
+
+/* HEADER */
+header{
+  position:fixed;
+  top:0;left:0;right:0;
+  z-index:999;
+  background:rgba(0,0,0,0.95);
+  border-bottom:1px solid var(--border);
+  padding:14px 0;
+}
+
+.nav-container{
+  max-width:1250px;
+  margin:auto;
+  padding:0 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo img{height:55px;}
+
+/* SIDE BY SIDE NAV */
+.desktop-nav{
+  display:flex;
+  gap:22px;
+}
+
+.desktop-nav a{
+  color:var(--muted);
+  font-weight:700;
+  text-decoration:none;
+  cursor:pointer;
+}
+
+.desktop-nav a:hover{
+  color:var(--primary);
+}
+
+/* LANGUAGE */
+.language-switcher{
+  display:flex;
+  gap:10px;
+}
+
+.lang-btn{
+  padding:6px 14px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:transparent;
+  color:white;
+  cursor:pointer;
+  font-weight:700;
+}
+
+.lang-btn.active{
+  background:var(--primary);
+  color:black;
+}
+
+/* SECTIONS */
+section{
+  padding:140px 20px 90px;
+}
+
+.section-title{
+  font-size:2.6rem;
+  font-weight:800;
+  text-align:center;
+}
+
+.section-subtitle{
+  max-width:850px;
+  margin:15px auto 60px;
+  text-align:center;
+  color:var(--muted);
+}
+
+/* HERO */
+.hero{
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  gap:40px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+
+.video-wrapper{
+  flex:1;
+  border-radius:22px;
+  overflow:hidden;
+  border:1px solid var(--border);
+}
+
+video{
+  width:100%;
+  height:420px;
+  object-fit:cover;
+}
+
+.hero-text{
+  flex:1;
+}
+
+.hero-text h1{
+  font-size:3rem;
+  font-weight:800;
+}
+
+.hero-text p{
+  margin-top:15px;
+  color:var(--muted);
+}
+
+.cta-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:15px 30px;
+  border-radius:18px;
+  border:none;
+  cursor:pointer;
+  font-weight:800;
+  margin-top:25px;
+  text-decoration:none;
+}
+
+.cta-primary{
+  background:var(--primary);
+  color:black;
+}
+
+.cta-whatsapp{
+  background:#25D366;
+  color:white;
+}
+
+/* SERVICES */
+.services-grid{
+  max-width:1150px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+  gap:25px;
+}
+
+.service-card{
+  border-radius:20px;
+  border:1px solid var(--border);
+  background:var(--card);
+  overflow:hidden;
+}
+
+.service-card img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+}
+
+.service-card h3{
+  padding:15px;
+  font-size:1.2rem;
+  font-weight:800;
+}
+
+.service-card p{
+  padding:0 15px 20px;
+  color:var(--muted);
+}
+
+/* FOOTER */
+footer{
+  padding:60px 20px;
+  border-top:1px solid var(--border);
+  text-align:center;
+  color:var(--muted);
+}
+</style>
 </head>
 
 <body>
 
-<!-- ================= NAVBAR ================= -->
 <header>
   <div class="nav-container">
 
@@ -30,386 +216,154 @@
       <img src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/logo.jpg">
     </div>
 
-    <div class="nav-right">
+    <!-- SIDE BY SIDE NAV -->
+    <nav class="desktop-nav">
+      <a href="#home" data-key="nav_home">Home</a>
+      <a href="#services" data-key="nav_services">Services</a>
+      <a href="#opportunities" data-key="nav_opportunities">Opportunities</a>
+      <a href="#about" data-key="nav_about">About</a>
+      <a href="#contact" data-key="nav_contact">Contact</a>
+    </nav>
 
-      <!-- Language -->
-      <div class="language-switcher">
-        <button class="lang-btn active" data-lang="en">🇬🇧</button>
-        <button class="lang-btn" data-lang="fr">🇫🇷</button>
-      </div>
-
-      <!-- Desktop Nav -->
-      <nav class="desktop-nav">
-        <a class="nav-link active" data-section="home" data-translate="nav_home">Home</a>
-        <a class="nav-link" data-section="how-it-works" data-translate="nav_how">How It Works</a>
-        <a class="nav-link" data-section="services" data-translate="nav_services">Services</a>
-        <a class="nav-link" data-section="opportunities" data-translate="nav_opportunities">Opportunities</a>
-        <a class="nav-link" data-section="about" data-translate="nav_about">About</a>
-        <a class="nav-link" data-section="contact" data-translate="nav_contact">Contact</a>
-      </nav>
-
-      <!-- Hamburger -->
-      <div class="hamburger" onclick="toggleMenu()">
-        <i class="fas fa-bars"></i>
-      </div>
-
+    <!-- LANG -->
+    <div class="language-switcher">
+      <button class="lang-btn active" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="fr">FR</button>
     </div>
-  </div>
 
-  <!-- Mobile Menu -->
-  <div class="mobile-menu" id="mobileMenu">
-    <div class="mobile-scroll-nav">
-      <a class="nav-link" data-section="home" data-translate="nav_home">Home</a>
-      <a class="nav-link" data-section="how-it-works" data-translate="nav_how">How It Works</a>
-      <a class="nav-link" data-section="services" data-translate="nav_services">Services</a>
-      <a class="nav-link" data-section="opportunities" data-translate="nav_opportunities">Opportunities</a>
-      <a class="nav-link" data-section="about" data-translate="nav_about">About</a>
-      <a class="nav-link" data-section="contact" data-translate="nav_contact">Contact</a>
-    </div>
   </div>
 </header>
 
-
-<!-- ================= HOME ================= -->
-<section id="home" class="content-section active">
-
+<!-- HOME -->
+<section id="home">
   <div class="hero">
 
-    <!-- HERO VIDEO -->
-    <div class="hero-left">
-      <div class="video-wrapper modern-video">
-        <video autoplay muted loop playsinline>
-          <source src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/i%5B1%5D.mp4">
-        </video>
-
-        <div class="video-overlay">
-          <h3 data-translate="hero_overlay">Your Journey Starts Here</h3>
-        </div>
-      </div>
-
-      <a href="https://wa.me/393509985488"
-         target="_blank"
-         class="cta-btn modern-btn whatsapp-btn">
-        <i class="fab fa-whatsapp"></i>
-        <span data-translate="chat_whatsapp">Chat on WhatsApp</span>
-      </a>
-    </div>
-
-    <!-- HERO RIGHT -->
-    <div class="hero-right">
-      <h1 data-translate="hero_title">Explore Opportunities Worldwide 🌍</h1>
-      <p data-translate="hero_subtitle">
-        Discover pathways for study, work, training, and relocation with calm guidance.
-      </p>
-
-      <button class="cta-btn modern-btn primary-btn"
-              data-bs-toggle="modal"
-              data-bs-target="#consultationModal">
-        🚀 <span data-translate="start_journey">Start Your Journey Now</span>
-      </button>
-    </div>
-
-  </div>
-</section>
-
-
-<!-- ================= SERVICES ================= -->
-<section id="services" class="content-section">
-
-  <div class="page-container">
-
-    <h2 class="section-title" data-translate="services_title">Our Services</h2>
-
-    <p class="section-subtitle" data-translate="services_intro">
-      Moving abroad is not about buying a service — it’s about getting the right guidance at the right time.
-      At TO Abroad, our support adapts to your goal, your background, and your destination.
-    </p>
-
-    <!-- Service Cards -->
-    <div class="grid-cards">
-
-      <div class="service-card">
-        <img src="https://thetoabroad.com/images/new/Opportunity.jpg">
-        <h3 data-translate="s1_title">Study Abroad Guidance</h3>
-        <p data-translate="s1_desc">
-          Guidance for individuals planning to pursue international education.
-        </p>
-      </div>
-
-      <div class="service-card">
-        <img src="https://thetoabroad.com/images/new/hero2.jpg">
-        <h3 data-translate="s2_title">Work, Training & Exposure Pathways</h3>
-        <p data-translate="s2_desc">
-          Guidance for those seeking international experience, training, or early-career exposure.
-        </p>
-      </div>
-
-      <div class="service-card">
-        <img src="https://thetoabroad.com/images/new/opportunities1.jpg">
-        <h3 data-translate="s3_title">Visa & Relocation Guidance</h3>
-        <p data-translate="s3_desc">
-          Structured guidance for visa preparation and relocation steps.
-        </p>
-      </div>
-
-      <div class="service-card">
-        <img src="https://thetoabroad.com/images/new/Hero.jpg">
-        <h3 data-translate="s4_title">Scholarships & Funding Guidance</h3>
-        <p data-translate="s4_desc">
-          Guidance for individuals exploring funding opportunities.
-        </p>
-      </div>
-
-      <div class="service-card">
-        <img src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/2.png">
-        <h3 data-translate="s5_title">Arrival & First-Step Support</h3>
-        <p data-translate="s5_desc">
-          Guidance continues after arrival for those who relocate.
-        </p>
-      </div>
-    </div>
-
-    <!-- Flexibility -->
-    <div class="highlight-box">
-      <h3 data-translate="flex_title">Support That Adapts to You</h3>
-      <p data-translate="flex_text">
-        You may need one service or several. You may join the journey at different stages.
-        Our role is to guide you clearly, calmly, and professionally.
-      </p>
-    </div>
-
-    <!-- CTA -->
-    <div class="cta-section">
-      <h3 data-translate="cta_services_title">Not Sure Which Support You Need?</h3>
-      <p data-translate="cta_services_text">
-        That’s completely normal. Let’s talk about your goal and identify the next steps together.
-      </p>
-
-      <a href="https://wa.me/393509985488" target="_blank"
-         class="cta-btn modern-btn whatsapp-btn">
-        <i class="fab fa-whatsapp"></i>
-        <span data-translate="talk_expert">Talk to an Expert</span>
-      </a>
-
-      <button class="cta-btn modern-btn primary-btn"
-              data-bs-toggle="modal"
-              data-bs-target="#consultationModal">
-        <span data-translate="book_consultation">Book a Consultation</span>
-      </button>
-    </div>
-
-  </div>
-</section>
-
-
-<!-- ================= OPPORTUNITIES ================= -->
-<section id="opportunities" class="content-section">
-
-  <div class="page-container">
-
-    <h2 class="section-title" data-translate="opp_title">Opportunity Is Not One Thing</h2>
-
-    <p class="section-subtitle" data-translate="opp_intro">
-      Opportunity abroad does not only mean studying or working.
-      The right path depends on where you are now and what you are aiming for.
-    </p>
-
-    <div class="grid-cards">
-
-      <div class="service-card">
-        <img src="https://img.jagranjosh.com/images/2024/October/21102024/Scholarships-in-USA-(1).webp">
-        <h3 data-translate="opp1">🎓 Education-Based Pathways</h3>
-      </div>
-
-      <div class="service-card">
-        <img src="https://yea.gov.gh/wp-content/uploads/2025/04/abroad.jpg">
-        <h3 data-translate="opp2">🎯 Training & Exposure Pathways</h3>
-      </div>
-
-      <div class="service-card">
-        <img src="https://tribuneonlineng.com/wp-content/uploads/2022/07/Reasons-to-go-Abroad.png">
-        <h3 data-translate="opp3">✈️ Visit & Short-Term Pathways</h3>
-      </div>
-
-      <div class="service-card">
-        <img src="https://www.credila.com/_next/image?url=%2Fimages%2Farticles%2FWhere-to-Study-Abroad-Countries-for-Education-%26-Experience2.jpg&w=1920&q=75">
-        <h3 data-translate="opp4">💰 Funded & Supported Pathways</h3>
-      </div>
-
-    </div>
-
-    <div class="cta-section">
-      <h3 data-translate="final_cta">Not Sure Which Path Fits You?</h3>
-      <p data-translate="final_cta_text">
-        You don’t need to have everything figured out. Start with a conversation.
-      </p>
-
-      <button class="cta-btn modern-btn primary-btn"
-              data-bs-toggle="modal"
-              data-bs-target="#consultationModal">
-        <span data-translate="book_consultation">Start Your Journey Now</span>
-      </button>
-    </div>
-
-  </div>
-</section>
-
-
-<!-- ================= ABOUT ================= -->
-<section id="about" class="content-section">
-
-  <div class="page-container">
-
-    <h2 class="section-title" data-translate="about_title">About TO Abroad</h2>
-
-    <!-- Video Background Style -->
-    <div class="about-video">
+    <div class="video-wrapper">
       <video autoplay muted loop playsinline>
-        <source src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/about.mp4">
+        <source src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/i%5B1%5D.mp4">
       </video>
-      <div class="about-overlay">
-        <h3 data-translate="about_overlay">Guidance Built on Clarity and Trust</h3>
-      </div>
     </div>
 
-    <!-- Meet Team -->
-    <h3 class="mini-title" data-translate="team_title">Meet Our Team</h3>
-
-    <div class="grid-cards">
-
-      <div class="team-card">
-        <img src="https://thetoabroad.com/images/resource/Lambert.JPG">
-        <h4>Lambert Gisubizo</h4>
-      </div>
-
-      <div class="team-card">
-        <img src="https://thetoabroad.com/images/resource/team-4.jpg">
-        <h4>Lyson Jonathan</h4>
-        <p data-translate="consultant">Consultant</p>
-      </div>
-
-      <div class="team-card">
-        <img src="https://thetoabroad.com/images/new/Vainq.jpeg">
-        <h4>SEZERANO Vainqueur</h4>
-        <p>CEO & Founder</p>
-      </div>
-
-    </div>
-
-    <div class="highlight-box">
-      <h3 data-translate="why_title">Why We’re the Right Choice for You</h3>
-      <p data-translate="why_text">
-        Choosing TO Abroad means partnering with a team that understands your dream
-        and guides you every step of the way with transparency and real global connections.
+    <div class="hero-text">
+      <h1 id="hero_title">Explore Opportunities Worldwide 🌍</h1>
+      <p id="hero_subtitle">
+        Discover the right path for study, work, training, relocation, and global exposure.
       </p>
+
+      <a class="cta-btn cta-primary" href="#contact">
+        🚀 Start Your Journey
+      </a>
+
+      <a class="cta-btn cta-whatsapp"
+         href="https://wa.me/393509985488"
+         target="_blank">
+        <i class="fab fa-whatsapp"></i> WhatsApp Us
+      </a>
     </div>
 
   </div>
 </section>
 
+<!-- SERVICES -->
+<section id="services">
+  <h2 class="section-title">Our Services</h2>
+  <p class="section-subtitle">
+    Support that adapts to your journey abroad.
+  </p>
 
-<!-- ================= CONTACT ================= -->
-<section id="contact" class="content-section">
-
-  <div class="page-container">
-
-    <h2 class="section-title" data-translate="contact_title">Contact Us</h2>
-
-    <p class="section-subtitle" data-translate="contact_intro">
-      If you have questions about moving abroad, preparation, or next steps, you’re welcome to reach out.
-      Conversations should be clear, calm, and helpful.
-    </p>
-
-    <div class="cta-section">
-      <a href="https://wa.me/393509985488"
-         target="_blank"
-         class="cta-btn modern-btn whatsapp-btn">
-        <i class="fab fa-whatsapp"></i>
-        <span data-translate="message_us">Message Us on WhatsApp</span>
-      </a>
-
-      <button class="cta-btn modern-btn primary-btn"
-              data-bs-toggle="modal"
-              data-bs-target="#consultationModal">
-        <span data-translate="book_consultation">Book Now (Start Your Journey)</span>
-      </button>
+  <div class="services-grid">
+    <div class="service-card">
+      <img src="https://thetoabroad.com/images/new/Opportunity.jpg">
+      <h3>Study Abroad Guidance</h3>
+      <p>Admissions, programs, documents, scholarships.</p>
     </div>
 
+    <div class="service-card">
+      <img src="https://thetoabroad.com/images/new/hero2.jpg">
+      <h3>Work & Training Pathways</h3>
+      <p>International training and professional exposure guidance.</p>
+    </div>
+
+    <div class="service-card">
+      <img src="https://thetoabroad.com/images/new/opportunities1.jpg">
+      <h3>Visa & Relocation Guidance</h3>
+      <p>Clear direction for visa preparation and relocation steps.</p>
+    </div>
   </div>
 </section>
 
+<!-- OPPORTUNITIES -->
+<section id="opportunities">
+  <h2 class="section-title">Opportunities</h2>
+  <p class="section-subtitle" id="opp_text">
+    Opportunities abroad include study, work, relocation, training, and long-term positioning.
+  </p>
+</section>
 
-<!-- ================= FOOTER ================= -->
-<footer>
+<!-- ABOUT -->
+<section id="about">
+  <h2 class="section-title">About TO Abroad</h2>
+  <p class="section-subtitle" id="about_text">
+    We guide individuals step-by-step toward global opportunities.
+  </p>
+</section>
 
-  <div class="footer-modern">
+<!-- CONTACT -->
+<section id="contact">
+  <h2 class="section-title">Contact Us</h2>
+  <p class="section-subtitle" id="contact_text">
+    Start with a conversation — we will guide you clearly.
+  </p>
 
-    <div class="footer-brand">
-      <img src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/logo.jpg">
-      <p data-translate="footer_desc">
-        TO Abroad supports individuals through international mobility with calm, structured guidance.
-      </p>
-    </div>
-
-    <div class="footer-nav">
-      <a class="nav-link" data-section="home" data-translate="nav_home">Home</a>
-      <a class="nav-link" data-section="services" data-translate="nav_services">Services</a>
-      <a class="nav-link" data-section="opportunities" data-translate="nav_opportunities">Opportunities</a>
-      <a class="nav-link" data-section="about" data-translate="nav_about">About</a>
-      <a class="nav-link" data-section="contact" data-translate="nav_contact">Contact</a>
-    </div>
-
-    <!-- Social -->
-    <div class="footer-social">
-      <a href="https://www.tiktok.com/@toabroad?_r=1&_t=ZN-93FrKwnznWg" target="_blank">
-        <i class="fab fa-tiktok"></i>
-      </a>
-      <a href="https://www.tiktok.com/@toabroad?_r=1&_t=ZN-93FrKwnznWg" target="_blank">
-        <i class="fab fa-instagram"></i>
-      </a>
-      <a href="https://whatsapp.com/channel/0029VbC9RgHLo4ho1cTR2n3o" target="_blank">
-        <i class="fab fa-whatsapp"></i>
-      </a>
-    </div>
-
+  <div style="text-align:center;">
+    <a class="cta-btn cta-whatsapp"
+       href="https://wa.me/393509985488"
+       target="_blank">
+      <i class="fab fa-whatsapp"></i>
+      Message on WhatsApp
+    </a>
   </div>
+</section>
 
-  <div class="copyright">
-    © TO Abroad — All Rights Reserved
-  </div>
-
+<footer id="footer_text">
+  © TO Abroad — All Rights Reserved
 </footer>
 
+<script>
+/* FULL LANGUAGE SWITCH */
+const translations = {
+  fr:{
+    hero_title:"Explorez des opportunités dans le monde 🌍",
+    hero_subtitle:"Trouvez la meilleure voie pour étudier, travailler, vous former ou vous installer.",
+    opp_text:"Les opportunités à l'étranger incluent les études, le travail, la relocalisation et la formation.",
+    about_text:"Nous accompagnons chaque personne étape par étape vers des opportunités mondiales.",
+    contact_text:"Commencez par une conversation — nous vous guiderons clairement.",
+    footer_text:"© TO Abroad — Tous droits réservés"
+  }
+};
 
-<!-- MODAL -->
-<div class="modal fade" id="consultationModal" tabindex="-1">
-  <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" data-translate="modal_title">Book a Consultation</h5>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-      </div>
+document.querySelectorAll(".lang-btn").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll(".lang-btn").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
 
-      <div class="modal-body">
-        <p data-translate="modal_desc">
-          Tell us what you are exploring and our team will contact you quickly.
-        </p>
+    const lang = btn.dataset.lang;
 
-        <form>
-          <input class="form-control mb-3" placeholder="Full Name">
-          <input class="form-control mb-3" placeholder="Email Address">
-          <textarea class="form-control mb-3" placeholder="Message"></textarea>
-          <button class="btn btn-primary w-100">
-            <span data-translate="send_message">Send Message</span>
-          </button>
-        </form>
-      </div>
-    </div>
-  </div>
-</div>
+    if(lang==="en"){
+      location.reload();
+    }
 
+    if(lang==="fr"){
+      document.getElementById("hero_title").innerText=translations.fr.hero_title;
+      document.getElementById("hero_subtitle").innerText=translations.fr.hero_subtitle;
+      document.getElementById("opp_text").innerText=translations.fr.opp_text;
+      document.getElementById("about_text").innerText=translations.fr.about_text;
+      document.getElementById("contact_text").innerText=translations.fr.contact_text;
+      document.getElementById("footer_text").innerText=translations.fr.footer_text;
+    }
+  });
+});
+</script>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script src="App.js"></script>
 </body>
 </html>
