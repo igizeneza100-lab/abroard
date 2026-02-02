@@ -1,72 +1,535 @@
-function toggleMenu() {
-  document.getElementById("mobileMenu").classList.toggle("show");
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TO Abroad - Your Journey Abroad Starts Here</title>
+
+  <!-- FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- ICONS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- BOOTSTRAP -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+:root {
+  --primary:#00aaff;
+  --dark:#000;
+  --border:rgba(255,255,255,0.12);
+  --card:rgba(255,255,255,0.06);
+  --text:#fff;
+  --muted:rgba(255,255,255,0.7);
 }
 
-/* SECTION NAVIGATION */
-document.querySelectorAll(".nav-link").forEach(link => {
-  link.addEventListener("click", () => {
-    const sectionId = link.getAttribute("data-section");
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:"Inter",sans-serif;
+  background:black;
+  color:white;
+}
 
-    document.querySelectorAll(".content-section").forEach(sec => {
-      sec.classList.remove("active");
-    });
+a{text-decoration:none}
 
-    document.getElementById(sectionId).classList.add("active");
-  });
-});
+/* NAVBAR */
+header{
+  position:fixed;
+  top:0;left:0;right:0;
+  z-index:999;
+  background:rgba(0,0,0,0.92);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(14px);
+  padding:14px 0;
+}
+.nav-container{
+  max-width:1300px;
+  margin:auto;
+  padding:0 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo img{height:55px;}
 
-/* TRANSLATIONS */
-const translations = {
-  fr: {
-    nav_home: "Accueil",
-    nav_how: "Comment ça marche",
-    nav_services: "Services",
-    nav_opportunities: "Opportunités",
-    nav_about: "À propos",
-    nav_contact: "Contact",
+.nav-right{
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
 
-    hero_title: "Explorez des opportunités dans le monde 🌍",
-    hero_subtitle: "Trouvez le bon chemin pour étudier, travailler ou vous installer.",
-    start_journey: "Commencer maintenant",
-    chat_whatsapp: "Discuter sur WhatsApp",
+.language-switcher{
+  display:flex;
+  gap:10px;
+}
+.lang-btn{
+  border:1px solid var(--border);
+  background:transparent;
+  color:var(--muted);
+  padding:7px 14px;
+  border-radius:10px;
+  font-weight:700;
+  cursor:pointer;
+}
+.lang-btn.active{
+  background:var(--primary);
+  color:black;
+}
 
-    faq_title: "Questions Fréquentes",
-    faq1_q: "Proposez-vous des forfaits fixes ?",
-    faq1_a: "Non. Notre accompagnement s’adapte à votre parcours.",
-    faq2_q: "Puis-je commencer avec un seul service ?",
-    faq2_a: "Oui. Certains ont besoin d’un seul pas, d’autres d’un suivi complet.",
-    faq3_q: "Comment commencer ?",
-    faq3_a: "Commencez par une conversation.",
+.desktop-nav{
+  display:flex;
+  gap:22px;
+}
+.desktop-nav a{
+  color:var(--muted);
+  font-weight:700;
+  cursor:pointer;
+}
+.desktop-nav a:hover,
+.desktop-nav a.active{
+  color:var(--primary);
+}
 
-    services_title: "Nos Services",
-    services_intro: "Partir à l’étranger n’est pas acheter un service, c’est recevoir le bon accompagnement.",
+.hamburger{
+  display:none;
+  font-size:1.8rem;
+  cursor:pointer;
+}
 
-    flex_title: "Un soutien qui s’adapte à vous",
-    flex_text: "Vous pouvez avoir besoin d’un service ou de plusieurs. Nous vous guidons clairement.",
+/* MOBILE MENU */
+.mobile-menu{
+  position:fixed;
+  top:78px;
+  left:0;right:0;
+  background:rgba(0,0,0,0.96);
+  padding:18px;
+  display:none;
+  z-index:999;
+}
+.mobile-menu.show{display:block;}
+.mobile-scroll-nav{
+  display:flex;
+  gap:16px;
+  overflow-x:auto;
+}
+.mobile-scroll-nav a{
+  flex-shrink:0;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,0.05);
+  padding:10px 18px;
+  border-radius:14px;
+  color:white;
+  font-weight:700;
+}
 
-    footer_desc: "Votre partenaire de confiance pour les opportunités internationales.",
-    follow_us: "Suivez-nous",
+/* SECTIONS */
+.content-section{
+  display:none;
+  min-height:100vh;
+  padding:120px 30px 80px;
+}
+.content-section.active{display:block;}
 
-    modal_title: "Réserver une consultation",
-    modal_desc: "Expliquez votre objectif et nous vous guiderons."
-  }
-};
+.section-title{
+  font-size:2.6rem;
+  font-weight:900;
+  text-align:center;
+  margin-bottom:15px;
+}
+.section-subtitle{
+  max-width:850px;
+  margin:0 auto 60px;
+  text-align:center;
+  color:var(--muted);
+  font-size:1.05rem;
+}
 
-/* LANGUAGE SWITCH */
-document.querySelectorAll(".lang-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
+/* HERO */
+.hero{
+  display:flex;
+  gap:40px;
+  align-items:center;
+}
+.hero-left,.hero-right{flex:1;}
 
-    const lang = btn.dataset.lang;
+.video-wrapper{
+  border-radius:24px;
+  overflow:hidden;
+  border:1px solid var(--border);
+  box-shadow:0 0 40px rgba(0,170,255,0.25);
+}
+video{
+  width:100%;
+  height:520px;
+  object-fit:cover;
+}
 
-    if (!translations[lang]) return;
+.cta-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  border-radius:16px;
+  padding:16px 34px;
+  font-weight:800;
+  border:none;
+  cursor:pointer;
+  transition:0.3s;
+}
+.cta-btn:hover{transform:translateY(-4px);}
+.cta-primary{
+  background:var(--primary);
+  color:black;
+}
+.cta-whatsapp{
+  background:#25D366;
+  color:white;
+  margin-top:18px;
+}
 
-    document.querySelectorAll("[data-translate]").forEach(el => {
-      const key = el.getAttribute("data-translate");
-      if (translations[lang][key]) {
-        el.innerText = translations[lang][key];
-      }
-    });
-  });
-});
+/* FAQ */
+.faq-section{
+  max-width:1000px;
+  margin:90px auto 0;
+  text-align:center;
+}
+.faq-card{
+  margin-top:18px;
+  padding:22px;
+  border-radius:18px;
+  border:1px solid var(--border);
+  background:var(--card);
+}
+
+/* SERVICES */
+.services-grid{
+  max-width:1100px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:25px;
+}
+.service-card{
+  border-radius:20px;
+  overflow:hidden;
+  border:1px solid var(--border);
+  background:var(--card);
+}
+.service-card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+}
+.service-card h3{
+  padding:15px;
+  font-size:1.25rem;
+  font-weight:800;
+}
+.service-card p{
+  padding:0 15px 20px;
+  color:var(--muted);
+  font-size:0.95rem;
+}
+
+/* FLEX BOX */
+.flex-box{
+  max-width:950px;
+  margin:60px auto;
+  padding:30px;
+  border-radius:20px;
+  border:1px solid var(--border);
+  background:rgba(0,170,255,0.08);
+  text-align:center;
+}
+
+/* FOOTER */
+footer{
+  background:rgba(0,0,0,0.92);
+  border-top:1px solid var(--border);
+  padding:70px 20px 30px;
+}
+.footer-main{
+  max-width:1100px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:40px;
+}
+.footer-brand img{height:60px;}
+.social-icons a{
+  font-size:1.7rem;
+  margin-right:16px;
+  color:white;
+  transition:0.3s;
+}
+.social-icons a:hover{color:var(--primary);}
+.copyright{
+  margin-top:50px;
+  padding-top:20px;
+  border-top:1px solid var(--border);
+  text-align:center;
+  color:var(--muted);
+}
+
+/* RESPONSIVE */
+@media(max-width:992px){
+  .hero{flex-direction:column;}
+  video{height:340px;}
+  .desktop-nav{display:none;}
+  .hamburger{display:block;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+  <div class="nav-container">
+
+    <div class="logo">
+      <img src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/logo.jpg">
+    </div>
+
+    <div class="nav-right">
+
+      <!-- LANGUAGE -->
+      <div class="language-switcher">
+        <button class="lang-btn active" data-lang="en">🇬🇧 EN</button>
+        <button class="lang-btn" data-lang="fr">🇫🇷 FR</button>
+      </div>
+
+      <!-- NAV -->
+      <nav class="desktop-nav">
+        <a class="nav-link active" data-section="home" data-translate="nav_home">Home</a>
+        <a class="nav-link" data-section="services" data-translate="nav_services">Services</a>
+        <a class="nav-link" data-section="opportunities" data-translate="nav_opportunities">Opportunities</a>
+        <a class="nav-link" data-section="about" data-translate="nav_about">About</a>
+        <a class="nav-link" data-section="contact" data-translate="nav_contact">Contact</a>
+      </nav>
+
+      <div class="hamburger" onclick="toggleMenu()">
+        <i class="fas fa-bars"></i>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-scroll-nav">
+      <a class="nav-link" data-section="home" data-translate="nav_home">Home</a>
+      <a class="nav-link" data-section="services" data-translate="nav_services">Services</a>
+      <a class="nav-link" data-section="opportunities" data-translate="nav_opportunities">Opportunities</a>
+      <a class="nav-link" data-section="about" data-translate="nav_about">About</a>
+      <a class="nav-link" data-section="contact" data-translate="nav_contact">Contact</a>
+    </div>
+  </div>
+</header>
+
+<!-- HOME -->
+<section id="home" class="content-section active">
+  <div class="hero">
+
+    <div class="hero-left">
+      <div class="video-wrapper">
+        <video autoplay muted loop playsinline>
+          <source src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/i%5B1%5D.mp4">
+        </video>
+      </div>
+
+      <a class="cta-btn cta-whatsapp"
+         href="https://wa.me/393509985488"
+         target="_blank">
+        <i class="fab fa-whatsapp"></i>
+        <span data-translate="chat_whatsapp">Chat on WhatsApp</span>
+      </a>
+    </div>
+
+    <div class="hero-right">
+      <h1 data-translate="hero_title">Explore Opportunities Worldwide 🌍</h1>
+      <p data-translate="hero_subtitle">
+        Discover the right path for study, work, training, or relocation.
+      </p>
+
+      <button class="cta-btn cta-primary"
+              data-bs-toggle="modal"
+              data-bs-target="#consultationModal">
+        🚀 <span data-translate="start_journey">Start Your Journey Now</span>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- FAQ -->
+  <div class="faq-section">
+    <h2 data-translate="faq_title">Frequently Asked Questions</h2>
+
+    <div class="faq-card">
+      <h4 data-translate="faq1_q">Do you offer fixed packages?</h4>
+      <p data-translate="faq1_a">No. Our support adapts to your journey.</p>
+    </div>
+
+    <div class="faq-card">
+      <h4 data-translate="faq2_q">Can I start with one service?</h4>
+      <p data-translate="faq2_a">Yes. Some people need one step, others need full guidance.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="content-section">
+  <h2 class="section-title" data-translate="services_title">Our Services</h2>
+  <p class="section-subtitle" data-translate="services_intro">
+    Moving abroad is not about buying a service — it’s about getting the right guidance.
+  </p>
+
+  <div class="services-grid">
+
+    <div class="service-card">
+      <img src="https://thetoabroad.com/images/new/Opportunity.jpg">
+      <h3>Study Abroad Guidance</h3>
+      <p>Program direction, admission guidance, document preparation, funding support.</p>
+    </div>
+
+    <div class="service-card">
+      <img src="https://thetoabroad.com/images/new/hero2.jpg">
+      <h3>Work, Training & Exposure Pathways</h3>
+      <p>Step-by-step direction through international work and training opportunities.</p>
+    </div>
+
+    <div class="service-card">
+      <img src="https://thetoabroad.com/images/new/opportunities1.jpg">
+      <h3>Visa & Relocation Guidance</h3>
+      <p>Visa requirements, document guidance, appointments, pre-departure preparation.</p>
+    </div>
+
+    <div class="service-card">
+      <img src="https://thetoabroad.com/images/new/Hero.jpg">
+      <h3>Scholarships & Funding Guidance</h3>
+      <p>Eligibility guidance, timeline clarification, scholarship preparation support.</p>
+    </div>
+
+    <div class="service-card">
+      <img src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/2.png">
+      <h3>Arrival & First-Step Support</h3>
+      <p>Residence permit direction, insurance guidance, first-month orientation.</p>
+    </div>
+
+  </div>
+
+  <div class="flex-box">
+    <h3 data-translate="flex_title">Support That Adapts to You</h3>
+    <p data-translate="flex_text">
+      You may need one service or several. Our role is to guide you clearly and calmly.
+    </p>
+  </div>
+</section>
+
+<!-- OPPORTUNITIES -->
+<section id="opportunities" class="content-section">
+  <h2 class="section-title">Opportunity Is Not One Thing</h2>
+  <p class="section-subtitle">
+    Opportunity abroad does not only mean studying or working. It can mean relocation, training,
+    visits, exposure, and positioning for long-term goals.
+  </p>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="content-section">
+  <h2 class="section-title">About TO Abroad</h2>
+
+  <div class="video-wrapper" style="max-width:1000px;margin:auto;">
+    <video autoplay muted loop playsinline>
+      <source src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/about.mp4">
+    </video>
+  </div>
+
+  <div style="margin-top:60px;text-align:center;">
+    <h2>Meet Our Team</h2>
+    <p class="section-subtitle">A trusted team guiding your journey abroad.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="content-section">
+  <h2 class="section-title">Contact Us</h2>
+  <p class="section-subtitle">
+    Conversations should be clear, calm, and helpful.
+  </p>
+
+  <div style="text-align:center;">
+    <a class="cta-btn cta-whatsapp"
+       href="https://wa.me/393509985488"
+       target="_blank">
+      <i class="fab fa-whatsapp"></i>
+      Message Us
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-main">
+
+    <div class="footer-brand">
+      <img src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/logo.jpg">
+      <p data-translate="footer_desc">
+        Your trusted partner for global opportunities.
+      </p>
+    </div>
+
+    <div>
+      <h4 data-translate="follow_us">Follow Us</h4>
+      <div class="social-icons">
+        <a href="https://www.tiktok.com/@toabroad?_r=1&_t=ZN-93FrKwnznWg" target="_blank">
+          <i class="fab fa-tiktok"></i>
+        </a>
+        <a href="https://www.tiktok.com/@toabroad?_r=1&_t=ZN-93FrKwnznWg" target="_blank">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://whatsapp.com/channel/0029VbC9RgHLo4ho1cTR2n3o" target="_blank">
+          <i class="fab fa-whatsapp"></i>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="copyright">
+    © TO Abroad — All Rights Reserved
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal fade" id="consultationModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header" style="background:var(--primary);color:black;">
+        <h5 class="modal-title">Book a Consultation</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <form>
+          <input class="form-control mb-3" placeholder="Full Name">
+          <input class="form-control mb-3" placeholder="Email">
+          <textarea class="form-control mb-3" placeholder="Message"></textarea>
+          <button class="btn btn-primary w-100">Send</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="App.js"></script>
+</body>
+</html>
