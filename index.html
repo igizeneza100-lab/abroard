@@ -274,12 +274,14 @@
 /* --- Specific Title Sizing for Both Sides --- */
 .hero h1, 
 .hero-right h1 {
-    font-size: 1.6rem !important; /* Premium, smaller size */
+    font-size: 1.6rem !important;
     font-weight: 800;
     color: #ffffff;
-    margin-bottom: 10px;
+    margin-bottom: 20px;
     line-height: 1.2;
     letter-spacing: -0.5px;
+    text-align: center; /* This centers the text */
+    width: 100%;        /* This ensures it takes full width to align center */
 }
 
 .hero p[data-translate*="subtitle"], 
@@ -1714,19 +1716,24 @@ img[src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/logo.jpg"] {
         </a>
     </div>
 </div>
-        </div> <div class="hero-right">
-                <h1 data-translate="hero_title">Explore Opportunities Worldwide </h1>
-                <p data-translate="hero_subtitle">Discover countries where your profile fits best for study, work, or relocation.</p>
-                <div class="slide-card">
-                    <div id="countrySlideArea"></div>
-                    <button class="cta-btn cta-primary" data-bs-toggle="modal" data-bs-target="#consultationModal">
-                         <span data-translate="start_journey">Start Your Journey Now</span>
-                    </button>
-                    <p class="form-info" data-translate="form_info">Fill the form and our team will contact you quickly.</p>
-                    <div class="dots" id="countryDots"></div>
-                </div>
-            </div>
         </div>
+       
+        <div class="hero-right" style="text-align: center; display: flex; flex-direction: column; align-items: center; width: 100%;">
+    <h1 data-translate="hero_title" style="width: 100%;">Explore Opportunities Worldwide</h1>
+    
+    <p data-translate="hero_subtitle" style="margin-left: auto; margin-right: auto; max-width: 800px;">
+        Discover countries where your profile fits best for study, work, or relocation.
+    </p>
+
+    <div class="slide-card" style="width: 100%; max-width: 500px;">
+        <div id="countrySlideArea"></div>
+        <button class="cta-btn cta-primary" data-bs-toggle="modal" data-bs-target="#consultationModal">
+            <span data-translate="start_journey">Start Your Journey Now</span>
+        </button>
+        <p class="form-info" data-translate="form_info">Fill the form and our team will contact you quickly.</p>
+        <div class="dots" id="countryDots"></div>
+    </div>
+</div>
         
         <div class="success-stories">
             <h2 class="section-title" data-translate="success_stories">Success Stories</h2>
