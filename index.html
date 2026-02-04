@@ -272,6 +272,7 @@
 }
 
 /* --- Specific Title Sizing for Both Sides --- */
+/* --- Specific Title Sizing for Both Sides --- */
 .hero h1, 
 .hero-right h1 {
     font-size: 1.6rem !important;
@@ -282,15 +283,6 @@
     letter-spacing: -0.5px;
     text-align: center; /* This centers the text */
     width: 100%;        /* This ensures it takes full width to align center */
-}
-
-.hero p[data-translate*="subtitle"], 
-.hero-right p {
-    font-size: 0.95rem !important; /* Clean, readable subtitle size */
-    color: #a0a0a0;
-    line-height: 1.5;
-    margin-bottom: 25px;
-    max-width: 480px;
 }
 
 /* --- Mobile Fix --- */
@@ -1669,12 +1661,12 @@ img[src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/logo.jpg"] {
                     <button class="lang-btn" data-lang="fr">FR</button>
                 </div>
                 <nav class="desktop-nav">
-                    <a href="#" class="nav-link active" data-section="home" data-translate="home">Home</a>
-                    <a href="#" class="nav-link" data-section="how-it-works" data-translate="how_it_works">How It Works</a>
-                    <a href="#" class="nav-link" data-section="services" data-translate="services">Services</a>
-                    <a href="#" class="nav-link" data-section="opportunities" data-translate="opportunities">Opportunities</a>
-                    <a href="#" class="nav-link" data-section="about" data-translate="about">About</a>
-                    <a href="#" class="nav-link" data-section="contact" data-translate="contact">Contact</a>
+                    <a href="#" class="nav-link active" data-section="home">HOME</a>
+                    <a href="#" class="nav-link" data-section="how-it-works">HOW IT WORKS</a>
+                    <a href="#" class="nav-link" data-section="services">SERVICES</a>
+                    <a href="#" class="nav-link" data-section="opportunities">OPPORTUNITIES</a>
+                    <a href="#" class="nav-link" data-section="about">ABOUT US</a>
+                    <a href="#" class="nav-link" data-section="contact">CONTACT</a>
                 </nav>
                 <div class="hamburger" onclick="toggleMenu()">
                     <i class="fas fa-bars"></i>
@@ -1683,12 +1675,12 @@ img[src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/logo.jpg"] {
         </div>
         <div class="mobile-menu" id="mobileMenu">
             <div class="mobile-scroll-nav">
-                <a href="#" class="nav-link" data-section="home" data-translate="home">Home</a>
-                <a href="#" class="nav-link" data-section="how-it-works" data-translate="how_it_works">How It Works</a>
-                <a href="#" class="nav-link" data-section="services" data-translate="services">Services</a>
-                <a href="#" class="nav-link" data-section="opportunities" data-translate="opportunities">Opportunities</a>
-                <a href="#" class="nav-link" data-section="about" data-translate="about">About</a>
-                <a href="#" class="nav-link" data-section="contact" data-translate="contact">Contact</a>
+                <a href="#" class="nav-link" data-section="home">HOME</a>
+                <a href="#" class="nav-link" data-section="how-it-works"> HOW IT WORKS</a>
+                <a href="#" class="nav-link" data-section="services">SERVICES</a>
+                <a href="#" class="nav-link" data-section="opportunities">OPPORTUNITIES</a>
+                <a href="#" class="nav-link" data-section="about">ABOUT US</a>
+                <a href="#" class="nav-link" data-section="contact">CONTACT</a>
             </div>
         </div>
     </header>
@@ -1705,7 +1697,7 @@ img[src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/logo.jpg"] {
 
     <div class="video-wrapper">
         <video autoplay muted loop playsinline>
-            <source src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/i%5B1%5D.mp4" type="video/mp4">
+            <source src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/wapi.mp4" type="video/mp4">
         </video>
         <div class="subtitles-box" id="subtitlesTrack"></div>
     </div>
@@ -1716,24 +1708,19 @@ img[src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/logo.jpg"] {
         </a>
     </div>
 </div>
+        </div> <div class="hero-right">
+                <h1 data-translate="hero_title">Explore Opportunities Worldwide </h1>
+                <p data-translate="hero_subtitle">Discover countries where your profile fits best for study, work, or relocation.</p>
+                <div class="slide-card">
+                    <div id="countrySlideArea"></div>
+                    <button class="cta-btn cta-primary" data-bs-toggle="modal" data-bs-target="#consultationModal">
+                         <span data-translate="start_journey">Start Your Journey Now</span>
+                    </button>
+                    <p class="form-info" data-translate="form_info">Fill the form and our team will contact you quickly.</p>
+                    <div class="dots" id="countryDots"></div>
+                </div>
+            </div>
         </div>
-       
-        <div class="hero-right" style="text-align: center; display: flex; flex-direction: column; align-items: center; width: 100%;">
-    <h1 data-translate="hero_title" style="width: 100%;">Explore Opportunities Worldwide</h1>
-    
-    <p data-translate="hero_subtitle" style="margin-left: auto; margin-right: auto; max-width: 800px;">
-        Discover countries where your profile fits best for study, work, or relocation.
-    </p>
-
-    <div class="slide-card" style="width: 100%; max-width: 500px;">
-        <div id="countrySlideArea"></div>
-        <button class="cta-btn cta-primary" data-bs-toggle="modal" data-bs-target="#consultationModal">
-            <span data-translate="start_journey">Start Your Journey Now</span>
-        </button>
-        <p class="form-info" data-translate="form_info">Fill the form and our team will contact you quickly.</p>
-        <div class="dots" id="countryDots"></div>
-    </div>
-</div>
         
         <div class="success-stories">
             <h2 class="section-title" data-translate="success_stories">Success Stories</h2>
@@ -1808,28 +1795,28 @@ img[src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/logo.jpg"] {
     <section id="services" class="content-section">
         <div class="section-container">
             <h2 class="section-title" data-translate="services_title">Our Services</h2>
-            <p class="services-intro">Moving abroad is not about buying a service — it's about getting the right guidance at the right time.<br><br>At TO Abroad, our support adapts to your goal, your background, and your destination. Some people need full guidance from start to arrival.</p>
+            <p class="services-intro" data-translate="services_intro">Moving abroad is not about buying a service — it's about getting the right guidance at the right time.<br><br>At TO Abroad, our support adapts to your goal, your background, and your destination. Some people need full guidance from start to arrival.</p>
             
             <!-- Services Grid -->
             <div class="services-grid" id="servicesGrid"></div>
             
             <div class="flexibility-section">
-                <h3>Support That Adapts to You</h3>
-                <p>You may need one service or several.<br>You may join the journey at different stages.<br>Our role is to guide you through what applies to your situation — clearly, calmly, and professionally.</p>
+                <h3 data-translate="support_adapts">Support That Adapts to You</h3>
+                <p data-translate="support_adapts_desc">You may need one service or several.<br>You may join the journey at different stages.<br>Our role is to guide you through what applies to your situation — clearly, calmly, and professionally.</p>
             </div>
             
-            <h2 class="section-title who-we-support-title">Who We Support</h2>
+            <h2 class="section-title who-we-support-title" data-translate="who_we_support">Who We Support</h2>
             <div class="who-we-support-grid" id="whoWeSupportGrid"></div>
             
             <div class="services-cta">
-                <h3>Not Sure Which Support You Need?</h3>
-                <p>That's completely normal.<br>Let's talk about your goal and identify the most suitable next steps together.</p>
+                <h3 data-translate="services_cta_title">Not Sure Which Support You Need?</h3>
+                <p data-translate="services_cta_desc">That's completely normal.<br>Let's talk about your goal and identify the most suitable next steps together.</p>
                 <div class="cta-buttons">
                     <a href="https://wa.me/393509985488?text=Hello%20TO%20Abroad,%20I%20need%20guidance%20on%20services" target="_blank" class="cta-btn cta-whatsapp">
                         <i class="fab fa-whatsapp"></i> <span data-translate="talk_expert">Talk to an Expert</span>
                     </a>
                     <button class="cta-btn cta-primary" data-bs-toggle="modal" data-bs-target="#consultationModal">
-                         Book a Consultation
+                         <span data-translate="book_consultation">Book a Consultation</span>
                     </button>
                 </div>
             </div>
@@ -1839,59 +1826,59 @@ img[src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/logo.jpg"] {
     <!-- Opportunities Section -->
     <section id="opportunities" class="content-section">
         <div class="section-container">
-            <h2 class="section-title">Opportunities Abroad</h2>
+            <h2 class="section-title" data-translate="opportunities_title">Opportunities Abroad</h2>
             
             <div class="opportunity-intro">
-                <h3>What "Opportunity Abroad" Means</h3>
-                <p><strong>Opportunity Is Not One Thing</strong><br>Opportunity abroad does not only mean studying or working.<br>It can mean:</p>
+                <h3 data-translate="opportunity_intro_title">What "Opportunity Abroad" Means</h3>
+                <p data-translate="opportunity_intro_text"><strong>Opportunity Is Not One Thing</strong><br>Opportunity abroad does not only mean studying or working.<br>It can mean:</p>
                 <ul>
-                    <li>Relocating through education</li>
-                    <li>Exploring through short-term programs or visits</li>
-                    <li>Gaining exposure through training or fellowships</li>
-                    <li>Positioning yourself for long-term opportunities</li>
+                    <li data-translate="opportunity_intro_li1">Relocating through education</li>
+                    <li data-translate="opportunity_intro_li2">Exploring through short-term programs or visits</li>
+                    <li data-translate="opportunity_intro_li3">Gaining exposure through training or fellowships</li>
+                    <li data-translate="opportunity_intro_li4">Positioning yourself for long-term opportunities</li>
                 </ul>
-                <p>The right path depends on where you are now and what you are aiming for.</p>
+                <p data-translate="opportunity_intro_closing">The right path depends on where you are now and what you are aiming for.</p>
             </div>
 
-            <h3 class="section-subtitle">Types of Opportunities</h3>
+            <h3 class="section-subtitle" data-translate="types_opportunities">Types of Opportunities</h3>
             <div class="opportunities-grid" id="opportunitiesGrid"></div>
 
-            <h3 class="section-subtitle">Regions Where Opportunities Commonly Exist</h3>
+            <h3 class="section-subtitle" data-translate="regions_title">Regions Where Opportunities Commonly Exist</h3>
             <div class="regions-grid" id="regionsGrid"></div>
 
             <div class="preparation-section">
-                <h3>Why Preparation Matters</h3>
-                <p><strong>Opportunity Favors the Prepared</strong><br>Opportunities rarely appear fully formed.<br>They are accessed through preparation, clarity, and correct positioning.</p>
-                <p><strong>We guide and support:</strong></p>
+                <h3 data-translate="preparation_title">Why Preparation Matters</h3>
+                <p data-translate="preparation_text"><strong>Opportunity Favors the Prepared</strong><br>Opportunities rarely appear fully formed.<br>They are accessed through preparation, clarity, and correct positioning.</p>
+                <p data-translate="preparation_support"><strong>We guide and support:</strong></p>
                 <ul>
-                    <li>Understanding which pathway fits your goal</li>
-                    <li>Preparing documents and profiles</li>
-                    <li>Planning the right sequence of steps</li>
-                    <li>Avoiding common mistakes</li>
+                    <li data-translate="preparation_li1">Understanding which pathway fits your goal</li>
+                    <li data-translate="preparation_li2">Preparing documents and profiles</li>
+                    <li data-translate="preparation_li3">Planning the right sequence of steps</li>
+                    <li data-translate="preparation_li4">Avoiding common mistakes</li>
                 </ul>
-                <p>This applies whether you aim to:<br>study • visit • train • or relocate long-term</p>
+                <p data-translate="preparation_applies">This applies whether you aim to:<br>study • visit • train • or relocate long-term</p>
             </div>
 
             <div class="our-role-section">
-                <h3>Our Role</h3>
-                <p><strong>We Don't Push One Route</strong><br>We don't push everyone toward the same destination or method.<br>Our role is to:</p>
+                <h3 data-translate="our_role_title">Our Role</h3>
+                <p data-translate="our_role_text"><strong>We Don't Push One Route</strong><br>We don't push everyone toward the same destination or method.<br>Our role is to:</p>
                 <ul>
-                    <li>Listen to your goal</li>
-                    <li>Explain available pathways</li>
-                    <li>Help you choose wisely</li>
-                    <li>Guide preparation step by step</li>
+                    <li data-translate="our_role_li1">Listen to your goal</li>
+                    <li data-translate="our_role_li2">Explain available pathways</li>
+                    <li data-translate="our_role_li3">Help you choose wisely</li>
+                    <li data-translate="our_role_li4">Guide preparation step by step</li>
                 </ul>
             </div>
 
             <div class="opportunities-cta">
-                <h3>Not Sure Which Path Fits You?</h3>
-                <p>You don't need to have everything figured out, TOabroad is here for you<br>Start with a conversation.</p>
+                <h3 data-translate="opportunities_cta_title">Not Sure Which Path Fits You?</h3>
+                <p data-translate="opportunities_cta_desc">You don't need to have everything figured out, TOabroad is here for you<br>Start with a conversation.</p>
                 <div class="cta-buttons">
                     <a href="https://wa.me/393509985488?text=Hello%20TO%20Abroad,%20I%20need%20guidance%20on%20opportunities" target="_blank" class="cta-btn cta-whatsapp">
-                        <i class="fab fa-whatsapp"></i> Talk to Us
+                        <i class="fab fa-whatsapp"></i> <span data-translate="talk_to_us">Talk to Us</span>
                     </a>
                     <button class="cta-btn cta-primary" data-bs-toggle="modal" data-bs-target="#consultationModal">
-                         Book a Consultation
+                         <span data-translate="book_consultation">Book a Consultation</span>
                     </button>
                 </div>
             </div>
@@ -1907,7 +1894,7 @@ img[src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/logo.jpg"] {
                 </video>
             </div>
 
-            <h2 class="section-title">Meet Our Team</h2>
+            <h2 class="section-title" data-translate="about_title">Meet Our Team</h2>
             <div class="team-grid" id="teamGrid"></div>
 
             <div class="ceo-citation">
@@ -1917,15 +1904,15 @@ img[src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/logo.jpg"] {
             </div>
 
             <div class="different-section">
-                <h2>What Makes TOabroad Different</h2>
-                <h3 class="different-subtitle">Why We're the Right Choice for You</h3>
-                <p>Choosing TOabroad means partnering with a team that truly understands your dreams and guides you every step of the way. We combine experience, transparency, and real global connections to help you achieve your goal of working, studying, or settling abroad with confidence.</p>
+                <h2 data-translate="different_title">What Makes TOabroad Different</h2>
+                <h3 class="different-subtitle" data-translate="different_subtitle">Why We're the Right Choice for You</h3>
+                <p data-translate="different_text">Choosing TOabroad means partnering with a team that truly understands your dreams and guides you every step of the way. We combine experience, transparency, and real global connections to help you achieve your goal of working, studying, or settling abroad with confidence.</p>
                 <div class="different-grid" id="differentGrid"></div>
             </div>
 
             <div class="about-cta">
                 <button class="cta-btn cta-primary" data-bs-toggle="modal" data-bs-target="#consultationModal">
-                     Start Your Journey Now
+                     <span data-translate="start_journey">Start Your Journey Now</span>
                 </button>
             </div>
         </div>
@@ -1934,59 +1921,59 @@ img[src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/logo.jpg"] {
     <!-- Contact Section -->
     <section id="contact" class="content-section">
         <div class="section-container">
-            <h2 class="section-title">Contact Us</h2>
-            <p class="contact-intro">If you have questions about moving abroad, preparation, or next steps, you're welcome to reach out.<br>We believe conversations should be clear, calm, and helpful.</p>
+            <h2 class="section-title" data-translate="contact_title">Contact Us</h2>
+            <p class="contact-intro" data-translate="contact_intro">If you have questions about moving abroad, preparation, or next steps, you're welcome to reach out.<br>We believe conversations should be clear, calm, and helpful.</p>
 
             <div class="contact-grid">
                 <div class="contact-card primary-contact">
                     <div class="contact-icon">📧</div>
-                    <h3>Primary Contact — Online</h3>
-                    <p>Fill out our contact form and we'll get back to you within 24 hours with personalized guidance.</p>
+                    <h3 data-translate="primary_contact">Primary Contact — Online</h3>
+                    <p data-translate="primary_contact_desc">Fill out our contact form and we'll get back to you within 24 hours with personalized guidance.</p>
                     <button class="cta-btn cta-primary" data-bs-toggle="modal" data-bs-target="#consultationModal">
-                        📝 Contact Form
+                        <span data-translate="contact_form">📝 Contact Form</span>
                     </button>
                 </div>
                 <div class="contact-card whatsapp-contact">
                     <div class="contact-icon">💬</div>
-                    <h3>Quick Contact — WhatsApp</h3>
-                    <p>Prefer WhatsApp? You can reach us directly on WhatsApp for quick questions or initial guidance.</p>
+                    <h3 data-translate="quick_contact">Quick Contact — WhatsApp</h3>
+                    <p data-translate="quick_contact_desc">Prefer WhatsApp? You can reach us directly on WhatsApp for quick questions or initial guidance.</p>
                     <a href="https://wa.me/393509985488?text=Hello%20TO%20Abroad,%20I%20need%20information" target="_blank" class="cta-btn cta-whatsapp">
-                        <i class="fab fa-whatsapp"></i> Message on WhatsApp
+                        <i class="fab fa-whatsapp"></i> <span data-translate="message_whatsapp">Message on WhatsApp</span>
                     </a>
                 </div>
             </div>
 
             <div class="process-section">
-                <h3>What Happens Next</h3>
-                <p><strong>What Happens After You Contact Us</strong></p>
+                <h3 data-translate="what_happens">What Happens Next</h3>
+                <p data-translate="what_happens_desc"><strong>What Happens After You Contact Us</strong></p>
                 <div class="process-steps">
                     <div class="process-step">
                         <div class="step-number">1</div>
-                        <h4>We review your message</h4>
+                        <h4 data-translate="process_step1">We review your message</h4>
                     </div>
                     <div class="process-step">
                         <div class="step-number">2</div>
-                        <h4>We understand your objective</h4>
+                        <h4 data-translate="process_step2">We understand your objective</h4>
                     </div>
                     <div class="process-step">
                         <div class="step-number">3</div>
-                        <h4>We guide you on the appropriate next steps</h4>
+                        <h4 data-translate="process_step3">We guide you on the appropriate next steps</h4>
                     </div>
                 </div>
-                <p class="process-note">Simple, clear, and focused on your needs.</p>
+                <p class="process-note" data-translate="process_note">Simple, clear, and focused on your needs.</p>
             </div>
 
             <div class="access-points-section">
-                <h3>Local Access Points</h3>
-                <p>In some locations, we work with trusted local partners who can provide initial guidance and document support.<br>These access points are designed to assist with orientation and coordination.<br>All application processes are managed centrally.</p>
+                <h3 data-translate="local_access">Local Access Points</h3>
+                <p data-translate="local_access_desc">In some locations, we work with trusted local partners who can provide initial guidance and document support.<br>These access points are designed to assist with orientation and coordination.<br>All application processes are managed centrally.</p>
                 <div class="access-points-grid" id="accessPointsGrid"></div>
             </div>
 
             <div class="contact-final-cta">
-                <h3>Start with a Conversation</h3>
-                <p>You don't need to have everything figured out.<br>We're here to help you understand what's possible and how to move forward.</p>
+                <h3 data-translate="contact_final_title">Start with a Conversation</h3>
+                <p data-translate="contact_final_desc">You don't need to have everything figured out.<br>We're here to help you understand what's possible and how to move forward.</p>
                 <button class="cta-btn cta-primary" data-bs-toggle="modal" data-bs-target="#consultationModal">
-                     Book Now (Start Your Journey Now)
+                     <span data-translate="book_now">Book Now (Start Your Journey Now)</span>
                 </button>
             </div>
         </div>
@@ -2013,12 +2000,12 @@ img[src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/logo.jpg"] {
             <div class="footer-nav-section">
                 <h4>Navigation</h4>
                 <ul class="footer-links">
-                    <li><a href="#" class="nav-link" data-section="home" data-translate="home">Home</a></li>
-                    <li><a href="#" class="nav-link" data-section="how-it-works" data-translate="how_it_works">How It Works</a></li>
-                    <li><a href="#" class="nav-link" data-section="services" data-translate="services">Services</a></li>
-                    <li><a href="#" class="nav-link" data-section="opportunities" data-translate="opportunities">Opportunities</a></li>
-                    <li><a href="#" class="nav-link" data-section="about" data-translate="about">About</a></li>
-                    <li><a href="#" class="nav-link" data-section="contact" data-translate="contact">Contact</a></li>
+                    <li><a href="#" class="nav-link" data-section="home">Home</a></li>
+                    <li><a href="#" class="nav-link" data-section="how-it-works">How It Works</a></li>
+                    <li><a href="#" class="nav-link" data-section="services">Services</a></li>
+                    <li><a href="#" class="nav-link" data-section="opportunities">Opportunities</a></li>
+                    <li><a href="#" class="nav-link" data-section="about">About</a></li>
+                    <li><a href="#" class="nav-link" data-section="contact">Contact</a></li>
                 </ul>
             </div>
             <div class="footer-contact-section">
@@ -2143,6 +2130,73 @@ img[src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/logo.jpg"] {
                 step3_title: "Begin Your Journey",
                 step3_desc: "Complete requirements, secure your placement, and move to your dream.",
                 
+                // Services Section
+                services_title: "Our Services",
+                services_intro: "Moving abroad is not about buying a service — it's about getting the right guidance at the right time.<br><br>At TO Abroad, our support adapts to your goal, your background, and your destination. Some people need full guidance from start to arrival.",
+                support_adapts: "Support That Adapts to You",
+                support_adapts_desc: "You may need one service or several.<br>You may join the journey at different stages.<br>Our role is to guide you through what applies to your situation — clearly, calmly, and professionally.",
+                who_we_support: "Who We Support",
+                services_cta_title: "Not Sure Which Support You Need?",
+                services_cta_desc: "That's completely normal.<br>Let's talk about your goal and identify the most suitable next steps together.",
+                talk_expert: "Talk to an Expert",
+                book_consultation: "Book a Consultation",
+                
+                // Opportunities Section
+                opportunities_title: "Opportunities Abroad",
+                opportunity_intro_title: "What \"Opportunity Abroad\" Means",
+                opportunity_intro_text: "<strong>Opportunity Is Not One Thing</strong><br>Opportunity abroad does not only mean studying or working.<br>It can mean:",
+                opportunity_intro_li1: "Relocating through education",
+                opportunity_intro_li2: "Exploring through short-term programs or visits",
+                opportunity_intro_li3: "Gaining exposure through training or fellowships",
+                opportunity_intro_li4: "Positioning yourself for long-term opportunities",
+                opportunity_intro_closing: "The right path depends on where you are now and what you are aiming for.",
+                types_opportunities: "Types of Opportunities",
+                regions_title: "Regions Where Opportunities Commonly Exist",
+                preparation_title: "Why Preparation Matters",
+                preparation_text: "<strong>Opportunity Favors the Prepared</strong><br>Opportunities rarely appear fully formed.<br>They are accessed through preparation, clarity, and correct positioning.",
+                preparation_support: "<strong>We guide and support:</strong>",
+                preparation_li1: "Understanding which pathway fits your goal",
+                preparation_li2: "Preparing documents and profiles",
+                preparation_li3: "Planning the right sequence of steps",
+                preparation_li4: "Avoiding common mistakes",
+                preparation_applies: "This applies whether you aim to:<br>study • visit • train • or relocate long-term",
+                our_role_title: "Our Role",
+                our_role_text: "<strong>We Don't Push One Route</strong><br>We don't push everyone toward the same destination or method.<br>Our role is to:",
+                our_role_li1: "Listen to your goal",
+                our_role_li2: "Explain available pathways",
+                our_role_li3: "Help you choose wisely",
+                our_role_li4: "Guide preparation step by step",
+                opportunities_cta_title: "Not Sure Which Path Fits You?",
+                opportunities_cta_desc: "You don't need to have everything figured out, TOabroad is here for you<br>Start with a conversation.",
+                talk_to_us: "Talk to Us",
+                
+                // About Section
+                about_title: "Meet Our Team",
+                different_title: "What Makes TOabroad Different",
+                different_subtitle: "Why We're the Right Choice for You",
+                different_text: "Choosing TOabroad means partnering with a team that truly understands your dreams and guides you every step of the way. We combine experience, transparency, and real global connections to help you achieve your goal of working, studying, or settling abroad with confidence.",
+                
+                // Contact Section
+                contact_title: "Contact Us",
+                contact_intro: "If you have questions about moving abroad, preparation, or next steps, you're welcome to reach out.<br>We believe conversations should be clear, calm, and helpful.",
+                primary_contact: "Primary Contact — Online",
+                primary_contact_desc: "Fill out our contact form and we'll get back to you within 24 hours with personalized guidance.",
+                contact_form: "📝 Contact Form",
+                quick_contact: "Quick Contact — WhatsApp",
+                quick_contact_desc: "Prefer WhatsApp? You can reach us directly on WhatsApp for quick questions or initial guidance.",
+                message_whatsapp: "Message on WhatsApp",
+                what_happens: "What Happens Next",
+                what_happens_desc: "<strong>What Happens After You Contact Us</strong>",
+                process_step1: "We review your message",
+                process_step2: "We understand your objective",
+                process_step3: "We guide you on the appropriate next steps",
+                process_note: "Simple, clear, and focused on your needs.",
+                local_access: "Local Access Points",
+                local_access_desc: "In some locations, we work with trusted local partners who can provide initial guidance and document support.<br>These access points are designed to assist with orientation and coordination.<br>All application processes are managed centrally.",
+                contact_final_title: "Start with a Conversation",
+                contact_final_desc: "You don't need to have everything figured out.<br>We're here to help you understand what's possible and how to move forward.",
+                book_now: "Book Now (Start Your Journey Now)",
+                
                 // Modal
                 modal_title: "Book a Consultation",
                 modal_desc: "Tell us what you are exploring and our team will contact you quickly.",
@@ -2158,11 +2212,7 @@ img[src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/logo.jpg"] {
                 topic4: "Relocation",
                 topic5: "Not sure yet",
                 message_label: "Message",
-                send_message: "Send Message",
-                
-                // Common
-                talk_expert: "Talk to an Expert",
-                services_title: "Our Services"
+                send_message: "Send Message"
             },
             
             fr: {
@@ -2203,6 +2253,73 @@ img[src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/logo.jpg"] {
                 step3_title: "Commencez votre Voyage",
                 step3_desc: "Terminez les exigences, sécurisez votre placement et déménagez vers votre rêve.",
                 
+                // Services Section
+                services_title: "Nos Services",
+                services_intro: "Partir à l'étranger ne consiste pas à acheter un service — il s'agit d'obtenir le bon accompagnement au bon moment.<br><br>Chez TO Abroad, notre soutien s'adapte à votre objectif, votre parcours et votre destination. Certaines personnes ont besoin d'un accompagnement complet du début à l'arrivée.",
+                support_adapts: "Un Soutien Qui S'adapte à Vous",
+                support_adapts_desc: "Vous pourriez avoir besoin d'un service ou de plusieurs.<br>Vous pourriez rejoindre le parcours à différentes étapes.<br>Notre rôle est de vous guider à travers ce qui s'applique à votre situation — clairement, calmement et professionnellement.",
+                who_we_support: "Qui Nous Soutenons",
+                services_cta_title: "Vous n'êtes pas sûr du soutien dont vous avez besoin ?",
+                services_cta_desc: "C'est tout à fait normal.<br>Parlons de votre objectif et identifions ensemble les prochaines étapes les plus appropriées.",
+                talk_expert: "Parler à un Expert",
+                book_consultation: "Réserver une Consultation",
+                
+                // Opportunities Section
+                opportunities_title: "Opportunités à l'Étranger",
+                opportunity_intro_title: "Ce que signifie \"Opportunité à l'Étranger\"",
+                opportunity_intro_text: "<strong>L'opportunité n'est pas une seule chose</strong><br>Une opportunité à l'étranger ne signifie pas seulement étudier ou travailler.<br>Cela peut signifier :",
+                opportunity_intro_li1: "Se relocaliser par l'éducation",
+                opportunity_intro_li2: "Explorer via des programmes ou visites de courte durée",
+                opportunity_intro_li3: "Acquérir de l'expérience par la formation ou les bourses",
+                opportunity_intro_li4: "Se positionner pour des opportunités à long terme",
+                opportunity_intro_closing: "Le bon chemin dépend de là où vous êtes maintenant et de ce que vous visez.",
+                types_opportunities: "Types d'Opportunités",
+                regions_title: "Régions où les opportunités existent couramment",
+                preparation_title: "Pourquoi la préparation compte",
+                preparation_text: "<strong>L'opportunité favorise les préparés</strong><br>Les opportunités apparaissent rarement pleinement formées.<br>Elles sont accessibles par la préparation, la clarté et le positionnement correct.",
+                preparation_support: "<strong>Nous guidons et soutenons :</strong>",
+                preparation_li1: "Comprendre quelle voie correspond à votre objectif",
+                preparation_li2: "Préparer les documents et profils",
+                preparation_li3: "Planifier la bonne séquence d'étapes",
+                preparation_li4: "Éviter les erreurs courantes",
+                preparation_applies: "Cela s'applique que vous visiez à :<br>étudier • visiter • vous former • ou vous installer à long terme",
+                our_role_title: "Notre Rôle",
+                our_role_text: "<strong>Nous ne poussons pas une seule route</strong><br>Nous ne poussons pas tout le monde vers la même destination ou méthode.<br>Notre rôle est de :",
+                our_role_li1: "Écouter votre objectif",
+                our_role_li2: "Expliquer les voies disponibles",
+                our_role_li3: "Vous aider à choisir judicieusement",
+                our_role_li4: "Guider la préparation étape par étape",
+                opportunities_cta_title: "Vous n'êtes pas sûr du chemin qui vous convient ?",
+                opportunities_cta_desc: "Vous n'avez pas besoin de tout comprendre, TOabroad est là pour vous<br>Commencez par une conversation.",
+                talk_to_us: "Parlez-nous",
+                
+                // About Section
+                about_title: "Rencontrez Notre Équipe",
+                different_title: "Ce qui rend TOabroad différent",
+                different_subtitle: "Pourquoi nous sommes le bon choix pour vous",
+                different_text: "Choisir TOabroad signifie s'associer à une équipe qui comprend vraiment vos rêves et vous guide à chaque étape. Nous combinons expérience, transparence et véritables connexions mondiales pour vous aider à atteindre votre objectif de travailler, étudier ou vous installer à l'étranger avec confiance.",
+                
+                // Contact Section
+                contact_title: "Contactez-nous",
+                contact_intro: "Si vous avez des questions sur le déménagement à l'étranger, la préparation ou les prochaines étapes, vous êtes invités à nous contacter.<br>Nous croyons que les conversations doivent être claires, calmes et utiles.",
+                primary_contact: "Contact Principal — En ligne",
+                primary_contact_desc: "Remplissez notre formulaire de contact et nous vous répondrons dans les 24 heures avec un accompagnement personnalisé.",
+                contact_form: "📝 Formulaire de Contact",
+                quick_contact: "Contact Rapide — WhatsApp",
+                quick_contact_desc: "Vous préférez WhatsApp ? Vous pouvez nous joindre directement sur WhatsApp pour des questions rapides ou un premier accompagnement.",
+                message_whatsapp: "Message sur WhatsApp",
+                what_happens: "Ce qui se passe ensuite",
+                what_happens_desc: "<strong>Ce qui se passe après nous avoir contactés</strong>",
+                process_step1: "Nous examinons votre message",
+                process_step2: "Nous comprenons votre objectif",
+                process_step3: "Nous vous guidons sur les prochaines étapes appropriées",
+                process_note: "Simple, clair et centré sur vos besoins.",
+                local_access: "Points d'Accès Locaux",
+                local_access_desc: "Dans certains endroits, nous travaillons avec des partenaires locaux de confiance qui peuvent fournir un accompagnement initial et un soutien documentaire.<br>Ces points d'accès sont conçus pour aider à l'orientation et à la coordination.<br>Tous les processus de demande sont gérés centralement.",
+                contact_final_title: "Commencez par une conversation",
+                contact_final_desc: "Vous n'avez pas besoin de tout comprendre.<br>Nous sommes là pour vous aider à comprendre ce qui est possible et comment avancer.",
+                book_now: "Réserver maintenant (Commencez votre voyage maintenant)",
+                
                 // Modal
                 modal_title: "Réserver une Consultation",
                 modal_desc: "Dites-nous ce que vous explorez et notre équipe vous contactera rapidement.",
@@ -2218,121 +2335,576 @@ img[src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/logo.jpg"] {
                 topic4: "Relocalisation",
                 topic5: "Pas encore sûr",
                 message_label: "Message",
-                send_message: "Envoyer le message",
-                
-                // Common
-                talk_expert: "Parler à un Expert",
-                services_title: "Nos Services"
+                send_message: "Envoyer le message"
             }
         };
-// 1. Current language state
-let currentLang = 'en';
 
-// 2. Bilingual Data for dynamic sections
-const servicesData = [
-    {
-        image: "https://thetoabroad.com/images/new/Opportunity.jpg",
-        icon: "",
-        title: { en: "Study Abroad Guidance", fr: "Orientation Études à l'Étranger" },
-        desc: { en: "Guidance for individuals planning to pursue international education.", fr: "Conseils pour les personnes prévoyant de poursuivre des études internationales." },
-        support: {
-            en: ["Program and university direction", "Admission application guidance", "Academic document preparation support", "English-taught program pathways", "Funding and scholarship guidance"],
-            fr: ["Orientation programme et université", "Aide à la demande d'admission", "Soutien à la préparation de documents académiques", "Parcours de programmes enseignés en anglais", "Conseils sur le financement et les bourses"]
-        },
-        focus: { en: "This service focuses on clarity, preparation, and correct application steps.", fr: "Ce service se concentre sur la clarté, la préparation et les étapes d'application correctes." }
-    },
-    {
-        image: "https://thetoabroad.com/images/new/opportunities1.jpg",
-        icon: "",
-        title: { en: "Visa & Relocation Guidance", fr: "Conseils Visa & Relocalisation" },
-        desc: { en: "Structured guidance for visa preparation and relocation steps.", fr: "Conseils structurés pour la préparation des visas et les étapes de relocalisation." },
-        support: {
-            en: ["Explanation of visa requirements", "Guidance on required documents", "Appointment preparation", "Pre-departure preparation support"],
-            fr: ["Explication des exigences de visa", "Conseils sur les documents requis", "Préparation aux rendez-vous", "Soutien à la préparation avant le départ"]
-        },
-        focus: { en: "This service ensures you approach this stage with confidence.", fr: "Ce service vous permet d'aborder cette étape avec confiance." }
-    }
-    // Note: I've included the main ones; you can follow this pattern for the others!
-];
+        // Current language
+        let currentLang = 'en';
 
-const whoWeSupportData = [
-    { 
-        image: "https://thetoabroad.com/images/new/Study.jpg", 
-        title: { en: "Students planning to study abroad", fr: "Étudiants prévoyant d'étudier à l'étranger" } 
-    },
-    { 
-        image: "https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/44.png", 
-        title: { en: "Individuals exploring work opportunities", fr: "Personnes explorant des opportunités de travail" } 
-    }
-];
+        // FIXED: Data for dynamic sections with bilingual support
+        const servicesData = [
+            {
+                image: "https://thetoabroad.com/images/new/Opportunity.jpg",
+                icon: "",
+                title: {
+                    en: "Study Abroad Guidance",
+                    fr: "Orientation pour Études à l'Étranger"
+                },
+                desc: {
+                    en: "Guidance for individuals planning to pursue international education.",
+                    fr: "Conseils pour les personnes prévoyant de poursuivre des études internationales."
+                },
+                support: {
+                    en: [
+                        "Program and university direction",
+                        "Admission application guidance",
+                        "Academic document preparation support",
+                        "English-taught program pathways",
+                        "Funding and scholarship guidance (where applicable)"
+                    ],
+                    fr: [
+                        "Orientation programme et université",
+                        "Aide à la demande d'admission",
+                        "Soutien à la préparation de documents académiques",
+                        "Parcours de programmes enseignés en anglais",
+                        "Conseils sur le financement et les bourses (le cas échéant)"
+                    ]
+                },
+                focus: {
+                    en: "This service focuses on clarity, preparation, and correct application steps.",
+                    fr: "Ce service se concentre sur la clarté, la préparation et les étapes d'application correctes."
+                }
+            },
+            {
+                image: "https://thetoabroad.com/images/new/hero2.jpg",
+                icon: "",
+                title: {
+                    en: "Work, Training & Exposure Pathways",
+                    fr: "Voies de Travail, Formation & Expérience"
+                },
+                desc: {
+                    en: "Guidance for those seeking international experience, training, or early-career exposure.",
+                    fr: "Conseils pour ceux recherchant une expérience internationale, une formation ou une exposition en début de carrière."
+                },
+                support: {
+                    en: [
+                        "Exploring suitable work or training pathways",
+                        "Understanding eligibility and requirements",
+                        "Application and document preparation guidance",
+                        "Step-by-step direction through the process"
+                    ],
+                    fr: [
+                        "Exploration des voies de travail ou de formation appropriées",
+                        "Compréhension des critères d'éligibilité et des exigences",
+                        "Conseils de préparation de demande et de documents",
+                        "Orientation étape par étape du processus"
+                    ]
+                },
+                focus: {
+                    en: "This service helps align opportunities with your profile and goals.",
+                    fr: "Ce service aide à aligner les opportunités avec votre profil et vos objectifs."
+                }
+            },
+            {
+                image: "https://thetoabroad.com/images/new/opportunities1.jpg",
+                icon: "",
+                title: {
+                    en: "Visa & Relocation Guidance",
+                    fr: "Conseils Visa & Relocalisation"
+                },
+                desc: {
+                    en: "Structured guidance for visa preparation and relocation steps.",
+                    fr: "Conseils structurés pour la préparation des visas et les étapes de relocalisation."
+                },
+                support: {
+                    en: [
+                        "Explanation of visa requirements",
+                        "Guidance on required documents",
+                        "Appointment preparation and process direction",
+                        "Pre-departure preparation support"
+                    ],
+                    fr: [
+                        "Explication des exigences de visa",
+                        "Conseils sur les documents requis",
+                        "Préparation des rendez-vous et orientation du processus",
+                        "Soutien à la préparation avant le départ"
+                    ]
+                },
+                focus: {
+                    en: "This service ensures you approach this stage with confidence and understanding.",
+                    fr: "Ce service garantit que vous abordez cette étape avec confiance et compréhension."
+                }
+            },
+            {
+                image: "https://thetoabroad.com/images/new/Hero.jpg",
+                icon: "",
+                title: {
+                    en: "Scholarships & Funding Guidance",
+                    fr: "Conseils Bourses & Financement"
+                },
+                desc: {
+                    en: "Guidance for individuals exploring funding opportunities.",
+                    fr: "Conseils pour les personnes explorant des opportunités de financement."
+                },
+                support: {
+                    en: [
+                        "Understanding available scholarship options",
+                        "Eligibility and requirement guidance",
+                        "Application preparation support",
+                        "Timeline and process clarification"
+                    ],
+                    fr: [
+                        "Compréhension des options de bourses disponibles",
+                        "Conseils sur l'éligibilité et les exigences",
+                        "Soutien à la préparation des demandes",
+                        "Clarification du calendrier et du processus"
+                    ]
+                },
+                focus: {
+                    en: "This service helps you approach funding opportunities in an informed and organized way.",
+                    fr: "Ce service vous aide à aborder les opportunités de financement de manière informée et organisée."
+                }
+            },
+            {
+                image: "https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/2.png",
+                icon: "🏠",
+                title: {
+                    en: "Arrival & First-Step Support",
+                    fr: "Soutien à l'Arrivée & Premières Étapes"
+                },
+                desc: {
+                    en: "Guidance continues after arrival for those who relocate.",
+                    fr: "L'accompagnement continue après l'arrivée pour ceux qui se relocalisent."
+                },
+                support: {
+                    en: [
+                        "Health insurance guidance",
+                        "Residence permit direction",
+                        "First-month orientation and next steps"
+                    ],
+                    fr: [
+                        "Conseils sur l'assurance santé",
+                        "Orientation sur le permis de séjour",
+                        "Orientation du premier mois et prochaines étapes"
+                    ]
+                },
+                focus: {
+                    en: "This ensures you are supported as you settle into a new environment.",
+                    fr: "Cela garantit que vous êtes soutenu lors de votre installation dans un nouvel environnement."
+                }
+            }
+        ];
 
-const accessPointsData = [
-    { 
-        flag: "🇷🇼", 
-        country: { en: "Rwanda", fr: "Rwanda" }, 
-        points: { en: ["Information and orientation"], fr: ["Information et orientation"] },
-        whatsapp: { en: "📱 WhatsApp available on request", fr: "📱 WhatsApp disponible sur demande" }
-    }
-];
+        const whoWeSupportData = [
+            {
+                image: "https://thetoabroad.com/images/new/Study.jpg",
+                title: {
+                    en: "Students planning to study abroad",
+                    fr: "Étudiants prévoyant d'étudier à l'étranger"
+                }
+            },
+            {
+                image: "https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/44.png",
+                title: {
+                    en: "Individuals exploring work or training opportunities",
+                    fr: "Personnes explorant des opportunités de travail ou de formation"
+                }
+            },
+            {
+                image: "https://nrirelocation.com/wp-content/uploads/2025/02/shutterstock_335469545-980x672.jpg",
+                title: {
+                    en: "People considering relocation or international mobility",
+                    fr: "Personnes envisageant une relocalisation ou une mobilité internationale"
+                }
+            },
+            {
+                image: "https://trcglobalmobility.com/wp-content/uploads/2022/08/family-pre-assignment-visit-980x653.jpg",
+                title: {
+                    en: "Families seeking clarity and structured guidance",
+                    fr: "Familles recherchant de la clarté et un accompagnement structuré"
+                }
+            }
+        ];
 
-// 3. Updated Initialization
-document.addEventListener('DOMContentLoaded', function() {
-    updateAllDynamicContent(); 
-    
-    if (typeof initSubtitles === "function") initSubtitles();
-    if (typeof initCountrySlider === "function") initCountrySlider();
-    setupNavigation();
-    setupLanguageSwitcher();
-    showSection('home');
-});
+        const opportunitiesData = [
+            {
+                image: "https://img.jagranjosh.com/images/2024/October/21102024/Scholarships-in-USA-(1).webp",
+                icon: "",
+                title: {
+                    en: "Education-Based Pathways",
+                    fr: "Voies Basées sur l'Éducation"
+                },
+                desc: {
+                    en: "Academic programs that allow relocation through structured learning, often opening doors to long-term stay and experience.",
+                    fr: "Programmes académiques permettant la relocalisation par un apprentissage structuré, ouvrant souvent des portes à un séjour et une expérience à long terme."
+                }
+            },
+            {
+                image: "https://yea.gov.gh/wp-content/uploads/2025/04/abroad.jpg",
+                icon: "",
+                title: {
+                    en: "Training & Exposure Pathways",
+                    fr: "Voies de Formation & Expérience"
+                },
+                desc: {
+                    en: "Programs focused on skills, professional exposure, or hands-on learning, sometimes used as a stepping stone to relocation.",
+                    fr: "Programmes axés sur les compétences, l'exposition professionnelle ou l'apprentissage pratique, parfois utilisés comme tremplin vers la relocalisation."
+                }
+            },
+            {
+                image: "https://tribuneonlineng.com/wp-content/uploads/2022/07/Reasons-to-go-Abroad.png",
+                icon: "✈️",
+                title: {
+                    en: "Visit & Short-Term Pathways",
+                    fr: "Voies de Visite & Court Terme"
+                },
+                desc: {
+                    en: "Opportunities that allow individuals to enter a country for exploration, orientation, or short programs before making long-term decisions.",
+                    fr: "Opportunités permettant aux individus d'entrer dans un pays pour l'exploration, l'orientation ou des programmes courts avant de prendre des décisions à long terme."
+                }
+            },
+            {
+                image: "https://www.credila.com/_next/image?url=%2Fimages%2Farticles%2FWhere-to-Study-Abroad-Countries-for-Education-%26-Experience2.jpg&w=1920&q=75",
+                icon: "",
+                title: {
+                    en: "Funded & Supported Pathways",
+                    fr: "Voies Financées & Soutenues"
+                },
+                desc: {
+                    en: "Some opportunities include funding or financial support connected to education, training, or institutional programs.",
+                    fr: "Certaines opportunités incluent un financement ou un soutien financier lié à l'éducation, la formation ou des programmes institutionnels."
+                }
+            }
+        ];
 
-// 4. THE REFRESH FUNCTION (Important!)
-function updateAllDynamicContent() {
-    populateServices();
-    populateWhoWeSupport();
-    populateAccessPoints();
-    // Add other populate functions here as you convert them
-}
+        const regionsData = [
+            { 
+                icon: "🌍", 
+                title: {
+                    en: "Europe",
+                    fr: "Europe"
+                },
+                desc: {
+                    en: "Structured systems supporting education, training, visits, and long-term relocation pathways.",
+                    fr: "Systèmes structurés soutenant l'éducation, la formation, les visites et les voies de relocalisation à long terme."
+                }
+            },
+            { 
+                icon: "🌏", 
+                title: {
+                    en: "Asia",
+                    fr: "Asie"
+                },
+                desc: {
+                    en: "Academic, training, and institution-supported opportunities offering exposure and mobility options.",
+                    fr: "Opportunités académiques, de formation et soutenues par des institutions offrant des options d'exposition et de mobilité."
+                }
+            },
+            { 
+                icon: "🌍", 
+                title: {
+                    en: "Middle East",
+                    fr: "Moyen-Orient"
+                },
+                desc: {
+                    en: "Visit, work-related, and exposure-based opportunities in selected sectors and environments.",
+                    fr: "Opportunités de visite, liées au travail et basées sur l'exposition dans des secteurs et environnements sélectionnés."
+                }
+            },
+            { 
+                icon: "🌍", 
+                title: {
+                    en: "Africa",
+                    fr: "Afrique"
+                },
+                desc: {
+                    en: "Regional programs, fellowships, training, and mobility opportunities across selected countries.",
+                    fr: "Programmes régionaux, bourses, formations et opportunités de mobilité dans divers pays sélectionnés."
+                }
+            },
+            { 
+                icon: "🌎", 
+                title: {
+                    en: "North America",
+                    fr: "Amérique du Nord"
+                },
+                desc: {
+                    en: "Some pathways may exist depending on profile and timing, though access is more limited and selective.",
+                    fr: "Certaines voies peuvent exister selon le profil et le timing, bien que l'accès soit plus limité et sélectif."
+                }
+            }
+        ];
 
-// 5. Updated Populate Functions
-function populateServices() {
-    const grid = document.getElementById('servicesGrid');
-    if (!grid) return;
-    grid.innerHTML = servicesData.map(service => `
-        <div class="service-card">
-            <div class="service-image"><img src="${service.image}"></div>
-            <div class="service-content">
-                <h3>${service.title[currentLang]}</h3>
-                <p class="service-desc">${service.desc[currentLang]}</p>
-                <div class="support-includes">
-                    <ul>${service.support[currentLang].map(item => `<li>${item}</li>`).join('')}</ul>
+        const teamData = [
+            { 
+                image: "https://thetoabroad.com/images/resource/Lambert.JPG", 
+                name: "Lambert Gisubizo",
+                role: {
+                    en: "Consultant",
+                    fr: "Consultant"
+                }
+            },
+            { 
+                image: "https://thetoabroad.com/images/resource/team-4.jpg", 
+                name: "Lyson Jonathan",
+                role: {
+                    en: "Consultant",
+                    fr: "Consultant"
+                }
+            },
+            { 
+                image: "https://thetoabroad.com/images/new/Vainq.jpeg", 
+                name: "SEZERANO Vainqueur",
+                role: {
+                    en: "CEO & FOUNDER",
+                    fr: "PDG & FONDATEUR"
+                }
+            }
+        ];
+
+        const differentPointsData = [
+            { 
+                icon: "", 
+                title: {
+                    en: "Personalized Guidance",
+                    fr: "Conseils Personnalisés"
+                },
+                desc: {
+                    en: "No rigid packages, only customized support that adapts to your unique situation.",
+                    fr: "Pas de forfaits rigides, seulement un soutien personnalisé qui s'adapte à votre situation unique."
+                }
+            },
+            { 
+                icon: "", 
+                title: {
+                    en: "Global Network",
+                    fr: "Réseau Mondial"
+                },
+                desc: {
+                    en: "Access to opportunities across multiple countries and regions through our established connections.",
+                    fr: "Accès à des opportunités dans plusieurs pays et régions grâce à nos connexions établies."
+                }
+            },
+            { 
+                icon: "", 
+                title: {
+                    en: "End-to-End Support",
+                    fr: "Soutien de Bout en Bout"
+                },
+                desc: {
+                    en: "From initial consultation to arrival and settlement, we're with you at every step.",
+                    fr: "De la consultation initiale à l'arrivée et à l'installation, nous sommes avec vous à chaque étape."
+                }
+            },
+            { 
+                icon: "", 
+                title: {
+                    en: "Transparent Process",
+                    fr: "Processus Transparent"
+                },
+                desc: {
+                    en: "Clear communication, honest advice, and no hidden surprises throughout your journey.",
+                    fr: "Communication claire, conseils honnêtes et aucune surprise cachée tout au long de votre parcours."
+                }
+            }
+        ];
+
+        const accessPointsData = [
+            { 
+                flag: "🇷🇼", 
+                country: {
+                    en: "Rwanda",
+                    fr: "Rwanda"
+                },
+                points: {
+                    en: ["Information and orientation", "Document review support"],
+                    fr: ["Information et orientation", "Soutien à l'examen des documents"]
+                },
+                whatsapp: {
+                    en: "📱 WhatsApp contact available upon request",
+                    fr: "📱 Contact WhatsApp disponible sur demande"
+                }
+            },
+            { 
+                flag: "🇱🇷", 
+                country: {
+                    en: "Liberia",
+                    fr: "Liberia"
+                },
+                points: {
+                    en: ["Initial guidance", "Local coordination"],
+                    fr: ["Orientation initiale", "Coordination locale"]
+                },
+                whatsapp: {
+                    en: "📱 WhatsApp contact available upon request",
+                    fr: "📱 Contact WhatsApp disponible sur demande"
+                }
+            },
+            { 
+                flag: "🇿🇲", 
+                country: {
+                    en: "Zimbabwe",
+                    fr: "Zimbabwe"
+                },
+                points: {
+                    en: ["Information and coordination"],
+                    fr: ["Information et coordination"]
+                },
+                whatsapp: {
+                    en: "📱 WhatsApp contact available upon request",
+                    fr: "📱 Contact WhatsApp disponible sur demande"
+                }
+            }
+        ];
+
+        // Initialize everything
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize dynamic content
+            updateAllDynamicContent();
+            
+            // Initialize subtitle rotation
+            initSubtitles();
+            
+            // Initialize country slider
+            initCountrySlider();
+            
+            // Set up navigation
+            setupNavigation();
+            
+            // Set up language switcher
+            setupLanguageSwitcher();
+            
+            // Show home section by default
+            showSection('home');
+            
+            // Set up form submission
+            setupForm();
+            
+            // Set up footer navigation
+            setupFooterNavigation();
+        });
+
+        // Function to update all dynamic content
+        function updateAllDynamicContent() {
+            populateServices();
+            populateWhoWeSupport();
+            populateOpportunities();
+            populateRegions();
+            populateTeam();
+            populateDifferentPoints();
+            populateAccessPoints();
+        }
+
+        // FIXED: Updated population functions to use current language
+        function populateServices() {
+            const grid = document.getElementById('servicesGrid');
+            if (!grid) return;
+            
+            grid.innerHTML = servicesData.map(service => `
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="${service.image}" alt="${service.title[currentLang]}">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">${service.icon}</div>
+                        <h3>${service.title[currentLang]}</h3>
+                        <p class="service-desc">${service.desc[currentLang]}</p>
+                        <div class="support-includes">
+                            <p><strong>${currentLang === 'en' ? 'Support Includes:' : 'Le soutien comprend :'}</strong></p>
+                            <ul>
+                                ${service.support[currentLang].map(item => `<li>${item}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <p class="service-focus">${service.focus[currentLang]}</p>
+                    </div>
                 </div>
-                <p class="service-focus">${service.focus[currentLang]}</p>
-            </div>
-        </div>`).join('');
-}
+            `).join('');
+        }
 
-function populateWhoWeSupport() {
-    const grid = document.getElementById('whoWeSupportGrid');
-    if (!grid) return;
-    grid.innerHTML = whoWeSupportData.map(item => `
-        <div class="support-card">
-            <img src="${item.image}">
-            <h4>${item.title[currentLang]}</h4>
-        </div>`).join('');
-}
+        function populateWhoWeSupport() {
+            const grid = document.getElementById('whoWeSupportGrid');
+            if (!grid) return;
+            
+            grid.innerHTML = whoWeSupportData.map(item => `
+                <div class="support-card">
+                    <img src="${item.image}" alt="${item.title[currentLang]}">
+                    <h4>${item.title[currentLang]}</h4>
+                </div>
+            `).join('');
+        }
 
-function populateAccessPoints() {
-    const grid = document.getElementById('accessPointsGrid');
-    if (!grid) return;
-    grid.innerHTML = accessPointsData.map(point => `
-        <div class="access-point-card">
-            <div class="country-flag">${point.flag}</div>
-            <h4>${point.country[currentLang]}</h4>
-            <ul>${point.points[currentLang].map(item => `<li>${item}</li>`).join('')}</ul>
-            <p class="whatsapp-note">${point.whatsapp[currentLang]}</p>
-        </div>`).join('');
-}
+        function populateOpportunities() {
+            const grid = document.getElementById('opportunitiesGrid');
+            if (!grid) return;
+            
+            grid.innerHTML = opportunitiesData.map(opp => `
+                <div class="opportunity-card">
+                    <img src="${opp.image}" alt="${opp.title[currentLang]}">
+                    <div class="opportunity-content">
+                        <div class="opportunity-icon">${opp.icon}</div>
+                        <h4>${opp.title[currentLang]}</h4>
+                        <p>${opp.desc[currentLang]}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function populateRegions() {
+            const grid = document.getElementById('regionsGrid');
+            if (!grid) return;
+            
+            grid.innerHTML = regionsData.map(region => `
+                <div class="region-card">
+                    <div class="region-icon">${region.icon}</div>
+                    <h4>${region.title[currentLang]}</h4>
+                    <p>${region.desc[currentLang]}</p>
+                </div>
+            `).join('');
+        }
+
+        function populateTeam() {
+            const grid = document.getElementById('teamGrid');
+            if (!grid) return;
+            
+            grid.innerHTML = teamData.map(member => `
+                <div class="team-member">
+                    <img src="${member.image}" alt="${member.name}">
+                    <h3>${member.name}</h3>
+                    <p>${member.role[currentLang]}</p>
+                </div>
+            `).join('');
+        }
+
+        function populateDifferentPoints() {
+            const grid = document.getElementById('differentGrid');
+            if (!grid) return;
+            
+            grid.innerHTML = differentPointsData.map(point => `
+                <div class="different-point">
+                    <div class="point-icon">${point.icon}</div>
+                    <h4>${point.title[currentLang]}</h4>
+                    <p>${point.desc[currentLang]}</p>
+                </div>
+            `).join('');
+        }
+
+        function populateAccessPoints() {
+            const grid = document.getElementById('accessPointsGrid');
+            if (!grid) return;
+            
+            grid.innerHTML = accessPointsData.map(point => `
+                <div class="access-point-card">
+                    <div class="country-flag">${point.flag}</div>
+                    <h4>${point.country[currentLang]}</h4>
+                    <p>${currentLang === 'en' ? 'Local access point available for:' : 'Point d\'accès local disponible pour :'}</p>
+                    <ul>
+                        ${point.points[currentLang].map(item => `<li>${item}</li>`).join('')}
+                    </ul>
+                    <p class="whatsapp-note">${point.whatsapp[currentLang]}</p>
+                </div>
+            `).join('');
+        }
 
         // Toggle mobile menu
         function toggleMenu() {
@@ -2392,64 +2964,62 @@ function populateAccessPoints() {
             }
         }
 
-     // Setup language switcher
-function setupLanguageSwitcher() {
-    const langButtons = document.querySelectorAll('.lang-btn');
-    langButtons.forEach(btn => {
-        btn.addEventListener('click', function() {
-            const lang = this.getAttribute('data-lang');
-            switchLanguage(lang);
-            
-            langButtons.forEach(b => b.classList.remove('active'));
-            this.classList.add('active');
-        });
-    });
-}
-
-// Switch language
-function switchLanguage(lang) {
-    currentLang = lang;
-    const langData = translations[lang];
-    
-    // 1. Translate static elements
-    document.querySelectorAll('[data-translate]').forEach(element => {
-        const key = element.getAttribute('data-translate');
-        if (langData[key]) {
-            if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
-                element.placeholder = langData[key];
-            } else {
-                element.textContent = langData[key];
-            }
+        // Setup language switcher
+        function setupLanguageSwitcher() {
+            const langButtons = document.querySelectorAll('.lang-btn');
+            langButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const lang = this.getAttribute('data-lang');
+                    switchLanguage(lang);
+                    
+                    langButtons.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
         }
-    });
-    
-    // 2. Translate Navigation
-    const navItems = {
-        home: document.querySelectorAll('[data-section="home"]'),
-        'how-it-works': document.querySelectorAll('[data-section="how-it-works"]'),
-        services: document.querySelectorAll('[data-section="services"]'),
-        opportunities: document.querySelectorAll('[data-section="opportunities"]'),
-        about: document.querySelectorAll('[data-section="about"]'),
-        contact: document.querySelectorAll('[data-section="contact"]')
-    };
-    
-    for (const [key, elements] of Object.entries(navItems)) {
-        elements.forEach(element => {
-            const translationKey = key.replace(/-/g, '_');
-            if (langData[translationKey]) {
-                element.textContent = langData[translationKey];
+
+        // Switch language - UPDATED to refresh dynamic content
+        function switchLanguage(lang) {
+            currentLang = lang;
+            const langData = translations[lang];
+            
+            // Translate static elements
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (langData[key]) {
+                    if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                        element.placeholder = langData[key];
+                    } else {
+                        element.textContent = langData[key];
+                    }
+                }
+            });
+            
+            // Translate navigation
+            const navItems = {
+                home: document.querySelectorAll('[data-section="home"]'),
+                'how-it-works': document.querySelectorAll('[data-section="how-it-works"]'),
+                services: document.querySelectorAll('[data-section="services"]'),
+                opportunities: document.querySelectorAll('[data-section="opportunities"]'),
+                about: document.querySelectorAll('[data-section="about"]'),
+                contact: document.querySelectorAll('[data-section="contact"]')
+            };
+            
+            for (const [key, elements] of Object.entries(navItems)) {
+                elements.forEach(element => {
+                    const translationKey = key.replace(/-/g, '_');
+                    if (langData[translationKey]) {
+                        element.textContent = langData[translationKey];
+                    }
+                });
             }
-        });
-    }
-
-    // 3. Update the dynamic cards (Services, Support, etc.)
-    updateAllDynamicContent(); 
-
-    // 4. Restart subtitles in the new language
-    if (typeof initSubtitles === "function") {
-        initSubtitles();
-    }
-} // <--- This is the correct closing bracket for switchLanguage
+            
+            // Refresh all dynamic content with new language
+            updateAllDynamicContent();
+            
+            // Restart subtitles
+            initSubtitles();
+        }
 
         // Subtitle rotation
         function initSubtitles() {
