@@ -10,1734 +10,1144 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     
-    <!-- INLINE CSS -->
-  <style>
-    /* ===== BASE STYLES ===== */
-    :root {
-        --primary: #2563eb;
-        --primary-dark: #1d4ed8;
-        --primary-light: #3b82f6;
-        --secondary: #10b981;
-        --dark: #000000;
-        --darker: #000000;
-        --light: #f8fafc;
-        --gray: #64748b;
-        --card-bg: rgba(30, 41, 59, 0.5);
-        --card-border: rgba(255, 255, 255, 0.1);
-        --gradient: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
-    }
-
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-    }
-
-    html {
-        scroll-behavior: smooth;
-    }
-
-    body {
-        font-family: 'Inter', sans-serif;
-        background: var(--darker);
-        color: var(--light);
-        overflow-x: hidden;
-    }
-
-    a {
-        text-decoration: none;
-    }
-
-    /* ===== BUTTONS ===== */
-    .cta-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        padding: 16px 32px;
-        border-radius: 12px;
-        font-weight: 700;
-        font-size: 1rem;
-        border: none;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        text-decoration: none;
-        position: relative;
-        overflow: hidden;
-    }
-
-    .cta-btn:hover {
-        transform: translateY(-2px);
-    }
-
-    .cta-primary {
-        background: var(--gradient);
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        color: white;
-        box-shadow: 0 4px 20px rgba(37, 99, 235, 0.4);
-    }
-
-    .cta-primary:hover {
-        box-shadow: 0 8px 30px rgba(37, 99, 235, 0.6);
-    }
-
-    .cta-whatsapp {
-        background: #25D366;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        color: white;
-        box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
-        animation: pulse-green 2s infinite;
-    }
-
-    .cta-whatsapp:hover {
-        background: #1da851;
-        box-shadow: 0 8px 30px rgba(37, 211, 102, 0.6);
-    }
-
-    @keyframes pulse-green {
-        0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
-        70% { box-shadow: 0 0 0 10px rgba(37, 211, 102, 0); }
-        100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
-    }
-
-    /* ===== HEADER ===== */
-    header {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        z-index: 1000;
-        background: rgb(0, 0, 0);
-        backdrop-filter: blur(20px);
-        border-bottom: 1px solid var(--card-border);
-        padding: 15px 0;
-    }
-
-    .nav-container {
-        max-width: 1400px;
-        margin: 0 auto;
-        padding: 0 30px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-    }
-
-    .logo img {
-        height: 50px;
-        width: auto;
-    }
-
-    .nav-right {
-        display: flex;
-        align-items: center;
-        gap: 30px;
-    }
-
-    .language-switcher {
-        display: flex;
-        gap: 8px;
-        padding: 4px;
-        background: rgba(255, 255, 255, 0.1);
-        border-radius: 10px;
-    }
-
-    .lang-btn {
-        padding: 8px 16px;
-        border: none;
-        border-radius: 8px;
-        background: transparent;
-        color: var(--gray);
-        font-weight: 600;
-        cursor: pointer;
-        transition: all 0.3s ease;
-    }
-
-    .lang-btn.active {
-        background: var(--primary);
-        color: white;
-        box-shadow: 0 2px 10px rgba(37, 99, 235, 0.3);
-    }
-
-    .desktop-nav {
-        display: flex;
-        gap: 30px;
-    }
-
-    .desktop-nav a {
-        color: var(--light);
-        text-decoration: none;
-        font-weight: 600;
-        font-size: 0.95rem;
-        position: relative;
-        padding: 8px 0;
-        transition: color 0.3s ease;
-    }
-
-    .desktop-nav a::after {
-        content: '';
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        width: 0;
-        height: 2px;
-        background: var(--primary);
-        transition: width 0.3s ease;
-    }
-
-    .desktop-nav a:hover::after,
-    .desktop-nav a.active::after {
-        width: 100%;
-    }
-
-    .desktop-nav a:hover,
-    .desktop-nav a.active {
-        color: var(--primary-light);
-    }
-
-    .hamburger {
-        display: none;
-        font-size: 1.5rem;
-        cursor: pointer;
-        color: white;
-    }
-
-    .mobile-menu {
-        display: none;
-        position: fixed;
-        top: 80px;
-        left: 0;
-        right: 0;
-        background: rgba(15, 23, 42, 0.98);
-        backdrop-filter: blur(20px);
-        padding: 20px;
-        border-top: 1px solid var(--card-border);
-        z-index: 999;
-    }
-
-    /* FIXED: Vertical mobile menu */
-    .mobile-scroll-nav {
-        display: flex;
-        flex-direction: column;
-        gap: 15px;
-        padding-bottom: 10px;
-    }
-
-    .mobile-scroll-nav a {
-        padding: 16px 24px;
-        background: var(--card-bg);
-        border: 1px solid var(--card-border);
-        border-radius: 10px;
-        color: white;
-        text-decoration: none;
-        font-weight: 600;
-        transition: all 0.3s ease;
-        text-align: center;
-    }
-
-    .mobile-scroll-nav a:hover,
-    .mobile-scroll-nav a.active {
-        background: var(--primary);
-        border-color: var(--primary);
-    }
-
-    /* ===== HERO SECTION ===== */
-    /* FIXED: Hero video height and layout */
-    .hero {
-        padding-top: 80px;
-        min-height: 85vh;
-        display: flex;
-        align-items: flex-start;
-        padding: 100px 20px 40px;
-        gap: 50px;
-        max-width: 1400px;
-        margin: 0 auto;
-    }
-
-    .hero-left,
-    .hero-right {
-        flex: 1;
-        min-width: 0;
-    }
-
-    .hero h1,
-    .hero-right h1 {
-        font-size: 1.6rem;
-        font-weight: 800;
-        color: #ffffff;
-        margin-bottom: 15px;
-        line-height: 1.2;
-        letter-spacing: -0.5px;
-        text-align: center;
-        width: 100%;
-    }
-
-    .video-wrapper {
-        position: relative;
-        border-radius: 16px;
-        overflow: hidden;
-        border: 2px solid var(--card-border);
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-        /* FIXED: Better video height for TikTok-like aspect */
-        height: 500px;
-    }
-
-    /* FIXED: Video fills container properly */
-    .video-wrapper video {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-    }
-
-    /* ===== SOUND CONTROLS ===== */
-    .sound-toggle {
-        position: absolute;
-        bottom: 20px;
-        right: 20px;
-        width: 44px;
-        height: 44px;
-        background: rgba(0, 0, 0, 0.6);
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: white;
-        font-size: 1.2rem;
-        cursor: pointer;
-        z-index: 20;
-        border: 2px solid rgba(255, 255, 255, 0.3);
-        transition: all 0.3s ease;
-    }
-
-    .sound-toggle:hover {
-        background: rgba(0, 0, 0, 0.8);
-        transform: scale(1.1);
-    }
-
-    .video-hint {
-        position: absolute;
-        bottom: 20px;
-        left: 20px;
-        background: rgba(0, 0, 0, 0.7);
-        color: white;
-        padding: 8px 16px;
-        border-radius: 20px;
-        font-size: 0.85rem;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        z-index: 20;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        animation: fadeHint 3s ease-out forwards;
-        animation-delay: 1s;
-        opacity: 0;
-    }
-
-    @keyframes fadeHint {
-        0% { opacity: 0; transform: translateY(10px); }
-        20% { opacity: 1; transform: translateY(0); }
-        80% { opacity: 1; transform: translateY(0); }
-        100% { opacity: 0; transform: translateY(-10px); display: none; }
-    }
-
-    .sound-toggle.unmuted {
-        background: rgba(37, 99, 235, 0.8);
-    }
-
-    .sound-toggle.unmuted #soundIcon {
-        transform: scale(1.1);
-    }
-
-    .hero-right h1 {
-        font-size: 2.8rem;
-        font-weight: 900;
-        margin-bottom: 15px;
-        line-height: 1.2;
-        background: linear-gradient(135deg, #fff 0%, var(--primary-light) 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-    }
-
-    .hero-right > p {
-        color: var(--gray);
-        font-size: 1.1rem;
-        margin-bottom: 25px;
-        line-height: 1.6;
-    }
-
-    .slide-card {
-        background: var(--card-bg);
-        border: 1px solid var(--card-border);
-        border-radius: 24px;
-        padding: 25px;
-    }
-
-    .country-image {
-        width: 200px;
-        height: 200px;
-        margin: 0 auto 15px;
-        border-radius: 20px;
-        overflow: hidden;
-        border: 3px solid var(--primary);
-    }
-
-    .country-image img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: transform 0.5s ease;
-    }
-
-    .country-image:hover img {
-        transform: scale(1.05);
-    }
-
-    .country-name {
-        font-size: 2.2rem;
-        font-weight: 800;
-        text-align: center;
-        margin-bottom: 15px;
-    }
-
-    .dots {
-        display: flex;
-        justify-content: center;
-        gap: 10px;
-        margin-top: 15px;
-    }
-
-    .dot {
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.2);
-        cursor: pointer;
-        transition: all 0.3s ease;
-    }
-
-    .dot.active {
-        background: var(--primary);
-        transform: scale(1.2);
-    }
-
-    .form-info {
-        margin-top: 12px;
-        font-size: 0.9rem;
-        color: rgba(255, 255, 255, 0.7);
-    }
-
-    /* ===== SECTIONS ===== */
-    .content-section {
-        display: none;
-    }
-
-    .content-section.active {
-        display: block;
-    }
-
-    .section-container {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 80px 20px 40px;
-    }
-
-    .section-title {
-        font-size: 2.5rem;
-        font-weight: 900;
-        text-align: center;
-        margin-bottom: 15px;
-        background: linear-gradient(135deg, #fff 0%, var(--primary) 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-    }
-
-    .section-subtitle {
-        color: var(--gray);
-        text-align: center;
-        font-size: 1rem;
-        max-width: 800px;
-        margin: 0 auto 40px;
-        line-height: 1.6;
-    }
-
-    /* ===== SUCCESS STORIES ===== */
-    .success-stories {
-        padding: 60px 20px;
-        background: rgba(0, 0, 0, 0.3);
-        margin-top: 40px;
-    }
-
-    .testimonials-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 25px;
-        max-width: 1100px;
-        margin: 0 auto;
-    }
-
-    .testimonial-card {
-        background: var(--card-bg);
-        border-radius: 20px;
-        padding: 25px;
-    }
-
-    .testimonial-text {
-        color: rgba(255, 255, 255, 0.75);
-        font-size: 0.95rem;
-        line-height: 1.6;
-        margin-bottom: 20px;
-    }
-
-    .testimonial-author {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-    }
-
-    .author-img {
-        width: 50px;
-        height: 50px;
-        border-radius: 50%;
-        object-fit: cover;
-    }
-
-    .author-name {
-        margin: 0;
-        color: white;
-        font-weight: 700;
-    }
-
-    .author-location {
-        margin: 0;
-        color: rgba(255, 255, 255, 0.6);
-        font-size: 0.85rem;
-    }
-
-    /* ===== HOW IT WORKS ===== */
-    .steps-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: 25px;
-        margin-top: 40px;
-    }
-
-    .step-card {
-        background: var(--card-bg);
-        border-radius: 20px;
-        padding: 25px;
-        text-align: center;
-    }
-
-    .step-number {
-        color: var(--primary);
-        font-size: 1.8rem;
-        font-weight: 800;
-        margin-bottom: 15px;
-    }
-
-    .step-image {
-        width: 100%;
-        border-radius: 16px;
-        margin-bottom: 15px;
-    }
-
-    .step-card h4 {
-        color: white;
-        font-weight: 700;
-        margin-bottom: 10px;
-    }
-
-    .step-card p {
-        color: var(--gray);
-        margin-bottom: 15px;
-    }
-
-    /* ===== SERVICES ===== */
-    .services-intro {
-        text-align: center;
-        font-size: 1.1rem;
-        line-height: 1.7;
-        margin-bottom: 40px;
-        color: var(--gray);
-    }
-
-    .services-grid {
-        display: grid;
-        gap: 30px;
-        margin-bottom: 40px;
-    }
-
-    .service-card {
-        background: var(--card-bg);
-        border: 1px solid var(--card-border);
-        border-radius: 24px;
-        overflow: hidden;
-        display: grid;
-        grid-template-columns: 1fr 2fr;
-        gap: 25px;
-        padding: 25px;
-    }
-
-    .service-image {
-        border-radius: 16px;
-        overflow: hidden;
-    }
-
-    .service-image img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-    }
-
-    .service-content h3 {
-        font-size: 1.6rem;
-        margin-bottom: 12px;
-        color: white;
-    }
-
-    .service-desc {
-        color: var(--gray);
-        margin-bottom: 15px;
-        font-size: 1rem;
-    }
-
-    .support-includes {
-        background: rgba(255, 255, 255, 0.05);
-        padding: 15px;
-        border-radius: 12px;
-        margin-bottom: 15px;
-    }
-
-    .support-includes ul {
-        list-style: none;
-        padding-left: 20px;
-    }
-
-    .support-includes li {
-        color: var(--gray);
-        margin-bottom: 6px;
-        position: relative;
-    }
-
-    .support-includes li::before {
-        content: "✓";
-        color: var(--primary);
-        position: absolute;
-        left: -20px;
-    }
-
-    .flexibility-section {
-        background: var(--card-bg);
-        border: 1px solid var(--card-border);
-        border-radius: 24px;
-        padding: 30px;
-        text-align: center;
-        margin: 40px 0;
-    }
-
-    .flexibility-section h3 {
-        font-size: 1.8rem;
-        margin-bottom: 15px;
-        color: white;
-    }
-
-    .flexibility-section p {
-        color: var(--gray);
-        font-size: 1rem;
-        line-height: 1.7;
-    }
-
-    .who-we-support-title {
-        margin-top: 60px;
-        margin-bottom: 30px;
-    }
-
-    .who-we-support-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 25px;
-        margin-bottom: 40px;
-    }
-
-    .support-card {
-        background: var(--card-bg);
-        border-radius: 20px;
-        overflow: hidden;
-        transition: transform 0.3s ease;
-    }
-
-    .support-card:hover {
-        transform: translateY(-5px);
-    }
-
-    .support-card img {
-        width: 100%;
-        height: 180px;
-        object-fit: cover;
-    }
-
-    .support-card h4 {
-        padding: 15px;
-        text-align: center;
-        color: white;
-        font-size: 1rem;
-    }
-
-    .services-cta {
-        text-align: center;
-        background: var(--card-bg);
-        border: 1px solid var(--card-border);
-        border-radius: 24px;
-        padding: 40px;
-        margin-top: 40px;
-    }
-
-    .services-cta h3 {
-        font-size: 1.8rem;
-        margin-bottom: 15px;
-        color: white;
-    }
-
-    .services-cta p {
-        color: var(--gray);
-        margin-bottom: 25px;
-        font-size: 1rem;
-    }
-
-    .cta-buttons {
-        display: flex;
-        flex-direction: row;
-        gap: 15px;
-        margin-top: 25px;
-        justify-content: center;
-        width: 100%;
-    }
-
-    /* ===== OPPORTUNITIES ===== */
-    .opportunity-intro {
-        background: var(--card-bg);
-        border: 1px solid var(--card-border);
-        border-radius: 24px;
-        padding: 30px;
-        margin-bottom: 40px;
-    }
-
-    .opportunity-intro h3 {
-        font-size: 1.8rem;
-        margin-bottom: 15px;
-        color: white;
-    }
-
-    .opportunity-intro ul {
-        list-style: none;
-        padding-left: 0;
-        margin: 15px 0;
-    }
-
-    .opportunity-intro li {
-        color: var(--gray);
-        margin-bottom: 8px;
-        padding-left: 25px;
-        position: relative;
-    }
-
-    .opportunity-intro li::before {
-        content: "→";
-        color: var(--primary);
-        position: absolute;
-        left: 0;
-    }
-
-    .opportunities-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 25px;
-        margin-bottom: 40px;
-    }
-
-    .opportunity-card {
-        background: var(--card-bg);
-        border-radius: 20px;
-        overflow: hidden;
-    }
-
-    .opportunity-card img {
-        width: 100%;
-        height: 180px;
-        object-fit: cover;
-    }
-
-    .opportunity-content {
-        padding: 20px;
-    }
-
-    .opportunity-icon {
-        font-size: 1.8rem;
-        margin-bottom: 12px;
-    }
-
-    .opportunity-content h4 {
-        color: white;
-        margin-bottom: 8px;
-        font-size: 1.2rem;
-    }
-
-    .opportunity-content p {
-        color: var(--gray);
-        font-size: 0.9rem;
-        line-height: 1.6;
-    }
-
-    .regions-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-        gap: 15px;
-        margin: 30px 0 40px;
-    }
-
-    .region-card {
-        background: var(--card-bg);
-        border: 1px solid var(--card-border);
-        border-radius: 16px;
-        padding: 20px;
-        text-align: center;
-    }
-
-    .region-icon {
-        font-size: 2rem;
-        margin-bottom: 12px;
-    }
-
-    .region-card h4 {
-        color: white;
-        margin-bottom: 8px;
-    }
-
-    .region-card p {
-        color: var(--gray);
-        font-size: 0.85rem;
-        line-height: 1.5;
-    }
-
-    .preparation-section,
-    .our-role-section {
-        background: var(--card-bg);
-        border: 1px solid var(--card-border);
-        border-radius: 24px;
-        padding: 30px;
-        margin: 30px 0;
-    }
-
-    .preparation-section h3,
-    .our-role-section h3 {
-        font-size: 1.8rem;
-        margin-bottom: 15px;
-        color: white;
-    }
-
-    .opportunities-cta {
-        text-align: center;
-        background: var(--card-bg);
-        border: 1px solid var(--card-border);
-        border-radius: 24px;
-        padding: 40px;
-        margin-top: 40px;
-    }
-
-    .opportunities-cta h3 {
-        font-size: 1.8rem;
-        margin-bottom: 15px;
-        color: white;
-    }
-
-    .opportunities-cta p {
-        color: var(--gray);
-        margin-bottom: 25px;
-        font-size: 1rem;
-    }
-
-    /* ===== ABOUT ===== */
-    .about-hero {
-        margin-bottom: 40px;
-        border-radius: 24px;
-        overflow: hidden;
-    }
-
-    .about-video {
-        width: 100%;
-        height: 400px;
-        object-fit: cover;
-    }
-
-    .team-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 30px;
-        margin: 40px 0;
-    }
-
-    .team-member {
-        text-align: center;
-    }
-
-    .team-member img {
-        width: 180px;
-        height: 180px;
-        border-radius: 50%;
-        object-fit: cover;
-        margin: 0 auto 15px;
-        border: 4px solid var(--primary);
-    }
-
-    .team-member h3 {
-        color: white;
-        margin-bottom: 5px;
-        font-size: 1.2rem;
-    }
-
-    .team-member p {
-        color: var(--gray);
-    }
-
-    .ceo-citation {
-        background: var(--card-bg);
-        border: 1px solid var(--card-border);
-        border-radius: 24px;
-        padding: 30px;
-        margin: 40px 0;
-        position: relative;
-    }
-
-    .quote-icon {
-        font-size: 3rem;
-        color: var(--primary);
-        opacity: 0.3;
-        position: absolute;
-        top: 15px;
-        left: 25px;
-    }
-
-    .quote-text {
-        font-size: 1.1rem;
-        line-height: 1.7;
-        color: white;
-        margin-bottom: 15px;
-        position: relative;
-        z-index: 1;
-    }
-
-    .quote-author {
-        color: var(--primary-light);
-        font-weight: 600;
-        text-align: right;
-        font-style: italic;
-    }
-
-    .different-section {
-        margin: 40px 0;
-    }
-
-    .different-subtitle {
-        font-size: 1.5rem;
-        color: var(--gray);
-        text-align: center;
-        margin-bottom: 30px;
-    }
-
-    .different-section > p {
-        text-align: center;
-        color: var(--gray);
-        font-size: 1rem;
-        max-width: 800px;
-        margin: 0 auto 30px;
-        line-height: 1.7;
-    }
-
-    .different-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 25px;
-        margin-top: 30px;
-    }
-
-    .different-point {
-        background: var(--card-bg);
-        border: 1px solid var(--card-border);
-        border-radius: 20px;
-        padding: 25px;
-        text-align: center;
-    }
-
-    .different-point h4 {
-        color: white;
-        margin-bottom: 12px;
-        font-size: 1.2rem;
-    }
-
-    .different-point p {
-        color: var(--gray);
-        line-height: 1.6;
-    }
-
-    .about-cta {
-        text-align: center;
-        margin-top: 40px;
-    }
-
-    /* ===== CONTACT ===== */
-    .contact-intro {
-        font-size: 1.1rem;
-        line-height: 1.7;
-        color: var(--gray);
-        text-align: center;
-        max-width: 800px;
-        margin: 0 auto 40px;
-    }
-
-    .contact-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 25px;
-        margin: 40px 0;
-    }
-
-    .contact-card {
-        background: var(--card-bg);
-        border: 1px solid var(--card-border);
-        border-radius: 24px;
-        padding: 30px;
-        text-align: center;
-    }
-
-    .contact-icon {
-        font-size: 2.5rem;
-        margin-bottom: 15px;
-    }
-
-    .contact-card h3 {
-        color: white;
-        margin-bottom: 12px;
-        font-size: 1.3rem;
-    }
-
-    .contact-card p {
-        color: var(--gray);
-        margin-bottom: 20px;
-        line-height: 1.6;
-    }
-
-    .process-section {
-        background: var(--card-bg);
-        border: 1px solid var(--card-border);
-        border-radius: 24px;
-        padding: 30px;
-        margin: 40px 0;
-        text-align: center;
-    }
-
-    .process-section h3 {
-        font-size: 1.8rem;
-        margin-bottom: 10px;
-        color: white;
-    }
-
-    .process-steps {
-        display: flex;
-        justify-content: center;
-        gap: 30px;
-        margin: 30px 0;
-        flex-wrap: wrap;
-    }
-
-    .process-step {
-        flex: 1;
-        min-width: 180px;
-        max-width: 250px;
-    }
-
-    .process-step .step-number {
-        width: 50px;
-        height: 50px;
-        background: var(--gradient);
-        color: white;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.5rem;
-        font-weight: 800;
-        margin: 0 auto 15px;
-    }
-
-    .process-step h4 {
-        color: white;
-        font-size: 1.1rem;
-    }
-
-    .process-note {
-        color: var(--gray);
-        font-style: italic;
-        margin-top: 15px;
-    }
-
-    .access-points-section {
-        margin: 40px 0;
-    }
-
-    .access-points-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 25px;
-        margin-top: 30px;
-    }
-
-    .access-point-card {
-        background: var(--card-bg);
-        border: 1px solid var(--card-border);
-        border-radius: 20px;
-        padding: 25px;
-    }
-
-    .country-flag {
-        font-size: 2rem;
-        margin-bottom: 12px;
-    }
-
-    .access-point-card h4 {
-        color: white;
-        margin-bottom: 12px;
-        font-size: 1.2rem;
-    }
-
-    .access-point-card p {
-        color: var(--gray);
-        margin-bottom: 12px;
-    }
-
-    .access-point-card ul {
-        list-style: none;
-        padding-left: 20px;
-        margin-bottom: 15px;
-    }
-
-    .access-point-card li {
-        color: var(--gray);
-        margin-bottom: 6px;
-        position: relative;
-    }
-
-    .access-point-card li::before {
-        content: "•";
-        color: var(--primary);
-        position: absolute;
-        left: -15px;
-    }
-
-    .whatsapp-note {
-        color: #25D366;
-        font-weight: 600;
-    }
-
-    .contact-final-cta {
-        text-align: center;
-        background: var(--card-bg);
-        border: 1px solid var(--card-border);
-        border-radius: 24px;
-        padding: 40px;
-        margin-top: 40px;
-    }
-
-    .contact-final-cta h3 {
-        font-size: 1.8rem;
-        margin-bottom: 15px;
-        color: white;
-    }
-
-    .contact-final-cta p {
-        color: var(--gray);
-        margin-bottom: 25px;
-        font-size: 1rem;
-    }
-
-    /* ===== FOOTER ===== */
-    footer {
-        background:#000;
-        border-top: 1px solid var(--card-border);
-        padding: 40px 0 20px;
-        margin-top: 60px;
-    }
-
-    .footer-container {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 0 20px;
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 40px;
-    }
-
-    .footer-logo-section {
-        display: flex;
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    .footer-logo-section img {
-        height: 40px !important;
-        width: auto !important;
-        max-width: none !important;
-    }
-
-    .footer-description {
-        color: var(--gray);
-        line-height: 1.6;
-        font-size: 0.9rem;
-    }
-
-    .social-media {
-        display: flex;
-        gap: 12px;
-        margin-top: 10px;
-    }
-
-    .social-icon {
-        width: 36px;
-        height: 36px;
-        background: var(--card-bg);
-        border: 1px solid var(--card-border);
-        border-radius: 10px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: white;
-        font-size: 1rem;
-        transition: all 0.3s ease;
-        text-decoration: none;
-    }
-
-    .social-icon:hover {
-        background: var(--primary);
-        transform: translateY(-3px);
-    }
-
-    .footer-nav-section h4,
-    .footer-contact-section h4 {
-        color: white;
-        margin-bottom: 20px;
-        font-size: 1.1rem;
-    }
-
-    .footer-links {
-        list-style: none;
-        padding: 0;
-    }
-
-    .footer-links li {
-        margin-bottom: 10px;
-    }
-
-    .footer-links a {
-        color: var(--gray);
-        text-decoration: none;
-        transition: all 0.3s ease;
-        display: inline-block;
-        font-size: 0.9rem;
-    }
-
-    .footer-links a:hover {
-        color: var(--primary-light);
-        transform: translateX(5px);
-    }
-
-    .contact-info {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        margin-bottom: 25px;
-    }
-
-    .contact-item {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        color: var(--gray);
-        font-size: 0.9rem;
-    }
-
-    .contact-item i {
-        color: var(--primary);
-        width: 18px;
-    }
-
-    .footer-cta-btn {
-        width: 100%;
-        padding: 12px;
-        background: var(--gradient);
-        color: white;
-        border: none;
-        border-radius: 12px;
-        font-weight: 600;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        transition: all 0.3s ease;
-        font-size: 0.9rem;
-    }
-
-    .footer-cta-btn:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 30px rgba(37, 99, 235, 0.4);
-    }
-
-    .footer-bottom {
-        max-width: 1200px;
-        margin: 30px auto 0;
-        padding: 20px 20px 0;
-        border-top: 1px solid var(--card-border);
-        text-align: center;
-        color: var(--gray);
-        font-size: 0.85rem;
-    }
-
-    .footer-disclaimer {
-        margin-top: 8px;
-        color: var(--primary-light);
-        font-style: italic;
-    }
-
-    img[src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/logo.jpg"] {
-        height: 40px !important;
-        width: 40px !important;
-        max-width: 40px !important;
-    }
-
-    /* ===== MODAL ===== */
-    .modal-content {
-        background: var(--dark);
-        border: 1px solid var(--card-border);
-        border-radius: 20px;
-        overflow: hidden;
-    }
-
-    .modal-header {
-        background: var(--gradient);
-        border-bottom: 1px solid var(--card-border);
-        padding: 20px;
-    }
-
-    .modal-title {
-        color: white;
-        font-weight: 700;
-        font-size: 1.3rem;
-    }
-
-    .modal-body {
-        padding: 25px;
-    }
-
-    .modal-body > p {
-        color: var(--gray);
-        margin-bottom: 25px;
-        text-align: center;
-        font-size: 0.9rem;
-    }
-
-    .form-group {
-        margin-bottom: 20px;
-    }
-
-    .form-group label {
-        display: block;
-        color: white;
-        margin-bottom: 6px;
-        font-weight: 600;
-        font-size: 0.9rem;
-    }
-
-    .form-group input,
-    .form-group textarea {
-        width: 100%;
-        padding: 12px;
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid var(--card-border);
-        border-radius: 12px;
-        color: white;
-        font-family: 'Inter', sans-serif;
-        font-size: 0.9rem;
-        transition: all 0.3s ease;
-    }
-
-    .form-group input:focus,
-    .form-group textarea:focus {
-        outline: none;
-        border-color: var(--primary);
-        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
-    }
-
-    .checkbox-group {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        margin-top: 8px;
-    }
-
-    .checkbox-group label {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        color: var(--gray);
-        font-weight: normal;
-        cursor: pointer;
-        transition: color 0.3s ease;
-        font-size: 0.9rem;
-    }
-
-    .checkbox-group label:hover {
-        color: white;
-    }
-
-    .checkbox-group input[type="checkbox"] {
-        width: 16px;
-        height: 16px;
-        accent-color: var(--primary);
-    }
-
-    .submit-btn {
-        width: 100%;
-        padding: 14px;
-        background: var(--gradient);
-        color: white;
-        border: none;
-        border-radius: 12px;
-        font-weight: 700;
-        font-size: 0.95rem;
-        cursor: pointer;
-        transition: all 0.3s ease;
-    }
-
-    .submit-btn:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 30px rgba(37, 99, 235, 0.4);
-    }
-
-    /* Container for the text above the video */
-    .header-group {
-        margin-bottom: 20px;
-        text-align: left;
-    }
-
-    /* Main Title Style */
-    .header-group .section-title {
-        font-family: 'Inter', sans-serif;
-        font-size: 1.5rem;
-        font-weight: 800;
-        color: #ffffff;
-        margin: 0;
-        line-height: 1.2;
-    }
-
-    /* Sub-header Style */
-    .header-group .section-subtitle {
-        font-family: 'Inter', sans-serif;
-        font-size: 0.95rem;
-        color: #a0a0a0;
-        margin-top: 6px;
-        line-height: 1.5;
-        max-width: 90%;
-    }
-
-    /* ===== RESPONSIVE ===== */
-    @media (max-width: 992px) {
-        .hero {
-            flex-direction: column;
-            padding: 80px 15px 30px;
-            gap: 30px;
-            min-height: auto;
+    <!-- INLINE CSS - Subject B Style with Subject A Colors -->
+    <style>
+        /* ===== BASE STYLES ===== */
+        :root {
+            --primary: #f120d8;
+            --primary-dark: #5b21b6;
+            --red: #e11d48;
+            --red-dark: #be123c;
+            --text: #111827;
+            --muted: #6b7280;
+            --bg: #ffffff;
+            --border: #e5e7eb;
+            --soft: #f5f3ff;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --card-bg: #ffffff;
+            --card-border: #e5e7eb;
+            --gradient: linear-gradient(135deg, #6d28d9 0%, #5b21b6 100%);
         }
-        
-        .video-wrapper {
-            height: 400px; /* FIXED: Better mobile height */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
-        
-        .hero-right h1 {
-            font-size: 2.2rem;
+
+        html {
+            scroll-behavior: smooth;
         }
-        
-        .service-card {
-            grid-template-columns: 1fr;
-            gap: 20px;
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
         }
-        
-        .nav-right .desktop-nav {
+
+        a {
+            text-decoration: none;
+        }
+
+        /* ===== HEADER - Subject B Style ===== */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo img {
+            height: 38px;
+        }
+
+        .menu {
             display: none;
+            flex-direction: column;
+            gap: 16px;
+            padding: 18px;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
         }
-        
-        .hamburger {
+
+        .menu a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 8px 0;
+        }
+
+        .menu-btn {
+            font-size: 26px;
+            color: #fff;
+            cursor: pointer;
             display: block;
         }
-        
-        .section-container {
-            padding: 60px 15px 30px;
+
+        .lang-switcher {
+            display: flex;
+            gap: 8px;
+            padding: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin-left: 20px;
         }
-        
+
+        .lang-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            color: #e9d5ff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .lang-btn.active {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        /* Desktop menu */
+        @media (min-width: 900px) {
+            .menu-btn {
+                display: none;
+            }
+            
+            .menu {
+                display: flex !important;
+                flex-direction: row;
+                position: static;
+                padding: 0;
+                gap: 26px;
+                background: none;
+            }
+            
+            .menu a {
+                padding: 0;
+            }
+            
+            .nav-right {
+                display: flex;
+                align-items: center;
+                gap: 20px;
+            }
+        }
+
+        /* ===== BUTTONS - Subject B Style ===== */
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .cta-primary {
+          background: #e11d48;
+            color: white;
+            box-shadow: 0 4px 20px rgba(146, 8, 210, 0.983);
+        }
+
+        .cta-primary:hover {
+            box-shadow: 0 8px 30px rgb(241, 239, 239);
+        }
+
+        .cta-whatsapp {
+            background: #25D366;
+            color: white;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.3);
+        }
+
+        .cta-whatsapp:hover {
+            background: #1da851;
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.4);
+        }
+
+        /* ===== HERO SECTION with SLIDER ===== */
+        .hero {
+            text-align: center;
+            padding: 60px 16px 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            color: var(--text);
+        }
+
+        .hero p {
+            color: var(--muted);
+            max-width: 620px;
+            margin: 0 auto 40px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* ===== SLIDER - From Subject B ===== */
+        .slider {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            max-width: 900px;
+            margin: 0 auto 40px;
+        }
+
+        .slides {
+            display: flex;
+            transition: transform 0.6s ease;
+        }
+
+        .slide {
+            min-width: 100%;
+            position: relative;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        .slide span {
+            position: absolute;
+            bottom: 16px;
+            left: 16px;
+            background: rgba(17, 24, 39, 0.7);
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .slider-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .slider-dot.active {
+            background: var(--primary);
+            transform: scale(1.2);
+        }
+
+
+        .slide {
+    border: 2px solid rgb(2, 0, 0); /* Lighter purple border */
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgb(255, 254, 255); /* Purple neon glow */
+}
+      
+ 
+
+        /* ===== MARQUEE - Using Subject A Images ===== */
+        .marquee-section {
+            margin: 30px 0 10px;
+            overflow: hidden;
+            padding: 20px 0;
+        }
+
+        .marquee-track {
+            display: flex;
+            gap: 20px;
+            animation: scroll 30s linear infinite;
+        }
+
+        .marquee-section:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        .marquee-card {
+            min-width: 250px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            background: #fff;
+            text-align: center;
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.08);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .marquee-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .marquee-card img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .marquee-card p {
+            font-weight: 600;
+            margin: 0;
+            color: var(--text);
+            font-size: 1rem;
+        }
+        .marquee-card {
+         border: 1px solid rgb(0, 0, 0);
+         box-shadow: 0 0 15px rgb(0, 0, 0), 
+                inset 0 0 10px rgb(0, 0, 0);
+       }
+
+        @keyframes scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        /* ===== CONTENT SECTIONS ===== */
+        .content-section {
+            display: none;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 16px;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
         .section-title {
-            font-size: 2rem;
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--text);
         }
+
+        .section-subtitle {
+            color: var(--muted);
+            opacity: 0.8;
+            text-align: center;
+            font-size: 1.1rem;
+            max-width: 800px;
+            font-weight: 400;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+
+
+
+.slide span {
+    background: rgb(0, 0, 0);
+    border: 1px solid rgb(0, 0, 0);
+    box-shadow: 0 0 10px rgb(0, 0, 0);
+}
+
+
         
-        .cta-buttons {
-            flex-direction: column;
+      .success-stories {
+    padding: 60px 16px;
+    background: linear-gradient(180deg, #fff, var(--soft));
+    border: 2px dashed #ddd6fe;
+    border-radius: 22px;
+    margin-top: 40px;
+    max-width: 1100px;
+}
+
+.success-stories {
+    margin-top: 60px;
+}
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border);
+        }
+
+        .testimonial-text {
+            color: var(--muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-author {
+            display: flex;
             align-items: center;
             gap: 12px;
         }
-        
-        .cta-btn {
-            width: 100%;
-            min-width: unset;
-            padding: 14px 20px;
-            font-size: 0.95rem;
-        }
-        
-        .about-video {
-            height: 300px;
-        }
-        
-        /* FIXED: Mobile sound controls */
-        .sound-toggle {
-            width: 36px;
-            height: 36px;
-            font-size: 1rem;
-            bottom: 12px;
-            right: 12px;
-        }
-        
-        .video-hint {
-            bottom: 12px;
-            left: 12px;
-            font-size: 0.75rem;
-            padding: 6px 12px;
-        }
-    }
 
-    @media (max-width: 768px) {
-        .video-wrapper {
-            height: 350px; /* FIXED: TikTok-like mobile height */
-            border-radius: 12px;
+        .author-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
         }
-        
-        .hero {
-            padding: 70px 10px 20px;
+
+        .author-name {
+            margin: 0;
+            color: var(--text);
+            font-weight: 700;
         }
-        
-        .header-group {
+
+        .author-location {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+
+        .testimonial-card {
+    border: 1px solid rgb(0, 0, 0);
+    box-shadow: 0 0 25px rgb(0, 0, 0),
+                inset 0 0 15px rgb(0, 0, 0);
+    position: relative;
+    overflow: visible; /* Changed from hidden */
+    border-radius: 20px;
+}
+
+        /* ===== HOW IT WORKS ===== */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .step-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 25px;
             text-align: center;
-            padding: 0 10px;
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.08);
+        }
+
+        .step-number {
+            color: var(--primary);
+            font-size: 1.8rem;
+            font-weight: 800;
             margin-bottom: 15px;
         }
-        
-        .header-group .section-title {
-            font-size: 1.3rem;
-        }
-        
-        .header-group .section-subtitle {
-            font-size: 0.9rem;
-            max-width: 100%;
-        }
-        
-        .section-title {
-            font-size: 1.8rem;
-        }
-        
-        .hero-right h1 {
-            font-size: 1.8rem;
-        }
-        
-        .mobile-scroll-nav a {
-            padding: 14px 20px;
-            font-size: 0.9rem;
-        }
-    }
 
-    @media (max-width: 576px) {
-        .video-wrapper {
-            height: 320px; /* FIXED: Optimized for TikTok-like aspect ratio */
-            border-radius: 8px;
-        }
-        
-        .country-name {
-            font-size: 1.8rem;
-        }
-        
-        .country-image {
-            width: 160px;
+        .step-image {
+            width: 100%;
+            border-radius: 16px;
+            margin-bottom: 15px;
             height: 160px;
+            object-fit: cover;
         }
-        
-        .cta-btn {
-            padding: 16px;
-            font-size: 1rem;
-            border-radius: 14px;
-        }
-        
-        /* Remove old subtitle styles if they exist */
-        .subtitles-box,
-        .subtitle-line {
-            display: none !important;
-        }
-        
-        .nav-container {
-            padding: 0 15px;
-        }
-        
-        .hero-left,
-        .hero-right {
-            padding: 0 10px;
-        }
-    }
 
-    @media (min-width: 993px) {
-        .mobile-menu {
-            display: none !important;
+        .step-card h4 {
+            color: var(--text);
+            font-weight: 700;
+            margin-bottom: 10px;
         }
-        
-        /* FIXED: Desktop button layout */
+
+        .step-card p {
+            color: var(--muted);
+            margin-bottom: 15px;
+        }
+
+        /* ===== SERVICES ===== */
+        .services-intro {
+            text-align: center;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 40px;
+            color: var(--muted);
+        }
+
+        .services-grid {
+            display: grid;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 25px;
+            padding: 25px;
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.08);
+        }
+
+        @media (max-width: 768px) {
+            .service-card {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .service-image {
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .service-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .service-content h3 {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+
+        .service-desc {
+            color: var(--muted);
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+
+        .support-includes {
+            background: var(--soft);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .support-includes ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+
+        .support-includes li {
+            color: var(--muted);
+            margin-bottom: 6px;
+            position: relative;
+        }
+
+        .support-includes li::before {
+            content: "✓";
+            color: var(--primary);
+            position: absolute;
+            left: -20px;
+        }
+
+        .flexibility-section {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 30px;
+            text-align: center;
+            margin: 30px 0;
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.08);
+        }
+
+        .flexibility-section h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--text);
+        }
+
+        .flexibility-section p {
+            color: var(--muted);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .who-we-support-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .support-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border);
+        }
+
+        .support-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .support-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .support-card h4 {
+            padding: 15px;
+            text-align: center;
+            color: var(--text);
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        /* ===== CTA BUTTONS LAYOUT ===== */
         .cta-buttons {
-            flex-direction: row;
+            display: flex;
             gap: 15px;
-            margin-top: 25px;
+            margin: 10px 0 40px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ===== FOOTER - Subject B Style ===== */
+        footer {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            padding: 40px 16px 20px;
+            color: #fff;
+            margin-top: 40px;
+        }
+
+        .footer-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            gap: 32px;
+        }
+
+        @media (min-width: 900px) {
+            .footer-container {
+                grid-template-columns: 2fr 1fr 1fr;
+            }
+        }
+
+        .footer-logo-section img {
+            height: 42px;
+            margin-bottom: 15px;
+        }
+
+        .footer-description {
+            color: #e9d5ff;
+            line-height: 1.6;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .social-media {
+            display: flex;
+            gap: 12px;
+        }
+
+        .social-icon {
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            background: rgb(255, 2, 2);
+            transform: translateY(-3px);
+        }
+
+.social-icon {
+    border: 1px solid rgb(0, 0, 0);
+    box-shadow: 0 0 10px rgb(0, 0, 0);
+}
+
+
+        .footer-nav-section h4,
+        .footer-contact-section h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ede9fe;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #e9d5ff;
+            font-size: 0.9rem;
+        }
+
+        .contact-item i {
+            width: 18px;
+        }
+
+        .footer-cta-btn {
+            background: var(--red);
+            color: #fff;
+            padding: 14px 22px;
+            border-radius: 14px;
+            font-weight: 700;
+            display: inline-block;
+            text-decoration: none;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
+        }
+
+        .footer-cta-btn:hover {
+            background: var(--red-dark);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            font-size: 13px;
+            color: #e9d5ff;
+            margin-top: 28px;
+            padding-top: 28px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
             justify-content: center;
         }
-        
-        .cta-btn {
-            min-width: 200px;
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
         }
-    }
-</style>
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--muted);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--text);
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.1);
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted);
+            font-weight: normal;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--primary);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(109, 40, 217, 0.4);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+
+                 margin-bottom: 15px; /* Reduced from 20px */
+
+
+            }
+            
+            .slide img {
+                height: 300px;
+            }
+            
+            .marquee-card {
+                min-width: 200px;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+            }
+            
+            .cta-btn {
+                width: 100%;
+            }
+        }
 
 
 
 
 
+        .cta-primary, .cta-whatsapp, .footer-cta-btn, .submit-btn {
+    border: 1px solid rgb(7, 1, 1);
+    box-shadow: 0 0 15px rgb(0, 0, 0);
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-primary:hover, .cta-whatsapp:hover, .footer-cta-btn:hover, .submit-btn:hover {
+    box-shadow: 0 0 25px rgb(0, 0, 0);
+}
+
+.cta-primary::before, .cta-whatsapp::before, .footer-cta-btn::before, .submit-btn::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #000000, #000000, #000000);
+    z-index: -1;
+    opacity: 0.5;
+    filter: blur(4px);
+    border-radius: 16px;
+}
+
+
+
+.menu a {
+    position: relative;
+    padding: 8px 0;
+}
+
+.menu a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #000000, #000000);
+    box-shadow: 0 0 10px rgb(3, 3, 7);
+    transition: width 0.3s ease;
+}
+
+.menu a:hover::after,
+.menu a.active::after {
+    width: 100%;
+}
+
+.lang-btn.active {
+    box-shadow: 0 0 10px rgb(0, 0, 0);
+    background: rgb(0, 0, 0);
+}
+
+
+
+    </style>
 </head>
+
 <body>
     <!-- Navigation -->
     <header>
-        <div class="nav-container">
+        <div class="nav">
             <div class="logo">
-                <img src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/logo.jpg" alt="TO Abroad Logo">
+                <img src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/logo%5B1%5D.png" alt="TO Abroad Logo">
             </div>
+            
             <div class="nav-right">
                 <div class="language-switcher">
                     <button class="lang-btn active" data-lang="en">EN</button>
                     <button class="lang-btn" data-lang="fr">FR</button>
                 </div>
-                <nav class="desktop-nav">
-                    <a href="#" class="nav-link active" data-section="home">HOME</a>
-                    <a href="#" class="nav-link" data-section="how-it-works">HOW IT WORKS</a>
-                    <a href="#" class="nav-link" data-section="services">SERVICES</a>
-                    <a href="#" class="nav-link" data-section="opportunities">OPPORTUNITIES</a>
-                    <a href="#" class="nav-link" data-section="about">ABOUT US</a>
-                    <a href="#" class="nav-link" data-section="contact">CONTACT</a>
+                <div class="menu-btn" onclick="toggleMenu()">☰</div>
+                <nav class="menu" id="menu">
+                    <a onclick="showSection('home')" data-translate="home">Home</a>
+                    <a onclick="showSection('how-it-works')" data-translate="how_it_works">How It Works</a>
+                    <a onclick="showSection('services')" data-translate="services">Services</a>
+                    <a onclick="showSection('opportunities')" data-translate="opportunities">Opportunities</a>
+                    <a onclick="showSection('about')" data-translate="about">About</a>
+                    <a onclick="showSection('contact')" data-translate="contact">Contact</a>
                 </nav>
-                <div class="hamburger" onclick="toggleMenu()">
-                    <i class="fas fa-bars"></i>
-                </div>
-            </div>
-        </div>
-        <div class="mobile-menu" id="mobileMenu">
-            <div class="mobile-scroll-nav">
-                <a href="#" class="nav-link" data-section="home">HOME</a>
-                <a href="#" class="nav-link" data-section="how-it-works"> HOW IT WORKS</a>
-                <a href="#" class="nav-link" data-section="services">SERVICES</a>
-                <a href="#" class="nav-link" data-section="opportunities">OPPORTUNITIES</a>
-                <a href="#" class="nav-link" data-section="about">ABOUT US</a>
-                <a href="#" class="nav-link" data-section="contact">CONTACT</a>
             </div>
         </div>
     </header>
 
     <!-- Home Section -->
     <section id="home" class="content-section active">
-    <div class="hero">
-     <div class="hero-left">
-    <div class="header-group">
-        <h2 class="section-title" data-translate="dream_title">Dreaming of Life Abroad?</h2>
-        
-        <p class="section-subtitle" data-translate="dream_subtitle">To Abroad Helps You Study, Work, and Relocate Worldwide — With Confidence.</p>
-    </div>
-
-<div class="video-wrapper">
-    <video id="heroVideo" playsinline loop>
-        <source src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/ntx.mp4">
-    </video>
-    
-    <!-- Sound toggle button -->
-    <div class="sound-toggle" id="soundToggle">
-        <i class="fas fa-volume-mute" id="soundIcon"></i>
-    </div>
-    
-    <!-- Video controls info message -->
-    <div class="video-hint" id="videoHint">
-        <i class="fas fa-volume-up"></i> Tap anywhere to unmute
-    </div>
-</div>
-
-    <div class="cta-buttons">
-        <a href="https://wa.me/393509985488?text=Hello%20TO%20Abroad,%20I%20want%20help%20to%20go%20abroad." target="_blank" class="cta-btn cta-whatsapp">
-            <i class="fab fa-whatsapp"></i> <span data-translate="chat_whatsapp">Chat on WhatsApp</span>
-        </a>
-    </div>
-</div>
-        </div> <div class="hero-right">
-                <h1 data-translate="hero_title">Explore Opportunities Worldwide </h1>
-                <p data-translate="hero_subtitle">Discover countries where your profile fits best for study, work, or relocation.</p>
-                <div class="slide-card">
-                    <div id="countrySlideArea"></div>
-                    <button class="cta-btn cta-primary" data-bs-toggle="modal" data-bs-target="#consultationModal">
-                         <span data-translate="start_journey">Start Your Journey Now</span>
-                    </button>
-                    <p class="form-info" data-translate="form_info">Fill the form and our team will contact you quickly.</p>
-                    <div class="dots" id="countryDots"></div>
+        <div class="hero">
+            <h1 data-translate="dream_title">Dreaming of Life Abroad?</h1>
+            <p data-translate="dream_subtitle">TO Abroad Helps You Study, Work, and Relocate Worldwide — With Confidence.</p>
+            
+            <!-- Slider from Subject B -->
+            <div class="slider">
+                <div class="slides" id="slides">
+                    <div class="slide">
+                        <img src="https://thetoabroad.com/images/new/hero2.jpg" alt="Study Abroad">
+                        <span data-translate="slide1">Study Abroad Opportunities</span>
+                    </div>
+                    <div class="slide">
+                        <img src="https://www.hospitalitycourses.co.za/gallery_gen/1bf8d3a7fcdd018391ec8654f887fd0f_fit.webp" alt="Work Abroad">
+                        <span data-translate="slide2">Work & Training Programs</span>
+                    </div>
+                    <div class="slide">
+                        <img src="https://pack2go.ae/wp-content/uploads/2024/07/An-ultimate-guidance.jpg" alt="Relocation">
+                        <span data-translate="slide3">Relocation Guidance</span>
+                    </div>
+                    <div class="slide">
+                        <img src="https://thetoabroad.com/images/new/submit.jpg" alt="Success Stories">
+                        <span data-translate="slide4">Success Stories</span>
+                    </div>
+                </div>
+                <div class="slider-controls" id="sliderDots"></div>
+            </div>
+            
+            
+           
+            <h2 class="section-title" data-translate="marquee_title">Our Success Countries</h2>
+            
+            <!-- Marquee Animation using Subject A Images -->
+            <div class="marquee-section">
+                <div class="marquee-track">
+                    <!-- Using Subject A images for marquee -->
+                    <div class="marquee-card">
+                        <img src="https://thetoabroad.com/images/new/Study.jpg" alt="Study">
+                        <p data-translate="marquee1">Study Abroad</p>
+                    </div>
+                    <div class="marquee-card">
+                        <img src="https://thetoabroad.com/images/new/opportunities1.jpg" alt="Work">
+                        <p data-translate="marquee2">Work Opportunities</p>
+                    </div>
+                    <div class="marquee-card">
+                        <img src="https://thetoabroad.com/images/new/Hero.jpg" alt="Training">
+                        <p data-translate="marquee3">Training Programs</p>
+                    </div>
+                    <div class="marquee-card">
+                        <img src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/44.png" alt="Guidance">
+                        <p data-translate="marquee4">Personal Guidance</p>
+                    </div>
+                    <div class="marquee-card">
+                        <img src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/2.png" alt="Support">
+                        <p data-translate="marquee5">Ongoing Support</p>
+                    </div>
+                    <!-- Duplicate for seamless animation -->
+                    <div class="marquee-card">
+                        <img src="https://thetoabroad.com/images/new/Study.jpg" alt="Study">
+                        <p data-translate="marquee1">Study Abroad</p>
+                    </div>
+                    <div class="marquee-card">
+                        <img src="https://thetoabroad.com/images/new/opportunities1.jpg" alt="Work">
+                        <p data-translate="marquee2">Work Opportunities</p>
+                    </div>
+                    <div class="marquee-card">
+                        <img src="https://thetoabroad.com/images/new/Hero.jpg" alt="Training">
+                        <p data-translate="marquee3">Training Programs</p>
+                    </div>
+                    <div class="marquee-card">
+                        <img src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/44.png" alt="Guidance">
+                        <p data-translate="marquee4">Personal Guidance</p>
+                    </div>
+                    <div class="marquee-card">
+                        <img src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/2.png" alt="Support">
+                        <p data-translate="marquee5">Ongoing Support</p>
+                    </div>
                 </div>
             </div>
-        </div>
-        
-        <div class="success-stories">
-            <h2 class="section-title" data-translate="success_stories">Success Stories</h2>
-            <p class="section-subtitle" data-translate="success_subtitle">Hear from individuals who achieved their dreams abroad with our guidance.</p>
-            <div class="testimonials-grid">
-                <div class="testimonial-card">
-                    <p class="testimonial-text" data-translate="testimonial_1">"TO Abroad helped me navigate the complex visa process for studying in Germany. Their guidance was precise and their support was continuous throughout my journey."</p>
-                    <div class="testimonial-author">
-                        <img src="https://randomuser.me/api/portraits/women/32.jpg" class="author-img">
-                        <div>
-                            <h4 class="author-name">Marie K.</h4>
-                            <p class="author-location" data-translate="location_1">Student in Berlin</p>
+            
+             <div class="cta-buttons">
+                <a href="https://wa.me/393509985488?text=Hello%20TO%20Abroad,%20I%20want%20help%20to%20go%20abroad." 
+                   target="_blank" class="cta-btn cta-whatsapp">
+                    <i class="fab fa-whatsapp"></i> <span data-translate="chat_whatsapp">Chat on WhatsApp</span>
+                </a>
+                <button class="cta-btn cta-primary" onclick="openModal()">
+                    <span data-translate="start_journey">Start Your Journey Now</span>
+                </button>
+            </div>
+
+            
+            <!-- Success Stories -->
+            <div class="success-stories">
+                <h2 class="section-title" data-translate="success_stories">Success Stories</h2>
+                <p class="section-subtitle" data-translate="success_subtitle">Hear from individuals who achieved their dreams abroad with our guidance.</p>
+                
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text" data-translate="testimonial_1">"TO Abroad helped me navigate the complex visa process for studying in Germany. Their guidance was precise and their support was continuous throughout my journey."</p>
+                        <div class="testimonial-author">
+                            <img src="https://randomuser.me/api/portraits/women/32.jpg" class="author-img">
+                            <div>
+                                <h4 class="author-name">Marie K.</h4>
+                                <p class="author-location" data-translate="location_1">Student in Berlin</p>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="testimonial-card">
-                    <p class="testimonial-text" data-translate="testimonial_2">"Moving to Switzerland for work seemed impossible until I connected with TO Abroad. They provided realistic options and step-by-step guidance that made my relocation smooth."</p>
-                    <div class="testimonial-author">
-                        <img src="https://randomuser.me/api/portraits/men/54.jpg" class="author-img">
-                        <div>
-                            <h4 class="author-name">David L.</h4>
-                            <p class="author-location" data-translate="location_2">Software Engineer in Zurich</p>
+                    <div class="testimonial-card">
+                        <p class="testimonial-text" data-translate="testimonial_2">"Moving to Switzerland for work seemed impossible until I connected with TO Abroad. They provided realistic options and step-by-step guidance that made my relocation smooth."</p>
+                        <div class="testimonial-author">
+                            <img src="https://randomuser.me/api/portraits/men/54.jpg" class="author-img">
+                            <div>
+                                <h4 class="author-name">David L.</h4>
+                                <p class="author-location" data-translate="location_2">Software Engineer in Zurich</p>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="testimonial-card">
-                    <p class="testimonial-text" data-translate="testimonial_3">"As a family looking to relocate, we needed comprehensive support. TO Abroad not only helped with visas but also connected us with local resources. Highly recommended!"</p>
-                    <div class="testimonial-author">
-                        <img src="https://randomuser.me/api/portraits/women/68.jpg" class="author-img">
-                        <div>
-                            <h4 class="author-name">Sarah M.</h4>
-                            <p class="author-location" data-translate="location_3">Relocated to France</p>
+                    <div class="testimonial-card">
+                        <p class="testimonial-text" data-translate="testimonial_3">"As a family looking to relocate, we needed comprehensive support. TO Abroad not only helped with visas but also connected us with local resources. Highly recommended!"</p>
+                        <div class="testimonial-author">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" class="author-img">
+                            <div>
+                                <h4 class="author-name">Sarah M.</h4>
+                                <p class="author-location" data-translate="location_3">Relocated to France</p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1750,6 +1160,7 @@
         <div class="section-container">
             <h2 class="section-title" data-translate="how_it_works_title">Get Started in 3 Simple Steps</h2>
             <p class="section-subtitle" data-translate="how_it_works_subtitle">Moving abroad doesn't have to be confusing. We guide you step by step.</p>
+            
             <div class="steps-grid">
                 <div class="step-card">
                     <div class="step-number">01</div>
@@ -1768,8 +1179,8 @@
                     <img src="https://thetoabroad.com/images/new/jonurney.jpg" class="step-image">
                     <h4 data-translate="step3_title">Begin Your Journey</h4>
                     <p data-translate="step3_desc">Complete requirements, secure your placement, and move to your dream.</p>
-                    <button class="cta-btn cta-primary" data-bs-toggle="modal" data-bs-target="#consultationModal">
-                         <span data-translate="start_journey">Start Your Journey</span>
+                    <button class="cta-btn cta-primary" onclick="openModal()">
+                        <span data-translate="start_journey">Start Your Journey</span>
                     </button>
                 </div>
             </div>
@@ -1790,18 +1201,19 @@
                 <p data-translate="support_adapts_desc">You may need one service or several.<br>You may join the journey at different stages.<br>Our role is to guide you through what applies to your situation — clearly, calmly, and professionally.</p>
             </div>
             
-            <h2 class="section-title who-we-support-title" data-translate="who_we_support">Who We Support</h2>
+            <h2 class="section-title" data-translate="who_we_support">Who We Support</h2>
             <div class="who-we-support-grid" id="whoWeSupportGrid"></div>
             
-            <div class="services-cta">
+            <div class="flexibility-section">
                 <h3 data-translate="services_cta_title">Not Sure Which Support You Need?</h3>
                 <p data-translate="services_cta_desc">That's completely normal.<br>Let's talk about your goal and identify the most suitable next steps together.</p>
                 <div class="cta-buttons">
-                    <a href="https://wa.me/393509985488?text=Hello%20TO%20Abroad,%20I%20need%20guidance%20on%20services" target="_blank" class="cta-btn cta-whatsapp">
+                    <a href="https://wa.me/393509985488?text=Hello%20TO%20Abroad,%20I%20need%20guidance%20on%20services" 
+                       target="_blank" class="cta-btn cta-whatsapp">
                         <i class="fab fa-whatsapp"></i> <span data-translate="talk_expert">Talk to an Expert</span>
                     </a>
-                    <button class="cta-btn cta-primary" data-bs-toggle="modal" data-bs-target="#consultationModal">
-                         <span data-translate="book_consultation">Book a Consultation</span>
+                    <button class="cta-btn cta-primary" onclick="openModal()">
+                        <span data-translate="book_consultation">Book a Consultation</span>
                     </button>
                 </div>
             </div>
@@ -1813,7 +1225,7 @@
         <div class="section-container">
             <h2 class="section-title" data-translate="opportunities_title">Opportunities Abroad</h2>
             
-            <div class="opportunity-intro">
+            <div class="flexibility-section">
                 <h3 data-translate="opportunity_intro_title">What "Opportunity Abroad" Means</h3>
                 <p data-translate="opportunity_intro_text"><strong>Opportunity Is Not One Thing</strong><br>Opportunity abroad does not only mean studying or working.<br>It can mean:</p>
                 <ul>
@@ -1825,45 +1237,16 @@
                 <p data-translate="opportunity_intro_closing">The right path depends on where you are now and what you are aiming for.</p>
             </div>
 
-            <h3 class="section-subtitle" data-translate="types_opportunities">Types of Opportunities</h3>
-            <div class="opportunities-grid" id="opportunitiesGrid"></div>
-
-            <h3 class="section-subtitle" data-translate="regions_title">Regions Where Opportunities Commonly Exist</h3>
-            <div class="regions-grid" id="regionsGrid"></div>
-
-            <div class="preparation-section">
-                <h3 data-translate="preparation_title">Why Preparation Matters</h3>
-                <p data-translate="preparation_text"><strong>Opportunity Favors the Prepared</strong><br>Opportunities rarely appear fully formed.<br>They are accessed through preparation, clarity, and correct positioning.</p>
-                <p data-translate="preparation_support"><strong>We guide and support:</strong></p>
-                <ul>
-                    <li data-translate="preparation_li1">Understanding which pathway fits your goal</li>
-                    <li data-translate="preparation_li2">Preparing documents and profiles</li>
-                    <li data-translate="preparation_li3">Planning the right sequence of steps</li>
-                    <li data-translate="preparation_li4">Avoiding common mistakes</li>
-                </ul>
-                <p data-translate="preparation_applies">This applies whether you aim to:<br>study • visit • train • or relocate long-term</p>
-            </div>
-
-            <div class="our-role-section">
-                <h3 data-translate="our_role_title">Our Role</h3>
-                <p data-translate="our_role_text"><strong>We Don't Push One Route</strong><br>We don't push everyone toward the same destination or method.<br>Our role is to:</p>
-                <ul>
-                    <li data-translate="our_role_li1">Listen to your goal</li>
-                    <li data-translate="our_role_li2">Explain available pathways</li>
-                    <li data-translate="our_role_li3">Help you choose wisely</li>
-                    <li data-translate="our_role_li4">Guide preparation step by step</li>
-                </ul>
-            </div>
-
-            <div class="opportunities-cta">
+            <div class="flexibility-section">
                 <h3 data-translate="opportunities_cta_title">Not Sure Which Path Fits You?</h3>
                 <p data-translate="opportunities_cta_desc">You don't need to have everything figured out, TOabroad is here for you<br>Start with a conversation.</p>
                 <div class="cta-buttons">
-                    <a href="https://wa.me/393509985488?text=Hello%20TO%20Abroad,%20I%20need%20guidance%20on%20opportunities" target="_blank" class="cta-btn cta-whatsapp">
+                    <a href="https://wa.me/393509985488?text=Hello%20TO%20Abroad,%20I%20need%20guidance%20on%20opportunities" 
+                       target="_blank" class="cta-btn cta-whatsapp">
                         <i class="fab fa-whatsapp"></i> <span data-translate="talk_to_us">Talk to Us</span>
                     </a>
-                    <button class="cta-btn cta-primary" data-bs-toggle="modal" data-bs-target="#consultationModal">
-                         <span data-translate="book_consultation">Book a Consultation</span>
+                    <button class="cta-btn cta-primary" onclick="openModal()">
+                        <span data-translate="book_consultation">Book a Consultation</span>
                     </button>
                 </div>
             </div>
@@ -1873,32 +1256,46 @@
     <!-- About Section -->
     <section id="about" class="content-section">
         <div class="section-container">
-            <div class="about-hero">
-                <video autoplay muted loop playsinline class="about-video">
-                    <source src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/about.mp4" type="video/mp4">
-                </video>
+            <h2 class="section-title" data-translate="about_title">About TO Abroad</h2>
+            
+            <div class="slider">
+                <div class="slides" id="aboutSlides">
+                    <div class="slide">
+                        <img src="https://thetoabroad.com/images/new/Vainq.jpeg" alt="Our Team">
+                        <span>Meet Our Team</span>
+                    </div>
+                    <div class="slide">
+                        <img src="https://thetoabroad.com/images/resource/Lambert.JPG" alt="Our Mission">
+                        <span>Our Mission</span>
+                    </div>
+                    <div class="slide">
+                        <img src="https://thetoabroad.com/images/resource/team-4.jpg" alt="Our Values">
+                        <span>Our Values</span>
+                    </div>
+                </div>
             </div>
-
-            <h2 class="section-title" data-translate="about_title">Meet Our Team</h2>
-            <div class="team-grid" id="teamGrid"></div>
-
-            <div class="ceo-citation">
-                <div class="quote-icon">"</div>
-                <p class="quote-text">At TO Abroad, we believe that every international journey should begin with clarity, continue with confidence, and end with success. Our mission is to transform the complex process of moving abroad into a clear, structured, and achievable path for every individual we guide.</p>
-                <p class="quote-author">— SEZERANO Vainqueur, CEO & Founder</p>
-            </div>
-
-            <div class="different-section">
-                <h2 data-translate="different_title">What Makes TOabroad Different</h2>
-                <h3 class="different-subtitle" data-translate="different_subtitle">Why We're the Right Choice for You</h3>
-                <p data-translate="different_text">Choosing TOabroad means partnering with a team that truly understands your dreams and guides you every step of the way. We combine experience, transparency, and real global connections to help you achieve your goal of working, studying, or settling abroad with confidence.</p>
-                <div class="different-grid" id="differentGrid"></div>
-            </div>
-
-            <div class="about-cta">
-                <button class="cta-btn cta-primary" data-bs-toggle="modal" data-bs-target="#consultationModal">
-                     <span data-translate="start_journey">Start Your Journey Now</span>
-                </button>
+            
+            <div class="flexibility-section">
+                <h3 data-translate="different_title">What Makes TO Abroad Different</h3>
+                <p data-translate="different_text">Choosing TO Abroad means partnering with a team that truly understands your dreams and guides you every step of the way. We combine experience, transparency, and real global connections to help you achieve your goal of working, studying, or settling abroad with confidence.</p>
+                
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">✓</div>
+                        <h4 data-translate="different1">Personalized Guidance</h4>
+                        <p data-translate="different1_desc">No rigid packages, only customized support that adapts to your unique situation.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">✓</div>
+                        <h4 data-translate="different2">Global Network</h4>
+                        <p data-translate="different2_desc">Access to opportunities across multiple countries through our established connections.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">✓</div>
+                        <h4 data-translate="different3">End-to-End Support</h4>
+                        <p data-translate="different3_desc">From initial consultation to arrival and settlement, we're with you at every step.</p>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -1907,59 +1304,26 @@
     <section id="contact" class="content-section">
         <div class="section-container">
             <h2 class="section-title" data-translate="contact_title">Contact Us</h2>
-            <p class="contact-intro" data-translate="contact_intro">If you have questions about moving abroad, preparation, or next steps, you're welcome to reach out.<br>We believe conversations should be clear, calm, and helpful.</p>
-
-            <div class="contact-grid">
-                <div class="contact-card primary-contact">
-                    <div class="contact-icon">📧</div>
+            <p class="section-subtitle" data-translate="contact_intro">If you have questions about moving abroad, preparation, or next steps, you're welcome to reach out.<br>We believe conversations should be clear, calm, and helpful.</p>
+            
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">📧</div>
                     <h3 data-translate="primary_contact">Primary Contact — Online</h3>
                     <p data-translate="primary_contact_desc">Fill out our contact form and we'll get back to you within 24 hours with personalized guidance.</p>
-                    <button class="cta-btn cta-primary" data-bs-toggle="modal" data-bs-target="#consultationModal">
+                    <button class="cta-btn cta-primary" onclick="openModal()">
                         <span data-translate="contact_form">📝 Contact Form</span>
                     </button>
                 </div>
-                <div class="contact-card whatsapp-contact">
-                    <div class="contact-icon">💬</div>
+                <div class="step-card">
+                    <div class="step-number">💬</div>
                     <h3 data-translate="quick_contact">Quick Contact — WhatsApp</h3>
                     <p data-translate="quick_contact_desc">Prefer WhatsApp? You can reach us directly on WhatsApp for quick questions or initial guidance.</p>
-                    <a href="https://wa.me/393509985488?text=Hello%20TO%20Abroad,%20I%20need%20information" target="_blank" class="cta-btn cta-whatsapp">
+                    <a href="https://wa.me/393509985488?text=Hello%20TO%20Abroad,%20I%20need%20information" 
+                       target="_blank" class="cta-btn cta-whatsapp">
                         <i class="fab fa-whatsapp"></i> <span data-translate="message_whatsapp">Message on WhatsApp</span>
                     </a>
                 </div>
-            </div>
-
-            <div class="process-section">
-                <h3 data-translate="what_happens">What Happens Next</h3>
-                <p data-translate="what_happens_desc"><strong>What Happens After You Contact Us</strong></p>
-                <div class="process-steps">
-                    <div class="process-step">
-                        <div class="step-number">1</div>
-                        <h4 data-translate="process_step1">We review your message</h4>
-                    </div>
-                    <div class="process-step">
-                        <div class="step-number">2</div>
-                        <h4 data-translate="process_step2">We understand your objective</h4>
-                    </div>
-                    <div class="process-step">
-                        <div class="step-number">3</div>
-                        <h4 data-translate="process_step3">We guide you on the appropriate next steps</h4>
-                    </div>
-                </div>
-                <p class="process-note" data-translate="process_note">Simple, clear, and focused on your needs.</p>
-            </div>
-
-            <div class="access-points-section">
-                <h3 data-translate="local_access">Local Access Points</h3>
-                <p data-translate="local_access_desc">In some locations, we work with trusted local partners who can provide initial guidance and document support.<br>These access points are designed to assist with orientation and coordination.<br>All application processes are managed centrally.</p>
-                <div class="access-points-grid" id="accessPointsGrid"></div>
-            </div>
-
-            <div class="contact-final-cta">
-                <h3 data-translate="contact_final_title">Start with a Conversation</h3>
-                <p data-translate="contact_final_desc">You don't need to have everything figured out.<br>We're here to help you understand what's possible and how to move forward.</p>
-                <button class="cta-btn cta-primary" data-bs-toggle="modal" data-bs-target="#consultationModal">
-                     <span data-translate="book_now">Book Now (Start Your Journey Now)</span>
-                </button>
             </div>
         </div>
     </section>
@@ -1968,8 +1332,8 @@
     <footer>
         <div class="footer-container">
             <div class="footer-logo-section">
-                <img src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/logo.jpg" alt="TO Abroad Logo" class="logo">
-                <p class="footer-description">Your trusted partner for international opportunities and seamless relocation guidance.</p>
+                <img src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/logo.jpg" alt="TO Abroad Logo">
+                <p class="footer-description" data-translate="footer_desc">Your trusted partner for international opportunities and seamless relocation guidance.</p>
                 <div class="social-media">
                     <a href="https://www.tiktok.com/@toabroad" target="_blank" class="social-icon">
                         <i class="fab fa-tiktok"></i>
@@ -1982,19 +1346,21 @@
                     </a>
                 </div>
             </div>
+            
             <div class="footer-nav-section">
-                <h4>Navigation</h4>
+                <h4 data-translate="navigation">Navigation</h4>
                 <ul class="footer-links">
-                    <li><a href="#" class="nav-link" data-section="home">Home</a></li>
-                    <li><a href="#" class="nav-link" data-section="how-it-works">How It Works</a></li>
-                    <li><a href="#" class="nav-link" data-section="services">Services</a></li>
-                    <li><a href="#" class="nav-link" data-section="opportunities">Opportunities</a></li>
-                    <li><a href="#" class="nav-link" data-section="about">About</a></li>
-                    <li><a href="#" class="nav-link" data-section="contact">Contact</a></li>
+                    <li><a onclick="showSection('home')" data-translate="home">Home</a></li>
+                    <li><a onclick="showSection('how-it-works')" data-translate="how_it_works">How It Works</a></li>
+                    <li><a onclick="showSection('services')" data-translate="services">Services</a></li>
+                    <li><a onclick="showSection('opportunities')" data-translate="opportunities">Opportunities</a></li>
+                    <li><a onclick="showSection('about')" data-translate="about">About</a></li>
+                    <li><a onclick="showSection('contact')" data-translate="contact">Contact</a></li>
                 </ul>
             </div>
+            
             <div class="footer-contact-section">
-                <h4>Get In Touch</h4>
+                <h4 data-translate="get_in_touch">Get In Touch</h4>
                 <div class="contact-info">
                     <div class="contact-item">
                         <i class="fab fa-whatsapp"></i>
@@ -2006,77 +1372,71 @@
                     </div>
                     <div class="contact-item">
                         <i class="fas fa-clock"></i>
-                        <span>Mon-Fri: 9:00 AM - 6:00 PM CET</span>
+                        <span data-translate="hours">Mon-Fri: 9:00 AM - 6:00 PM CET</span>
                     </div>
                 </div>
-                <button class="footer-cta-btn" data-bs-toggle="modal" data-bs-target="#consultationModal">
-                    <i class="fas fa-calendar-check"></i> Book Free Consultation
+                <button class="footer-cta-btn" onclick="openModal()">
+                    <i class="fas fa-calendar-check"></i> <span data-translate="book_free">Book Free Consultation</span>
                 </button>
             </div>
         </div>
+        
         <div class="footer-bottom">
-            <p>© 2024 TO Abroad. All rights reserved.</p>
-            <p class="footer-disclaimer">Your journey abroad starts with the right guidance.</p>
+            <p data-translate="copyright">© 2024 TO Abroad. All rights reserved.</p>
+            <p class="footer-disclaimer" data-translate="footer_disclaimer">Your journey abroad starts with the right guidance.</p>
         </div>
     </footer>
 
     <!-- Consultation Modal -->
-    <div class="modal fade" id="consultationModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" data-translate="modal_title">Book a Consultation</h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <p data-translate="modal_desc">Tell us what you are exploring and our team will contact you quickly.</p>
-                    <form id="consultationForm">
-                        <div class="form-group">
-                            <label data-translate="full_name">Full Name *</label>
-                            <input type="text" name="fullName" required>
-                        </div>
-                        <div class="form-group">
-                            <label data-translate="email_address">Email Address *</label>
-                            <input type="email" name="email" required>
-                        </div>
-                        <div class="form-group">
-                            <label data-translate="phone_label">Phone / WhatsApp (optional)</label>
-                            <input type="text" name="phone">
-                        </div>
-                        <div class="form-group">
-                            <label data-translate="country_label">Country</label>
-                            <input type="text" name="country" placeholder="Example: Italy">
-                        </div>
-                        <div class="form-group">
-                            <label data-translate="topics_label">What would you like to talk about?</label>
-                            <div class="checkbox-group">
-                                <label><input type="checkbox" name="topics" value="Study abroad"> <span data-translate="topic1">Study abroad</span></label>
-                                <label><input type="checkbox" name="topics" value="Work / Training"> <span data-translate="topic2">Work / Training</span></label>
-                                <label><input type="checkbox" name="topics" value="Visit"> <span data-translate="topic3">Visit</span></label>
-                                <label><input type="checkbox" name="topics" value="Relocation"> <span data-translate="topic4">Relocation</span></label>
-                                <label><input type="checkbox" name="topics" value="Not sure yet"> <span data-translate="topic5">Not sure yet</span></label>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label data-translate="message_label">Message</label>
-                            <textarea name="message" rows="3"></textarea>
-                        </div>
-                        <button type="submit" class="submit-btn">
-                            <span data-translate="send_message">Send Message</span>
-                        </button>
-                    </form>
-                </div>
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" data-translate="modal_title">Book a Consultation</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
             </div>
+            <p data-translate="modal_desc">Tell us what you are exploring and our team will contact you quickly.</p>
+            <form id="consultationForm">
+                <div class="form-group">
+                    <label data-translate="full_name">Full Name *</label>
+                    <input type="text" name="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label data-translate="email_address">Email Address *</label>
+                    <input type="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label data-translate="phone_label">Phone / WhatsApp (optional)</label>
+                    <input type="text" name="phone">
+                </div>
+                <div class="form-group">
+                    <label data-translate="country_label">Country</label>
+                    <input type="text" name="country" data-translate="country_placeholder" placeholder="Example: Italy">
+                </div>
+                <div class="form-group">
+                    <label data-translate="topics_label">What would you like to talk about?</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="topics" value="Study abroad"> <span data-translate="topic1">Study abroad</span></label>
+                        <label><input type="checkbox" name="topics" value="Work / Training"> <span data-translate="topic2">Work / Training</span></label>
+                        <label><input type="checkbox" name="topics" value="Visit"> <span data-translate="topic3">Visit</span></label>
+                        <label><input type="checkbox" name="topics" value="Relocation"> <span data-translate="topic4">Relocation</span></label>
+                        <label><input type="checkbox" name="topics" value="Not sure yet"> <span data-translate="topic5">Not sure yet</span></label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label data-translate="message_label">Message</label>
+                    <textarea name="message" rows="3"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">
+                    <span data-translate="send_message">Send Message</span>
+                </button>
+            </form>
         </div>
     </div>
 
-    <!-- Bootstrap & JavaScript -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    
     <!-- INLINE JAVASCRIPT -->
     <script>
-        // Language data with all translations
-       const translations = {
+        // Complete translations including French
+        const translations = {
             en: {
                 // Navigation
                 home: "Home",
@@ -2087,13 +1447,23 @@
                 contact: "Contact",
                 
                 // Hero Section
-                hero_title: "Explore Opportunities Worldwide 🌍",
-                hero_subtitle: "Discover countries where your profile fits best for study, work, or relocation.",
                 dream_title: "Dreaming of Life Abroad?",
-                dream_subtitle: "To Abroad Helps You Study, Work, and Relocate Worldwide — With Confidence.",
+                dream_subtitle: "TO Abroad Helps You Study, Work, and Relocate Worldwide — With Confidence.",
                 start_journey: "Start Your Journey Now",
-                form_info: "Fill the form and our team will contact you quickly.",
                 chat_whatsapp: "Chat on WhatsApp",
+                
+                // Slider
+                slide1: "Study Abroad Opportunities",
+                slide2: "Work & Training Programs",
+                slide3: "Relocation Guidance",
+                slide4: "Success Stories",
+                
+                // Marquee
+                marquee1: "Study Abroad",
+                marquee2: "Work Opportunities",
+                marquee3: "Training Programs",
+                marquee4: "Personal Guidance",
+                marquee5: "Ongoing Support",
                 
                 // Success Stories
                 success_stories: "Success Stories",
@@ -2135,31 +1505,20 @@
                 opportunity_intro_li3: "Gaining exposure through training or fellowships",
                 opportunity_intro_li4: "Positioning yourself for long-term opportunities",
                 opportunity_intro_closing: "The right path depends on where you are now and what you are aiming for.",
-                types_opportunities: "Types of Opportunities",
-                regions_title: "Regions Where Opportunities Commonly Exist",
-                preparation_title: "Why Preparation Matters",
-                preparation_text: "<strong>Opportunity Favors the Prepared</strong><br>Opportunities rarely appear fully formed.<br>They are accessed through preparation, clarity, and correct positioning.",
-                preparation_support: "<strong>We guide and support:</strong>",
-                preparation_li1: "Understanding which pathway fits your goal",
-                preparation_li2: "Preparing documents and profiles",
-                preparation_li3: "Planning the right sequence of steps",
-                preparation_li4: "Avoiding common mistakes",
-                preparation_applies: "This applies whether you aim to:<br>study • visit • train • or relocate long-term",
-                our_role_title: "Our Role",
-                our_role_text: "<strong>We Don't Push One Route</strong><br>We don't push everyone toward the same destination or method.<br>Our role is to:",
-                our_role_li1: "Listen to your goal",
-                our_role_li2: "Explain available pathways",
-                our_role_li3: "Help you choose wisely",
-                our_role_li4: "Guide preparation step by step",
                 opportunities_cta_title: "Not Sure Which Path Fits You?",
                 opportunities_cta_desc: "You don't need to have everything figured out, TOabroad is here for you<br>Start with a conversation.",
                 talk_to_us: "Talk to Us",
                 
                 // About Section
-                about_title: "Meet Our Team",
-                different_title: "What Makes TOabroad Different",
-                different_subtitle: "Why We're the Right Choice for You",
-                different_text: "Choosing TOabroad means partnering with a team that truly understands your dreams and guides you every step of the way. We combine experience, transparency, and real global connections to help you achieve your goal of working, studying, or settling abroad with confidence.",
+                about_title: "About TO Abroad",
+                different_title: "What Makes TO Abroad Different",
+                different_text: "Choosing TO Abroad means partnering with a team that truly understands your dreams and guides you every step of the way. We combine experience, transparency, and real global connections to help you achieve your goal of working, studying, or settling abroad with confidence.",
+                different1: "Personalized Guidance",
+                different1_desc: "No rigid packages, only customized support that adapts to your unique situation.",
+                different2: "Global Network",
+                different2_desc: "Access to opportunities across multiple countries through our established connections.",
+                different3: "End-to-End Support",
+                different3_desc: "From initial consultation to arrival and settlement, we're with you at every step.",
                 
                 // Contact Section
                 contact_title: "Contact Us",
@@ -2170,17 +1529,15 @@
                 quick_contact: "Quick Contact — WhatsApp",
                 quick_contact_desc: "Prefer WhatsApp? You can reach us directly on WhatsApp for quick questions or initial guidance.",
                 message_whatsapp: "Message on WhatsApp",
-                what_happens: "What Happens Next",
-                what_happens_desc: "<strong>What Happens After You Contact Us</strong>",
-                process_step1: "We review your message",
-                process_step2: "We understand your objective",
-                process_step3: "We guide you on the appropriate next steps",
-                process_note: "Simple, clear, and focused on your needs.",
-                local_access: "Local Access Points",
-                local_access_desc: "In some locations, we work with trusted local partners who can provide initial guidance and document support.<br>These access points are designed to assist with orientation and coordination.<br>All application processes are managed centrally.",
-                contact_final_title: "Start with a Conversation",
-                contact_final_desc: "You don't need to have everything figured out.<br>We're here to help you understand what's possible and how to move forward.",
-                book_now: "Book Now (Start Your Journey Now)",
+                
+                // Footer
+                footer_desc: "Your trusted partner for international opportunities and seamless relocation guidance.",
+                navigation: "Navigation",
+                get_in_touch: "Get In Touch",
+                hours: "Mon-Fri: 9:00 AM - 6:00 PM CET",
+                book_free: "Book Free Consultation",
+                copyright: "© 2024 TO Abroad. All rights reserved.",
+                footer_disclaimer: "Your journey abroad starts with the right guidance.",
                 
                 // Modal
                 modal_title: "Book a Consultation",
@@ -2210,13 +1567,23 @@
                 contact: "Contact",
                 
                 // Hero Section
-                hero_title: "Explorez les Opportunités Mondiales 🌍",
-                hero_subtitle: "Découvrez les pays où votre profil correspond le mieux pour étudier, travailler ou vous installer.",
                 dream_title: "Vous rêvez de vivre à l'étranger ?",
-                dream_subtitle: "To Abroad vous aide à étudier, travailler et vous installer dans le monde entier — en toute confiance.",
+                dream_subtitle: "TO Abroad vous aide à étudier, travailler et vous installer dans le monde entier — en toute confiance.",
                 start_journey: "Commencez votre voyage maintenant",
-                form_info: "Remplissez le formulaire et notre équipe vous contactera rapidement.",
                 chat_whatsapp: "Discuter sur WhatsApp",
+                
+                // Slider
+                slide1: "Opportunités d'études à l'étranger",
+                slide2: "Programmes de travail et formation",
+                slide3: "Conseils en relocation",
+                slide4: "Histoires de réussite",
+                
+                // Marquee
+                marquee1: "Étudier à l'étranger",
+                marquee2: "Opportunités de travail",
+                marquee3: "Programmes de formation",
+                marquee4: "Conseils personnalisés",
+                marquee5: "Soutien continu",
                 
                 // Success Stories
                 success_stories: "Histoires de Réussite",
@@ -2258,31 +1625,20 @@
                 opportunity_intro_li3: "Acquérir de l'expérience par la formation ou les bourses",
                 opportunity_intro_li4: "Se positionner pour des opportunités à long terme",
                 opportunity_intro_closing: "Le bon chemin dépend de là où vous êtes maintenant et de ce que vous visez.",
-                types_opportunities: "Types d'Opportunités",
-                regions_title: "Régions où les opportunités existent couramment",
-                preparation_title: "Pourquoi la préparation compte",
-                preparation_text: "<strong>L'opportunité favorise les préparés</strong><br>Les opportunités apparaissent rarement pleinement formées.<br>Elles sont accessibles par la préparation, la clarté et le positionnement correct.",
-                preparation_support: "<strong>Nous guidons et soutenons :</strong>",
-                preparation_li1: "Comprendre quelle voie correspond à votre objectif",
-                preparation_li2: "Préparer les documents et profils",
-                preparation_li3: "Planifier la bonne séquence d'étapes",
-                preparation_li4: "Éviter les erreurs courantes",
-                preparation_applies: "Cela s'applique que vous visiez à :<br>étudier • visiter • vous former • ou vous installer à long terme",
-                our_role_title: "Notre Rôle",
-                our_role_text: "<strong>Nous ne poussons pas une seule route</strong><br>Nous ne poussons pas tout le monde vers la même destination ou méthode.<br>Notre rôle est de :",
-                our_role_li1: "Écouter votre objectif",
-                our_role_li2: "Expliquer les voies disponibles",
-                our_role_li3: "Vous aider à choisir judicieusement",
-                our_role_li4: "Guider la préparation étape par étape",
                 opportunities_cta_title: "Vous n'êtes pas sûr du chemin qui vous convient ?",
                 opportunities_cta_desc: "Vous n'avez pas besoin de tout comprendre, TOabroad est là pour vous<br>Commencez par une conversation.",
                 talk_to_us: "Parlez-nous",
                 
                 // About Section
-                about_title: "Rencontrez Notre Équipe",
-                different_title: "Ce qui rend TOabroad différent",
-                different_subtitle: "Pourquoi nous sommes le bon choix pour vous",
-                different_text: "Choisir TOabroad signifie s'associer à une équipe qui comprend vraiment vos rêves et vous guide à chaque étape. Nous combinons expérience, transparence et véritables connexions mondiales pour vous aider à atteindre votre objectif de travailler, étudier ou vous installer à l'étranger avec confiance.",
+                about_title: "À propos de TO Abroad",
+                different_title: "Ce qui rend TO Abroad différent",
+                different_text: "Choisir TO Abroad signifie s'associer à une équipe qui comprend vraiment vos rêves et vous guide à chaque étape. Nous combinons expérience, transparence et véritables connexions mondiales pour vous aider à atteindre votre objectif de travailler, étudier ou vous installer à l'étranger avec confiance.",
+                different1: "Conseils Personnalisés",
+                different1_desc: "Pas de forfaits rigides, seulement un soutien personnalisé qui s'adapte à votre situation unique.",
+                different2: "Réseau Mondial",
+                different2_desc: "Accès à des opportunités dans plusieurs pays grâce à nos connexions établies.",
+                different3: "Soutien de Bout en Bout",
+                different3_desc: "De la consultation initiale à l'arrivée et à l'installation, nous sommes avec vous à chaque étape.",
                 
                 // Contact Section
                 contact_title: "Contactez-nous",
@@ -2293,17 +1649,15 @@
                 quick_contact: "Contact Rapide — WhatsApp",
                 quick_contact_desc: "Vous préférez WhatsApp ? Vous pouvez nous joindre directement sur WhatsApp pour des questions rapides ou un premier accompagnement.",
                 message_whatsapp: "Message sur WhatsApp",
-                what_happens: "Ce qui se passe ensuite",
-                what_happens_desc: "<strong>Ce qui se passe après nous avoir contactés</strong>",
-                process_step1: "Nous examinons votre message",
-                process_step2: "Nous comprenons votre objectif",
-                process_step3: "Nous vous guidons sur les prochaines étapes appropriées",
-                process_note: "Simple, clair et centré sur vos besoins.",
-                local_access: "Points d'Accès Locaux",
-                local_access_desc: "Dans certains endroits, nous travaillons avec des partenaires locaux de confiance qui peuvent fournir un accompagnement initial et un soutien documentaire.<br>Ces points d'accès sont conçus pour aider à l'orientation et à la coordination.<br>Tous les processus de demande sont gérés centralement.",
-                contact_final_title: "Commencez par une conversation",
-                contact_final_desc: "Vous n'avez pas besoin de tout comprendre.<br>Nous sommes là pour vous aider à comprendre ce qui est possible et comment avancer.",
-                book_now: "Réserver maintenant (Commencez votre voyage maintenant)",
+                
+                // Footer
+                footer_desc: "Votre partenaire de confiance pour les opportunités internationales et l'accompagnement à la relocalisation.",
+                navigation: "Navigation",
+                get_in_touch: "Contactez-nous",
+                hours: "Lun-Ven: 9h00 - 18h00 CET",
+                book_free: "Réserver une Consultation Gratuite",
+                copyright: "© 2024 TO Abroad. Tous droits réservés.",
+                footer_disclaimer: "Votre voyage à l'étranger commence avec le bon accompagnement.",
                 
                 // Modal
                 modal_title: "Réserver une Consultation",
@@ -2324,709 +1678,113 @@
             }
         };
 
-        // Current language
         let currentLang = 'en';
+        let sliderIndex = 0;
+        let aboutSliderIndex = 0;
 
-        // FIXED: Data for dynamic sections with bilingual support
-        const servicesData = [
-            {
-                image: "https://thetoabroad.com/images/new/Opportunity.jpg",
-                icon: "",
-                title: {
-                    en: "Study Abroad Guidance",
-                    fr: "Orientation pour Études à l'Étranger"
-                },
-                desc: {
-                    en: "Guidance for individuals planning to pursue international education.",
-                    fr: "Conseils pour les personnes prévoyant de poursuivre des études internationales."
-                },
-                support: {
-                    en: [
-                        "Program and university direction",
-                        "Admission application guidance",
-                        "Academic document preparation support",
-                        "English-taught program pathways",
-                        "Funding and scholarship guidance (where applicable)"
-                    ],
-                    fr: [
-                        "Orientation programme et université",
-                        "Aide à la demande d'admission",
-                        "Soutien à la préparation de documents académiques",
-                        "Parcours de programmes enseignés en anglais",
-                        "Conseils sur le financement et les bourses (le cas échéant)"
-                    ]
-                },
-                focus: {
-                    en: "This service focuses on clarity, preparation, and correct application steps.",
-                    fr: "Ce service se concentre sur la clarté, la préparation et les étapes d'application correctes."
-                }
-            },
-            {
-                image: "https://thetoabroad.com/images/new/hero2.jpg",
-                icon: "",
-                title: {
-                    en: "Work, Training & Exposure Pathways",
-                    fr: "Voies de Travail, Formation & Expérience"
-                },
-                desc: {
-                    en: "Guidance for those seeking international experience, training, or early-career exposure.",
-                    fr: "Conseils pour ceux recherchant une expérience internationale, une formation ou une exposition en début de carrière."
-                },
-                support: {
-                    en: [
-                        "Exploring suitable work or training pathways",
-                        "Understanding eligibility and requirements",
-                        "Application and document preparation guidance",
-                        "Step-by-step direction through the process"
-                    ],
-                    fr: [
-                        "Exploration des voies de travail ou de formation appropriées",
-                        "Compréhension des critères d'éligibilité et des exigences",
-                        "Conseils de préparation de demande et de documents",
-                        "Orientation étape par étape du processus"
-                    ]
-                },
-                focus: {
-                    en: "This service helps align opportunities with your profile and goals.",
-                    fr: "Ce service aide à aligner les opportunités avec votre profil et vos objectifs."
-                }
-            },
-            {
-                image: "https://thetoabroad.com/images/new/opportunities1.jpg",
-                icon: "",
-                title: {
-                    en: "Visa & Relocation Guidance",
-                    fr: "Conseils Visa & Relocalisation"
-                },
-                desc: {
-                    en: "Structured guidance for visa preparation and relocation steps.",
-                    fr: "Conseils structurés pour la préparation des visas et les étapes de relocalisation."
-                },
-                support: {
-                    en: [
-                        "Explanation of visa requirements",
-                        "Guidance on required documents",
-                        "Appointment preparation and process direction",
-                        "Pre-departure preparation support"
-                    ],
-                    fr: [
-                        "Explication des exigences de visa",
-                        "Conseils sur les documents requis",
-                        "Préparation des rendez-vous et orientation du processus",
-                        "Soutien à la préparation avant le départ"
-                    ]
-                },
-                focus: {
-                    en: "This service ensures you approach this stage with confidence and understanding.",
-                    fr: "Ce service garantit que vous abordez cette étape avec confiance et compréhension."
-                }
-            },
-            {
-                image: "https://thetoabroad.com/images/new/Hero.jpg",
-                icon: "",
-                title: {
-                    en: "Scholarships & Funding Guidance",
-                    fr: "Conseils Bourses & Financement"
-                },
-                desc: {
-                    en: "Guidance for individuals exploring funding opportunities.",
-                    fr: "Conseils pour les personnes explorant des opportunités de financement."
-                },
-                support: {
-                    en: [
-                        "Understanding available scholarship options",
-                        "Eligibility and requirement guidance",
-                        "Application preparation support",
-                        "Timeline and process clarification"
-                    ],
-                    fr: [
-                        "Compréhension des options de bourses disponibles",
-                        "Conseils sur l'éligibilité et les exigences",
-                        "Soutien à la préparation des demandes",
-                        "Clarification du calendrier et du processus"
-                    ]
-                },
-                focus: {
-                    en: "This service helps you approach funding opportunities in an informed and organized way.",
-                    fr: "Ce service vous aide à aborder les opportunités de financement de manière informée et organisée."
-                }
-            },
-            {
-                image: "https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/2.png",
-                icon: "🏠",
-                title: {
-                    en: "Arrival & First-Step Support",
-                    fr: "Soutien à l'Arrivée & Premières Étapes"
-                },
-                desc: {
-                    en: "Guidance continues after arrival for those who relocate.",
-                    fr: "L'accompagnement continue après l'arrivée pour ceux qui se relocalisent."
-                },
-                support: {
-                    en: [
-                        "Health insurance guidance",
-                        "Residence permit direction",
-                        "First-month orientation and next steps"
-                    ],
-                    fr: [
-                        "Conseils sur l'assurance santé",
-                        "Orientation sur le permis de séjour",
-                        "Orientation du premier mois et prochaines étapes"
-                    ]
-                },
-                focus: {
-                    en: "This ensures you are supported as you settle into a new environment.",
-                    fr: "Cela garantit que vous êtes soutenu lors de votre installation dans un nouvel environnement."
-                }
-            }
-        ];
-
-        const whoWeSupportData = [
-            {
-                image: "https://thetoabroad.com/images/new/Study.jpg",
-                title: {
-                    en: "Students planning to study abroad",
-                    fr: "Étudiants prévoyant d'étudier à l'étranger"
-                }
-            },
-            {
-                image: "https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/44.png",
-                title: {
-                    en: "Individuals exploring work or training opportunities",
-                    fr: "Personnes explorant des opportunités de travail ou de formation"
-                }
-            },
-            {
-                image: "https://nrirelocation.com/wp-content/uploads/2025/02/shutterstock_335469545-980x672.jpg",
-                title: {
-                    en: "People considering relocation or international mobility",
-                    fr: "Personnes envisageant une relocalisation ou une mobilité internationale"
-                }
-            },
-            {
-                image: "https://trcglobalmobility.com/wp-content/uploads/2022/08/family-pre-assignment-visit-980x653.jpg",
-                title: {
-                    en: "Families seeking clarity and structured guidance",
-                    fr: "Familles recherchant de la clarté et un accompagnement structuré"
-                }
-            }
-        ];
-
-        const opportunitiesData = [
-            {
-                image: "https://img.jagranjosh.com/images/2024/October/21102024/Scholarships-in-USA-(1).webp",
-                icon: "",
-                title: {
-                    en: "Education-Based Pathways",
-                    fr: "Voies Basées sur l'Éducation"
-                },
-                desc: {
-                    en: "Academic programs that allow relocation through structured learning, often opening doors to long-term stay and experience.",
-                    fr: "Programmes académiques permettant la relocalisation par un apprentissage structuré, ouvrant souvent des portes à un séjour et une expérience à long terme."
-                }
-            },
-            {
-                image: "https://yea.gov.gh/wp-content/uploads/2025/04/abroad.jpg",
-                icon: "",
-                title: {
-                    en: "Training & Exposure Pathways",
-                    fr: "Voies de Formation & Expérience"
-                },
-                desc: {
-                    en: "Programs focused on skills, professional exposure, or hands-on learning, sometimes used as a stepping stone to relocation.",
-                    fr: "Programmes axés sur les compétences, l'exposition professionnelle ou l'apprentissage pratique, parfois utilisés comme tremplin vers la relocalisation."
-                }
-            },
-            {
-                image: "https://tribuneonlineng.com/wp-content/uploads/2022/07/Reasons-to-go-Abroad.png",
-                icon: "✈️",
-                title: {
-                    en: "Visit & Short-Term Pathways",
-                    fr: "Voies de Visite & Court Terme"
-                },
-                desc: {
-                    en: "Opportunities that allow individuals to enter a country for exploration, orientation, or short programs before making long-term decisions.",
-                    fr: "Opportunités permettant aux individus d'entrer dans un pays pour l'exploration, l'orientation ou des programmes courts avant de prendre des décisions à long terme."
-                }
-            },
-            {
-                image: "https://www.credila.com/_next/image?url=%2Fimages%2Farticles%2FWhere-to-Study-Abroad-Countries-for-Education-%26-Experience2.jpg&w=1920&q=75",
-                icon: "",
-                title: {
-                    en: "Funded & Supported Pathways",
-                    fr: "Voies Financées & Soutenues"
-                },
-                desc: {
-                    en: "Some opportunities include funding or financial support connected to education, training, or institutional programs.",
-                    fr: "Certaines opportunités incluent un financement ou un soutien financier lié à l'éducation, la formation ou des programmes institutionnels."
-                }
-            }
-        ];
-
-        const regionsData = [
-            { 
-                icon: "🌍", 
-                title: {
-                    en: "Europe",
-                    fr: "Europe"
-                },
-                desc: {
-                    en: "Structured systems supporting education, training, visits, and long-term relocation pathways.",
-                    fr: "Systèmes structurés soutenant l'éducation, la formation, les visites et les voies de relocalisation à long terme."
-                }
-            },
-            { 
-                icon: "🌏", 
-                title: {
-                    en: "Asia",
-                    fr: "Asie"
-                },
-                desc: {
-                    en: "Academic, training, and institution-supported opportunities offering exposure and mobility options.",
-                    fr: "Opportunités académiques, de formation et soutenues par des institutions offrant des options d'exposition et de mobilité."
-                }
-            },
-            { 
-                icon: "🌍", 
-                title: {
-                    en: "Middle East",
-                    fr: "Moyen-Orient"
-                },
-                desc: {
-                    en: "Visit, work-related, and exposure-based opportunities in selected sectors and environments.",
-                    fr: "Opportunités de visite, liées au travail et basées sur l'exposition dans des secteurs et environnements sélectionnés."
-                }
-            },
-            { 
-                icon: "🌍", 
-                title: {
-                    en: "Africa",
-                    fr: "Afrique"
-                },
-                desc: {
-                    en: "Regional programs, fellowships, training, and mobility opportunities across selected countries.",
-                    fr: "Programmes régionaux, bourses, formations et opportunités de mobilité dans divers pays sélectionnés."
-                }
-            },
-            { 
-                icon: "🌎", 
-                title: {
-                    en: "North America",
-                    fr: "Amérique du Nord"
-                },
-                desc: {
-                    en: "Some pathways may exist depending on profile and timing, though access is more limited and selective.",
-                    fr: "Certaines voies peuvent exister selon le profil et le timing, bien que l'accès soit plus limité et sélectif."
-                }
-            }
-        ];
-
-        const teamData = [
-            { 
-                image: "https://thetoabroad.com/images/resource/Lambert.JPG", 
-                name: "Lambert Gisubizo",
-                role: {
-                    en: "Consultant",
-                    fr: "Consultant"
-                }
-            },
-            { 
-                image: "https://thetoabroad.com/images/resource/team-4.jpg", 
-                name: "Lyson Jonathan",
-                role: {
-                    en: "Consultant",
-                    fr: "Consultant"
-                }
-            },
-            { 
-                image: "https://thetoabroad.com/images/new/Vainq.jpeg", 
-                name: "SEZERANO Vainqueur",
-                role: {
-                    en: "CEO & FOUNDER",
-                    fr: "PDG & FONDATEUR"
-                }
-            }
-        ];
-
-        const differentPointsData = [
-            { 
-                icon: "", 
-                title: {
-                    en: "Personalized Guidance",
-                    fr: "Conseils Personnalisés"
-                },
-                desc: {
-                    en: "No rigid packages, only customized support that adapts to your unique situation.",
-                    fr: "Pas de forfaits rigides, seulement un soutien personnalisé qui s'adapte à votre situation unique."
-                }
-            },
-            { 
-                icon: "", 
-                title: {
-                    en: "Global Network",
-                    fr: "Réseau Mondial"
-                },
-                desc: {
-                    en: "Access to opportunities across multiple countries and regions through our established connections.",
-                    fr: "Accès à des opportunités dans plusieurs pays et régions grâce à nos connexions établies."
-                }
-            },
-            { 
-                icon: "", 
-                title: {
-                    en: "End-to-End Support",
-                    fr: "Soutien de Bout en Bout"
-                },
-                desc: {
-                    en: "From initial consultation to arrival and settlement, we're with you at every step.",
-                    fr: "De la consultation initiale à l'arrivée et à l'installation, nous sommes avec vous à chaque étape."
-                }
-            },
-            { 
-                icon: "", 
-                title: {
-                    en: "Transparent Process",
-                    fr: "Processus Transparent"
-                },
-                desc: {
-                    en: "Clear communication, honest advice, and no hidden surprises throughout your journey.",
-                    fr: "Communication claire, conseils honnêtes et aucune surprise cachée tout au long de votre parcours."
-                }
-            }
-        ];
-
-        const accessPointsData = [
-            { 
-                flag: "🇷🇼", 
-                country: {
-                    en: "Rwanda",
-                    fr: "Rwanda"
-                },
-                points: {
-                    en: ["Information and orientation", "Document review support"],
-                    fr: ["Information et orientation", "Soutien à l'examen des documents"]
-                },
-                whatsapp: {
-                    en: "📱 WhatsApp contact available upon request",
-                    fr: "📱 Contact WhatsApp disponible sur demande"
-                }
-            },
-            { 
-                flag: "🇱🇷", 
-                country: {
-                    en: "Liberia",
-                    fr: "Liberia"
-                },
-                points: {
-                    en: ["Initial guidance", "Local coordination"],
-                    fr: ["Orientation initiale", "Coordination locale"]
-                },
-                whatsapp: {
-                    en: "📱 WhatsApp contact available upon request",
-                    fr: "📱 Contact WhatsApp disponible sur demande"
-                }
-            },
-            { 
-                flag: "🇿🇲", 
-                country: {
-                    en: "Zimbabwe",
-                    fr: "Zimbabwe"
-                },
-                points: {
-                    en: ["Information and coordination"],
-                    fr: ["Information et coordination"]
-                },
-                whatsapp: {
-                    en: "📱 WhatsApp contact available upon request",
-                    fr: "📱 Contact WhatsApp disponible sur demande"
-                }
-            }
-        ];
-
-        // Initialize everything
+        // Initialize when DOM loads
         document.addEventListener('DOMContentLoaded', function() {
-            // Initialize dynamic content
-            updateAllDynamicContent();
-            
-            // Initialize subtitle rotation
-            initSubtitles();
-            
-            // Initialize country slider
-            initCountrySlider();
-            
-            // Set up navigation
+            initSlider();
+            initAboutSlider();
             setupNavigation();
-            
-            // Set up language switcher
             setupLanguageSwitcher();
-            
-            // Show home section by default
-            showSection('home');
-            
-            // Set up form submission
             setupForm();
-            
-            // Set up footer navigation
-            setupFooterNavigation();
-
-            setupVideoSoundControls();  // ← ADD THIS RIGHT AFTER setupFooterNavigation();
-        });
-
-        // Function to update all dynamic content
-        function updateAllDynamicContent() {
+            updateTranslations();
             populateServices();
             populateWhoWeSupport();
-            populateOpportunities();
-            populateRegions();
-            populateTeam();
-            populateDifferentPoints();
-            populateAccessPoints();
+        });
+
+        // Initialize main slider
+        function initSlider() {
+            const slides = document.getElementById('slides');
+            const dotsContainer = document.getElementById('sliderDots');
+            
+            if (!slides || !dotsContainer) return;
+            
+            // Create dots
+            const slideCount = slides.children.length;
+            dotsContainer.innerHTML = '';
+            
+            for (let i = 0; i < slideCount; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'slider-dot';
+                if (i === 0) dot.classList.add('active');
+                dot.addEventListener('click', () => goToSlide(i));
+                dotsContainer.appendChild(dot);
+            }
+            
+            // Auto-slide
+            setInterval(() => {
+                sliderIndex = (sliderIndex + 1) % slideCount;
+                updateSlider();
+            }, 4000);
         }
 
-        // FIXED: Updated population functions to use current language
-        function populateServices() {
-            const grid = document.getElementById('servicesGrid');
-            if (!grid) return;
+        // Initialize about slider
+        function initAboutSlider() {
+            const aboutSlides = document.getElementById('aboutSlides');
+            if (!aboutSlides) return;
             
-            grid.innerHTML = servicesData.map(service => `
-                <div class="service-card">
-                    <div class="service-image">
-                        <img src="${service.image}" alt="${service.title[currentLang]}">
-                    </div>
-                    <div class="service-content">
-                        <div class="service-icon">${service.icon}</div>
-                        <h3>${service.title[currentLang]}</h3>
-                        <p class="service-desc">${service.desc[currentLang]}</p>
-                        <div class="support-includes">
-                            <p><strong>${currentLang === 'en' ? 'Support Includes:' : 'Le soutien comprend :'}</strong></p>
-                            <ul>
-                                ${service.support[currentLang].map(item => `<li>${item}</li>`).join('')}
-                            </ul>
-                        </div>
-                        <p class="service-focus">${service.focus[currentLang]}</p>
-                    </div>
-                </div>
-            `).join('');
+            setInterval(() => {
+                const slideCount = aboutSlides.children.length;
+                aboutSliderIndex = (aboutSliderIndex + 1) % slideCount;
+                aboutSlides.style.transform = `translateX(-${aboutSliderIndex * 100}%)`;
+            }, 5000);
         }
 
-        function populateWhoWeSupport() {
-            const grid = document.getElementById('whoWeSupportGrid');
-            if (!grid) return;
-            
-            grid.innerHTML = whoWeSupportData.map(item => `
-                <div class="support-card">
-                    <img src="${item.image}" alt="${item.title[currentLang]}">
-                    <h4>${item.title[currentLang]}</h4>
-                </div>
-            `).join('');
+        function goToSlide(index) {
+            sliderIndex = index;
+            updateSlider();
         }
 
-        function populateOpportunities() {
-            const grid = document.getElementById('opportunitiesGrid');
-            if (!grid) return;
+        function updateSlider() {
+            const slides = document.getElementById('slides');
+            const dots = document.querySelectorAll('.slider-dot');
             
-            grid.innerHTML = opportunitiesData.map(opp => `
-                <div class="opportunity-card">
-                    <img src="${opp.image}" alt="${opp.title[currentLang]}">
-                    <div class="opportunity-content">
-                        <div class="opportunity-icon">${opp.icon}</div>
-                        <h4>${opp.title[currentLang]}</h4>
-                        <p>${opp.desc[currentLang]}</p>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function populateRegions() {
-            const grid = document.getElementById('regionsGrid');
-            if (!grid) return;
+            if (slides) {
+                slides.style.transform = `translateX(-${sliderIndex * 100}%)`;
+            }
             
-            grid.innerHTML = regionsData.map(region => `
-                <div class="region-card">
-                    <div class="region-icon">${region.icon}</div>
-                    <h4>${region.title[currentLang]}</h4>
-                    <p>${region.desc[currentLang]}</p>
-                </div>
-            `).join('');
-        }
-
-        function populateTeam() {
-            const grid = document.getElementById('teamGrid');
-            if (!grid) return;
-            
-            grid.innerHTML = teamData.map(member => `
-                <div class="team-member">
-                    <img src="${member.image}" alt="${member.name}">
-                    <h3>${member.name}</h3>
-                    <p>${member.role[currentLang]}</p>
-                </div>
-            `).join('');
-        }
-
-        function populateDifferentPoints() {
-            const grid = document.getElementById('differentGrid');
-            if (!grid) return;
-            
-            grid.innerHTML = differentPointsData.map(point => `
-                <div class="different-point">
-                    <div class="point-icon">${point.icon}</div>
-                    <h4>${point.title[currentLang]}</h4>
-                    <p>${point.desc[currentLang]}</p>
-                </div>
-            `).join('');
-        }
-
-        function populateAccessPoints() {
-            const grid = document.getElementById('accessPointsGrid');
-            if (!grid) return;
-            
-            grid.innerHTML = accessPointsData.map(point => `
-                <div class="access-point-card">
-                    <div class="country-flag">${point.flag}</div>
-                    <h4>${point.country[currentLang]}</h4>
-                    <p>${currentLang === 'en' ? 'Local access point available for:' : 'Point d\'accès local disponible pour :'}</p>
-                    <ul>
-                        ${point.points[currentLang].map(item => `<li>${item}</li>`).join('')}
-                    </ul>
-                    <p class="whatsapp-note">${point.whatsapp[currentLang]}</p>
-                </div>
-            `).join('');
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === sliderIndex);
+            });
         }
 
         // Toggle mobile menu
         function toggleMenu() {
-            const menu = document.getElementById('mobileMenu');
-            if (menu.style.display === 'block') {
-                menu.style.display = 'none';
-            } else {
-                menu.style.display = 'block';
-            }
+            const menu = document.getElementById('menu');
+            menu.style.display = menu.style.display === 'flex' ? 'none' : 'flex';
         }
 
-        // Setup navigation
-        function setupNavigation() {
-            const desktopLinks = document.querySelectorAll('.desktop-nav .nav-link, .mobile-scroll-nav .nav-link');
-            desktopLinks.forEach(link => {
-                link.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    const sectionId = this.getAttribute('data-section');
-                    showSection(sectionId);
-                    
-                    desktopLinks.forEach(l => l.classList.remove('active'));
-                    this.classList.add('active');
-                    
-                    document.getElementById('mobileMenu').style.display = 'none';
-                });
-            });
-        }
-
-        // Setup footer navigation
-        function setupFooterNavigation() {
-            const footerLinks = document.querySelectorAll('.footer-links .nav-link');
-            footerLinks.forEach(link => {
-                link.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    const sectionId = this.getAttribute('data-section');
-                    showSection(sectionId);
-                    
-                    document.querySelectorAll('.desktop-nav .nav-link, .mobile-scroll-nav .nav-link').forEach(l => {
-                        l.classList.remove('active');
-                    });
-                    document.querySelector(`.desktop-nav .nav-link[data-section="${sectionId}"]`)?.classList.add('active');
-                });
-            });
-        }
-
-      // ===== VIDEO SOUND CONTROLS =====
-function setupVideoSoundControls() {
-    const video = document.getElementById('heroVideo');
-    const soundToggle = document.getElementById('soundToggle');
-    const soundIcon = document.getElementById('soundIcon');
-    const videoHint = document.getElementById('videoHint');
-    
-    if (!video || !soundToggle) return;
-    
-    // Start video muted (browser requirement)
-    video.muted = true;
-    
-    // Function to toggle sound
-    function toggleSound() {
-        video.muted = !video.muted;
-        
-        if (video.muted) {
-            soundIcon.className = 'fas fa-volume-mute';
-            soundToggle.classList.remove('unmuted');
-        } else {
-            soundIcon.className = 'fas fa-volume-up';
-            soundToggle.classList.add('unmuted');
-            // Hide hint when user manually unmutes
-            if (videoHint) videoHint.style.display = 'none';
-        }
-    }
-    
-    // Click sound toggle button
-    soundToggle.addEventListener('click', function(e) {
-        e.stopPropagation(); // Prevent triggering video click
-        toggleSound();
-    });
-    
-    // Tap anywhere on video to unmute
-    video.addEventListener('click', function() {
-        if (video.muted) {
-            toggleSound();
-        }
-    });
-    
-    // Also allow clicking on video wrapper
-    document.querySelector('.video-wrapper').addEventListener('click', function(e) {
-        // Only trigger if not clicking the sound button
-        if (!soundToggle.contains(e.target)) {
-            if (video.muted) {
-                toggleSound();
-            }
-        }
-    });
-    
-    // Touch events for mobile
-    video.addEventListener('touchend', function(e) {
-        if (video.muted) {
-            toggleSound();
-            e.preventDefault(); // Prevent double-tap zoom
-        }
-    });
-    
-    // Auto-hide hint after animation
-    if (videoHint) {
-        setTimeout(() => {
-            videoHint.style.display = 'none';
-        }, 4000); // Match CSS animation duration
-    }
-    
-    // Handle video play promise for autoplay
-    const playPromise = video.play();
-    
-    if (playPromise !== undefined) {
-        playPromise.then(() => {
-            // Autoplay started
-        }).catch(error => {
-            // Autoplay was prevented - show play button or handle
-            console.log('Autoplay prevented:', error);
-        });
-    }
-}
-
-        // Show specific section
+        // Show section
         function showSection(sectionId) {
-            const sections = document.querySelectorAll('.content-section');
-            sections.forEach(section => {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
                 section.classList.remove('active');
             });
             
+            // Show target section
             const targetSection = document.getElementById(sectionId);
             if (targetSection) {
                 targetSection.classList.add('active');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
+            
+            // Close mobile menu
+            document.getElementById('menu').style.display = 'none';
+        }
+
+        // Setup navigation
+        function setupNavigation() {
+            const menuLinks = document.querySelectorAll('.menu a, .footer-links a');
+            menuLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    if (this.getAttribute('href')) return; // Allow external links
+                    e.preventDefault();
+                    const sectionId = this.getAttribute('onclick').match(/'([^']+)'/)[1];
+                    showSection(sectionId);
+                });
+            });
         }
 
         // Setup language switcher
@@ -3043,156 +1801,45 @@ function setupVideoSoundControls() {
             });
         }
 
-        // Switch language - UPDATED to refresh dynamic content
+        // Switch language
         function switchLanguage(lang) {
             currentLang = lang;
-            const langData = translations[lang];
+            updateTranslations();
+            populateServices();
+            populateWhoWeSupport();
+        }
+
+        // Update all translations
+        function updateTranslations() {
+            const langData = translations[currentLang];
             
-            // Translate static elements
             document.querySelectorAll('[data-translate]').forEach(element => {
                 const key = element.getAttribute('data-translate');
                 if (langData[key]) {
                     if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
                         element.placeholder = langData[key];
                     } else {
-                        element.textContent = langData[key];
+                        element.innerHTML = langData[key];
                     }
                 }
             });
-            
-            // Translate navigation
-            const navItems = {
-                home: document.querySelectorAll('[data-section="home"]'),
-                'how-it-works': document.querySelectorAll('[data-section="how-it-works"]'),
-                services: document.querySelectorAll('[data-section="services"]'),
-                opportunities: document.querySelectorAll('[data-section="opportunities"]'),
-                about: document.querySelectorAll('[data-section="about"]'),
-                contact: document.querySelectorAll('[data-section="contact"]')
-            };
-            
-            for (const [key, elements] of Object.entries(navItems)) {
-                elements.forEach(element => {
-                    const translationKey = key.replace(/-/g, '_');
-                    if (langData[translationKey]) {
-                        element.textContent = langData[translationKey];
-                    }
-                });
-            }
-            
-            // Refresh all dynamic content with new language
-            updateAllDynamicContent();
-            
-            // Restart subtitles
-            initSubtitles();
         }
 
-        // Subtitle rotation
-        function initSubtitles() {
-            const subtitles = {
-                en: [
-                    "Study abroad made simple ",
-                    "Work opportunities worldwide ",
-                    "Relocate with confidence ",
-                    "Trusted guidance step by step ",
-                    "Your future starts today "
-                ],
-                fr: [
-                    "Étudier à l'étranger simplifié ✈️",
-                    "Opportunités de travail mondiales 💼",
-                    "Installez-vous en toute confiance 🌍",
-                    "Accompagnement de confiance étape par étape ✅",
-                    "Votre futur commence aujourd'hui 🚀"
-                ]
-            };
-
-            const track = document.getElementById('subtitlesTrack');
-            if (!track) return;
-            
-            track.innerHTML = '';
-            
-            subtitles[currentLang].forEach((text, i) => {
-                const line = document.createElement('div');
-                line.className = 'subtitle-line';
-                line.textContent = text;
-                if (i === 0) line.classList.add('active');
-                track.appendChild(line);
-            });
-
-            const lines = document.querySelectorAll('.subtitle-line');
-            if (lines.length === 0) return;
-            
-            let current = 0;
-
-            if (window.subtitleInterval) {
-                clearInterval(window.subtitleInterval);
-            }
-
-            window.subtitleInterval = setInterval(() => {
-                lines[current].classList.remove('active');
-                current = (current + 1) % subtitles[currentLang].length;
-                lines[current].classList.add('active');
-            }, 3500);
+        // Modal functions
+        function openModal() {
+            document.getElementById('modalOverlay').style.display = 'flex';
         }
 
-        // Country slider
-        function initCountrySlider() {
-            const countries = [
-                { name: "Italy", image: "https://m.media-amazon.com/images/I/41NotqJk87L._AC_UF894,1000_QL80_.jpg" },
-                { name: "Germany", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRG9KUhsTGBBoqQ7UQT0b4xRJ-5Td68nOi37g&s" },
-                { name: "France", image: "https://thumbs.dreamstime.com/b/france-flag-texture-background-wave-silk-159396328.jpg" },
-                { name: "Switzerland", image: "https://t3.ftcdn.net/jpg/01/88/35/18/360_F_188351842_K1myEKHTfThn9KNA4DiOfFPRTiZ6MEfX.jpg" },
-                { name: "United Kingdom", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9AWMMkrIGvrBOo7egHV5hA-xRgaPFBInIdw&s" }
-            ];
-
-            const slideArea = document.getElementById('countrySlideArea');
-            const dotsArea = document.getElementById('countryDots');
-
-            if (!slideArea || !dotsArea) return;
-
-            let index = 0;
-
-            function renderSlide(i) {
-                slideArea.innerHTML = `
-                    <div class="country-image">
-                        <img src="${countries[i].image}" alt="${countries[i].name}">
-                    </div>
-                    <h2 class="country-name">${countries[i].name}</h2>
-                `;
-
-                document.querySelectorAll('.dot').forEach(dot => dot.classList.remove('active'));
-                const targetDot = document.querySelector(`.dot[data-i="${i}"]`);
-                if (targetDot) {
-                    targetDot.classList.add('active');
-                }
-            }
-
-            dotsArea.innerHTML = '';
-            
-            countries.forEach((c, i) => {
-                const dot = document.createElement('div');
-                dot.className = 'dot';
-                dot.dataset.i = i;
-                if (i === 0) dot.classList.add('active');
-
-                dot.addEventListener('click', () => {
-                    index = i;
-                    renderSlide(index);
-                });
-
-                dotsArea.appendChild(dot);
-            });
-
-            renderSlide(0);
-
-            if (window.countrySliderInterval) {
-                clearInterval(window.countrySliderInterval);
-            }
-
-            window.countrySliderInterval = setInterval(() => {
-                index = (index + 1) % countries.length;
-                renderSlide(index);
-            }, 3200);
+        function closeModal() {
+            document.getElementById('modalOverlay').style.display = 'none';
         }
+
+        // Close modal when clicking outside
+        document.getElementById('modalOverlay').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
 
         // Setup form submission
         function setupForm() {
@@ -3207,27 +1854,152 @@ function setupVideoSoundControls() {
                     : 'Merci pour votre soumission ! Notre équipe vous contactera sous peu.');
                 
                 this.reset();
-                
-                const modal = bootstrap.Modal.getInstance(document.getElementById('consultationModal'));
-                if (modal) modal.hide();
+                closeModal();
                 
                 return false;
             });
         }
 
-        // Close mobile menu when clicking outside
-        document.addEventListener('click', function(event) {
-            const mobileMenu = document.getElementById('mobileMenu');
-            const hamburger = document.querySelector('.hamburger');
-            
-            if (mobileMenu && mobileMenu.style.display === 'block' && 
-                hamburger && !mobileMenu.contains(event.target) && 
-                !hamburger.contains(event.target)) {
-                mobileMenu.style.display = 'none';
+        // Populate services grid
+        function populateServices() {
+            const servicesData = [
+                {
+                    image: "https://thetoabroad.com/images/new/Opportunity.jpg",
+                    title: {
+                        en: "Study Abroad Guidance",
+                        fr: "Orientation pour Études à l'Étranger"
+                    },
+                    desc: {
+                        en: "Guidance for individuals planning to pursue international education.",
+                        fr: "Conseils pour les personnes prévoyant de poursuivre des études internationales."
+                    },
+                    support: {
+                        en: [
+                            "Program and university direction",
+                            "Admission application guidance",
+                            "Academic document preparation support",
+                            "English-taught program pathways"
+                        ],
+                        fr: [
+                            "Orientation programme et université",
+                            "Aide à la demande d'admission",
+                            "Soutien à la préparation de documents académiques",
+                            "Parcours de programmes enseignés en anglais"
+                        ]
+                    }
+                },
+                {
+                    image: "https://thetoabroad.com/images/new/hero2.jpg",
+                    title: {
+                        en: "Work, Training & Exposure Pathways",
+                        fr: "Voies de Travail, Formation & Expérience"
+                    },
+                    desc: {
+                        en: "Guidance for those seeking international experience, training, or early-career exposure.",
+                        fr: "Conseils pour ceux recherchant une expérience internationale, une formation ou une exposition en début de carrière."
+                    },
+                    support: {
+                        en: [
+                            "Exploring suitable work or training pathways",
+                            "Understanding eligibility and requirements",
+                            "Application and document preparation guidance"
+                        ],
+                        fr: [
+                            "Exploration des voies de travail ou de formation appropriées",
+                            "Compréhension des critères d'éligibilité et des exigences",
+                            "Conseils de préparation de demande et de documents"
+                        ]
+                    }
+                },
+                {
+                    image: "https://thetoabroad.com/images/new/opportunities1.jpg",
+                    title: {
+                        en: "Visa & Relocation Guidance",
+                        fr: "Conseils Visa & Relocalisation"
+                    },
+                    desc: {
+                        en: "Structured guidance for visa preparation and relocation steps.",
+                        fr: "Conseils structurés pour la préparation des visas et les étapes de relocalisation."
+                    },
+                    support: {
+                        en: [
+                            "Explanation of visa requirements",
+                            "Guidance on required documents",
+                            "Appointment preparation and process direction"
+                        ],
+                        fr: [
+                            "Explication des exigences de visa",
+                            "Conseils sur les documents requis",
+                            "Préparation des rendez-vous et orientation du processus"
+                        ]
+                    }
+                }
+            ];
+
+            const grid = document.getElementById('servicesGrid');
+            if (grid) {
+                grid.innerHTML = servicesData.map(service => `
+                    <div class="service-card">
+                        <div class="service-image">
+                            <img src="${service.image}" alt="${service.title[currentLang]}">
+                        </div>
+                        <div class="service-content">
+                            <h3>${service.title[currentLang]}</h3>
+                            <p class="service-desc">${service.desc[currentLang]}</p>
+                            <div class="support-includes">
+                                <p><strong>${currentLang === 'en' ? 'Support Includes:' : 'Le soutien comprend :'}</strong></p>
+                                <ul>
+                                    ${service.support[currentLang].map(item => `<li>${item}</li>`).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
             }
-        });
+        }
+
+        function populateWhoWeSupport() {
+            const whoWeSupportData = [
+                {
+                    image: "https://thetoabroad.com/images/new/Study.jpg",
+                    title: {
+                        en: "Students planning to study abroad",
+                        fr: "Étudiants prévoyant d'étudier à l'étranger"
+                    }
+                },
+                {
+                    image: "https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/44.png",
+                    title: {
+                        en: "Individuals exploring work or training opportunities",
+                        fr: "Personnes explorant des opportunités de travail ou de formation"
+                    }
+                },
+                {
+                    image: "https://nrirelocation.com/wp-content/uploads/2025/02/shutterstock_335469545-980x672.jpg",
+                    title: {
+                        en: "People considering relocation or international mobility",
+                        fr: "Personnes envisageant une relocalisation ou une mobilité internationale"
+                    }
+                },
+                {
+                    image: "https://trcglobalmobility.com/wp-content/uploads/2022/08/family-pre-assignment-visit-980x653.jpg",
+                    title: {
+                        en: "Families seeking clarity and structured guidance",
+                        fr: "Familles recherchant de la clarté et un accompagnement structuré"
+                    }
+                }
+            ];
+
+            const grid = document.getElementById('whoWeSupportGrid');
+            if (grid) {
+                grid.innerHTML = whoWeSupportData.map(item => `
+                    <div class="support-card">
+                        <img src="${item.image}" alt="${item.title[currentLang]}">
+                        <h4>${item.title[currentLang]}</h4>
+                    </div>
+                `).join('');
+            }
+        }
     </script>
 </body>
-
 </html>
-
