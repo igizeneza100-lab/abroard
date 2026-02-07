@@ -283,65 +283,240 @@
     box-shadow: 0 0 20px rgb(255, 254, 255); /* Purple neon glow */
 }
       
- 
+ /* ===== MODERN COUNTRY CARDS ===== */
+.country-cards-section {
+    margin: 40px 0 50px;
+    padding: 30px 0;
+    position: relative;
+}
 
-        /* ===== MARQUEE - Using Subject A Images ===== */
-        .marquee-section {
-            margin: 30px 0 10px;
-            overflow: hidden;
-            padding: 20px 0;
-        }
+.country-cards-container {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 30px 20px;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Hide default scrollbar */
+    scroll-snap-type: x mandatory;
+}
 
-        .marquee-track {
-            display: flex;
-            gap: 20px;
-            animation: scroll 30s linear infinite;
-        }
+.country-cards-container::-webkit-scrollbar {
+    display: none; /* Hide scrollbar for Chrome/Safari */
+}
 
-        .marquee-section:hover .marquee-track {
-            animation-play-state: paused;
-        }
+/* Modern scroll indicators */
+.scroll-indicator {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    font-size: 1.2rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    z-index: 10;
+    opacity: 0;
+    transition: all 0.3s ease;
+    border: 1px solid var(--border);
+}
 
-        .marquee-card {
-            min-width: 250px;
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 20px;
-            background: #fff;
-            text-align: center;
-            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.08);
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
+.country-cards-section:hover .scroll-indicator {
+    opacity: 1;
+}
 
-        .marquee-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
-        }
+.scroll-left {
+    left: 10px;
+}
 
-        .marquee-card img {
-            width: 100%;
-            height: 140px;
-            object-fit: cover;
-            border-radius: 12px;
-            margin-bottom: 15px;
-        }
+.scroll-right {
+    right: 10px;
+}
 
-        .marquee-card p {
-            font-weight: 600;
-            margin: 0;
-            color: var(--text);
-            font-size: 1rem;
-        }
-        .marquee-card {
-         border: 1px solid rgb(0, 0, 0);
-         box-shadow: 0 0 15px rgb(0, 0, 0), 
-                inset 0 0 10px rgb(0, 0, 0);
-       }
+.scroll-indicator:hover {
+    background: var(--primary);
+    color: white;
+    transform: translateY(-50%) scale(1.1);
+}
+/* Modern Country Card */
+.country-card {
+    min-width: 200px;
+    max-width: 200px;
+    border-radius: 20px;
+    padding: 25px 20px;
+    background: linear-gradient(145deg, #ffffff, #f8f9fa);
+    text-align: center;
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8),
+        0 0 15px rgb(0, 0, 0),
+        0 0 30px rgb(0, 0, 0);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    flex-shrink: 0;
+    scroll-snap-align: start;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgb(0, 0, 0);
+}
 
-        @keyframes scroll {
-            from { transform: translateX(0); }
-            to { transform: translateX(-50%); }
-        }
+.country-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--red));
+    border-radius: 20px 20px 0 0;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.country-card:hover::before {
+    opacity: 1;
+}
+
+.country-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 
+        0 20px 40px rgb(228, 3, 3),
+        0 0 0 1px rgb(236, 1, 1),
+        0 0 25px rgba(255, 0, 30, 0.724),
+        0 0 50px rgb(192, 3, 3),
+        0 0 75px rgb(208, 4, 4);
+    background: linear-gradient(145deg, #ffffff, #ffffff);
+    border: 1px solid rgb(202, 9, 9);
+}
+
+.country-flag-container {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    padding: 5px;
+    background: linear-gradient(135deg, var(--primary), var(--red));
+    position: relative;
+    box-shadow: 
+        0 8px 20px rgb(0, 0, 0),
+        inset 0 0 0 2px rgb(0, 0, 0),
+        0 0 15px rgb(10, 0, 9),
+        inset 0 0 15px rgb(0, 0, 0);
+}
+
+.country-flag {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+}
+
+.country-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+    position: relative;
+    display: inline-block;
+}
+
+.country-name::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary), transparent);
+    border-radius: 2px;
+}
+
+.country-programs {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin: 0 0 15px;
+    line-height: 1.4;
+}
+
+.country-stats {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stat-number {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1;
+    text-shadow: 0 0 10px rgba(9, 66, 220, 0.926);
+}
+
+.stat-label {
+    font-size: 0.7rem;
+    color: var(--muted);
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Mobile optimization */
+@media (max-width: 768px) {
+    .country-card {
+        min-width: 180px;
+        max-width: 180px;
+        padding: 20px 15px;
+    }
+    
+    .country-flag-container {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .scroll-indicator {
+        display: none; /* Hide arrows on mobile */
+    }
+    
+    .country-cards-container {
+        gap: 15px;
+        padding: 20px 15px;
+    }
+}
+
+/* Scroll progress indicator */
+.scroll-progress {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    margin: 20px auto 0;
+    max-width: 300px;
+    overflow: hidden;
+    position: relative;
+}
+
+.scroll-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--red));
+    border-radius: 2px;
+    width: 0%;
+    transition: width 0.3s ease;
+}
 
         /* ===== CONTENT SECTIONS ===== */
         .content-section {
@@ -1051,57 +1226,186 @@
                 <div class="slider-controls" id="sliderDots"></div>
             </div>
             
+                        <h2 class="section-title" data-translate="countries_title">Our Success Countries</h2>
             
-           
-            <h2 class="section-title" data-translate="marquee_title">Our Success Countries</h2>
-            
-            <!-- Marquee Animation using Subject A Images -->
-            <div class="marquee-section">
-                <div class="marquee-track">
-                    <!-- Using Subject A images for marquee -->
-                    <div class="marquee-card">
-                        <img src="https://thetoabroad.com/images/new/Study.jpg" alt="Study">
-                        <p data-translate="marquee1">Study Abroad</p>
+            <!-- Modern Country Cards -->
+            <div class="country-cards-section">
+                <!-- Scroll arrows -->
+                <div class="scroll-indicator scroll-left" onclick="scrollCards(-200)">
+                    <i class="fas fa-chevron-left"></i>
+                </div>
+                
+                <div class="scroll-indicator scroll-right" onclick="scrollCards(200)">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                
+                <div class="country-cards-container" id="countryCards">
+                    <!-- Germany -->
+                    <div class="country-card">
+                        <div class="country-flag-container">
+                            <img src="https://flagcdn.com/w320/de.png" alt="Germany" class="country-flag">
+                        </div>
+                        <h4 class="country-name" data-translate="country_germany">Germany</h4>
+                        <p class="country-programs" data-translate="germany_programs">Tuition-free Universities</p>
+                        <div class="country-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">200+</span>
+                                <span class="stat-label" data-translate="stat_universities">Univ</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">18mo</span>
+                                <span class="stat-label" data-translate="stat_postgrad">Post-Grad</span>
+                            </div>
+                        </div>
                     </div>
-                    <div class="marquee-card">
-                        <img src="https://thetoabroad.com/images/new/opportunities1.jpg" alt="Work">
-                        <p data-translate="marquee2">Work Opportunities</p>
+                    
+                    <!-- Switzerland -->
+                    <div class="country-card">
+                        <div class="country-flag-container">
+                            <img src="https://flagcdn.com/w320/ch.png" alt="Switzerland" class="country-flag">
+                        </div>
+                        <h4 class="country-name" data-translate="country_switzerland">Switzerland</h4>
+                        <p class="country-programs" data-translate="switzerland_programs">Hospitality Excellence</p>
+                        <div class="country-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">CHF 3k</span>
+                                <span class="stat-label" data-translate="stat_salary">Salary</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">95%</span>
+                                <span class="stat-label" data-translate="stat_placement">Placement</span>
+                            </div>
+                        </div>
                     </div>
-                    <div class="marquee-card">
-                        <img src="https://thetoabroad.com/images/new/Hero.jpg" alt="Training">
-                        <p data-translate="marquee3">Training Programs</p>
+                    
+                    <!-- France -->
+                    <div class="country-card">
+                        <div class="country-flag-container">
+                            <img src="https://flagcdn.com/w320/fr.png" alt="France" class="country-flag">
+                        </div>
+                        <h4 class="country-name" data-translate="country_france">France</h4>
+                        <p class="country-programs" data-translate="france_programs">Affordable Education</p>
+                        <div class="country-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">€2.8k</span>
+                                <span class="stat-label" data-translate="stat_tuition">Tuition/Year</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">12mo</span>
+                                <span class="stat-label" data-translate="stat_work">Work Visa</span>
+                            </div>
+                        </div>
                     </div>
-                    <div class="marquee-card">
-                        <img src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/44.png" alt="Guidance">
-                        <p data-translate="marquee4">Personal Guidance</p>
+                    
+                    <!-- Italy -->
+                    <div class="country-card">
+                        <div class="country-flag-container">
+                            <img src="https://flagcdn.com/w320/it.png" alt="Italy" class="country-flag">
+                        </div>
+                        <h4 class="country-name" data-translate="country_italy">Italy</h4>
+                        <p class="country-programs" data-translate="italy_programs">Art & Design Schools</p>
+                        <div class="country-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">€1.5k</span>
+                                <span class="stat-label" data-translate="stat_tuition">Tuition/Year</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">60+</span>
+                                <span class="stat-label" data-translate="stat_programs">Programs</span>
+                            </div>
+                        </div>
                     </div>
-                    <div class="marquee-card">
-                        <img src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/2.png" alt="Support">
-                        <p data-translate="marquee5">Ongoing Support</p>
+                    
+                    <!-- Netherlands -->
+                    <div class="country-card">
+                        <div class="country-flag-container">
+                            <img src="https://flagcdn.com/w320/nl.png" alt="Netherlands" class="country-flag">
+                        </div>
+                        <h4 class="country-name" data-translate="country_netherlands">Netherlands</h4>
+                        <p class="country-programs" data-translate="netherlands_programs">English-Taught Programs</p>
+                        <div class="country-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">2.1k+</span>
+                                <span class="stat-label" data-translate="stat_courses">Courses</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">1yr</span>
+                                <span class="stat-label" data-translate="stat_search">Job Search</span>
+                            </div>
+                        </div>
                     </div>
-                    <!-- Duplicate for seamless animation -->
-                    <div class="marquee-card">
-                        <img src="https://thetoabroad.com/images/new/Study.jpg" alt="Study">
-                        <p data-translate="marquee1">Study Abroad</p>
+                    
+                    <!-- Spain -->
+                    <div class="country-card">
+                        <div class="country-flag-container">
+                            <img src="https://flagcdn.com/w320/es.png" alt="Spain" class="country-flag">
+                        </div>
+                        <h4 class="country-name" data-translate="country_spain">Spain</h4>
+                        <p class="country-programs" data-translate="spain_programs">Language & Culture</p>
+                        <div class="country-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">€1k</span>
+                                <span class="stat-label" data-translate="stat_tuition">Tuition/Year</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">DELE</span>
+                                <span class="stat-label" data-translate="stat_cert">Certified</span>
+                            </div>
+                        </div>
                     </div>
-                    <div class="marquee-card">
-                        <img src="https://thetoabroad.com/images/new/opportunities1.jpg" alt="Work">
-                        <p data-translate="marquee2">Work Opportunities</p>
+                    
+                    <!-- UK -->
+                    <div class="country-card">
+                        <div class="country-flag-container">
+                            <img src="https://flagcdn.com/w320/gb.png" alt="United Kingdom" class="country-flag">
+                        </div>
+                        <h4 class="country-name" data-translate="country_uk">United Kingdom</h4>
+                        <p class="country-programs" data-translate="uk_programs">Global Universities</p>
+                        <div class="country-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">Top 10</span>
+                                <span class="stat-label" data-translate="stat_ranking">Ranking</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">2yr</span>
+                                <span class="stat-label" data-translate="stat_graduate">Graduate</span>
+                            </div>
+                        </div>
                     </div>
-                    <div class="marquee-card">
-                        <img src="https://thetoabroad.com/images/new/Hero.jpg" alt="Training">
-                        <p data-translate="marquee3">Training Programs</p>
-                    </div>
-                    <div class="marquee-card">
-                        <img src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/44.png" alt="Guidance">
-                        <p data-translate="marquee4">Personal Guidance</p>
-                    </div>
-                    <div class="marquee-card">
-                        <img src="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/2.png" alt="Support">
-                        <p data-translate="marquee5">Ongoing Support</p>
+                    
+                    <!-- Canada -->
+                    <div class="country-card">
+                        <div class="country-flag-container">
+                            <img src="https://flagcdn.com/w320/ca.png" alt="Canada" class="country-flag">
+                        </div>
+                        <h4 class="country-name" data-translate="country_canada">Canada</h4>
+                        <p class="country-programs" data-translate="canada_programs">PR Pathways</p>
+                        <div class="country-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">8-12</span>
+                                <span class="stat-label" data-translate="stat_months">Months</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">95%</span>
+                                <span class="stat-label" data-translate="stat_approval">Approval</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
+                
+                <!-- Scroll progress indicator -->
+                <div class="scroll-progress">
+                    <div class="scroll-progress-bar" id="scrollProgress"></div>
+                </div>
+                
+                <p style="text-align: center; margin-top: 20px; color: var(--muted); font-size: 0.85rem;">
+                    <i class="fas fa-hand-point-up" style="transform: rotate(90deg); margin-right: 8px;"></i> 
+                    <span data-translate="scroll_hint">Drag or use arrows to explore</span>
+                </p>
             </div>
+           
+          
+
             
              <div class="cta-buttons">
                 <a href="https://wa.me/393509985488?text=Hello%20TO%20Abroad,%20I%20want%20help%20to%20go%20abroad." 
