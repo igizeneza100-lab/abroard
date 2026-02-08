@@ -194,12 +194,13 @@
         }
 
         /* ===== HERO SECTION with SLIDER ===== */
-        .hero {
-            text-align: center;
-            padding: 60px 16px 40px;
-            max-width: 1100px;
-            margin: 0 auto;
-        }
+     .hero {
+    text-align: center;
+    padding: 60px 16px 40px;
+    max-width: 100%;  /* ← Changed from 1100px */
+    margin: 0 auto;
+    width: 100%;
+}
 
         .hero h1 {
             font-size: 36px;
@@ -217,14 +218,16 @@
         }
 
         /* ===== SLIDER - From Subject B ===== */
-        .slider {
-            position: relative;
-            overflow: hidden;
-            border-radius: 20px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-            max-width: 900px;
-            margin: 0 auto 40px;
-        }
+        
+    .slider {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    max-width: 100%;  /* ← Changed from 900px */
+    margin: 0 auto 40px;
+    width: 100%;
+}
 
         .slides {
             display: flex;
@@ -1204,25 +1207,24 @@
             <p data-translate="dream_subtitle">TO Abroad Helps You Study, Work, and Relocate Worldwide — With Confidence.</p>
             
             <!-- Slider from Subject B -->
-            <div class="slider">
-                <div class="slides" id="slides">
-                    <div class="slide">
-                        <img src="https://thetoabroad.com/images/new/hero2.jpg" alt="Study Abroad">
-                        <span data-translate="slide1">Study Abroad Opportunities</span>
-                    </div>
-                    <div class="slide">
-                        <img src="https://www.hospitalitycourses.co.za/gallery_gen/1bf8d3a7fcdd018391ec8654f887fd0f_fit.webp" alt="Work Abroad">
-                        <span data-translate="slide2">Work & Training Programs</span>
-                    </div>
-                    <div class="slide">
-                        <img src="https://pack2go.ae/wp-content/uploads/2024/07/An-ultimate-guidance.jpg" alt="Relocation">
-                        <span data-translate="slide3">Relocation Guidance</span>
-                    </div>
-                    <div class="slide">
-                        <img src="https://thetoabroad.com/images/new/submit.jpg" alt="Success Stories">
-                        <span data-translate="slide4">Success Stories</span>
-                    </div>
-                </div>
+           <div class="slides" id="slides">
+    <div class="slide">
+        <img src="https://thetoabroad.com/images/new/hero2.jpg" alt="Study Abroad">
+        <span data-translate="slide1">Study Abroad Opportunities</span>
+    </div>
+    <div class="slide">
+        <img src="https://www.hospitalitycourses.co.za/gallery_gen/1bf8d3a7fcdd018391ec8654f887fd0f_fit.webp" alt="Work Abroad">
+        <span data-translate="slide2">Work & Training Programs</span>
+    </div>
+    <div class="slide">
+        <img src="https://pack2go.ae/wp-content/uploads/2024/07/An-ultimate-guidance.jpg" alt="Relocation">
+        <span data-translate="slide3">Visa & Relocation Guidance</span>  <!-- ← Changed -->
+    </div>
+    <div class="slide">
+        <img src="https://thetoabroad.com/images/new/submit.jpg" alt="Success Stories">
+        <span data-translate="slide4">Scholarship Guidance</span>  <!-- ← Changed -->
+    </div>
+</div>
                 <div class="slider-controls" id="sliderDots"></div>
             </div>
             
@@ -1859,8 +1861,8 @@
                 // Slider
                 slide1: "Study Abroad Opportunities",
                 slide2: "Work & Training Programs",
-                slide3: "Relocation Guidance",
-                slide4: "Success Stories",
+                slide3:  "Visa & Relocation Guidance",
+                slide4: "Scholarship Guidance",        
                 
                 // Marquee
                 marquee1: "Study Abroad",
@@ -1996,8 +1998,8 @@ stat_access: "Access",
                 // Slider
                 slide1: "Opportunités d'études à l'étranger",
                 slide2: "Programmes de travail et formation",
-                slide3: "Conseils en relocation",
-                slide4: "Histoires de réussite",
+                slide3: "Conseils Visa & Relocalisation", 
+                slide4: "Conseils en Bourses", 
                 
                 // Marquee
                 marquee1: "Étudier à l'étranger",
@@ -2473,13 +2475,6 @@ stat_access: "Access",
                 `).join('');
             }
         }
-
-
-
-     
-
-
-
 
 
     </script>
