@@ -1207,26 +1207,28 @@
             <p data-translate="dream_subtitle">TO Abroad Helps You Study, Work, and Relocate Worldwide — With Confidence.</p>
             
             <!-- Slider from Subject B -->
-           <div class="slides" id="slides">
-    <div class="slide">
-        <img src="https://thetoabroad.com/images/new/hero2.jpg" alt="Study Abroad">
-        <span data-translate="slide1">Study Abroad Opportunities</span>
+         <!-- Slider from Subject B -->
+<div class="slider">
+    <div class="slides" id="slides">
+        <div class="slide">
+            <img src="https://thetoabroad.com/images/new/hero2.jpg" alt="Study Abroad">
+            <span data-translate="slide1">Study Abroad Opportunities</span>
+        </div>
+        <div class="slide">
+            <img src="https://www.hospitalitycourses.co.za/gallery_gen/1bf8d3a7fcdd018391ec8654f887fd0f_fit.webp" alt="Work Abroad">
+            <span data-translate="slide2">Work & Training Programs</span>
+        </div>
+        <div class="slide">
+            <img src="https://pack2go.ae/wp-content/uploads/2024/07/An-ultimate-guidance.jpg" alt="Relocation">
+            <span data-translate="slide3">Visa & Relocation Guidance</span>
+        </div>
+        <div class="slide">
+            <img src="https://thetoabroad.com/images/new/submit.jpg" alt="Success Stories">
+            <span data-translate="slide4">Scholarship Guidance</span>
+        </div>
     </div>
-    <div class="slide">
-        <img src="https://www.hospitalitycourses.co.za/gallery_gen/1bf8d3a7fcdd018391ec8654f887fd0f_fit.webp" alt="Work Abroad">
-        <span data-translate="slide2">Work & Training Programs</span>
-    </div>
-    <div class="slide">
-        <img src="https://pack2go.ae/wp-content/uploads/2024/07/An-ultimate-guidance.jpg" alt="Relocation">
-        <span data-translate="slide3">Visa & Relocation Guidance</span>  <!-- ← Changed -->
-    </div>
-    <div class="slide">
-        <img src="https://thetoabroad.com/images/new/submit.jpg" alt="Success Stories">
-        <span data-translate="slide4">Scholarship Guidance</span>  <!-- ← Changed -->
-    </div>
+    <div class="slider-controls" id="sliderDots"></div>
 </div>
-                <div class="slider-controls" id="sliderDots"></div>
-            </div>
             
                         <h2 class="section-title" data-translate="countries_title">Explore Our 13+ Destination Countries</h2>
             
@@ -2133,7 +2135,7 @@ stat_access: "Access",
                 country_poland: "Pologne",
                 poland_programs: "Pôle européen en croissance",
                 
-                // Stat Labels
+                // Stat Labels--
                 stat_universities: "Univ",
                 stat_postgrad: "Post-Grad",
                 stat_salary: "Salaire",
@@ -2170,30 +2172,58 @@ stat_access: "Access",
         });
 
         // Initialize main slider
+       
         function initSlider() {
-            const slides = document.getElementById('slides');
-            const dotsContainer = document.getElementById('sliderDots');
-            
-            if (!slides || !dotsContainer) return;
-            
-            // Create dots
-            const slideCount = slides.children.length;
-            dotsContainer.innerHTML = '';
-            
-            for (let i = 0; i < slideCount; i++) {
-                const dot = document.createElement('div');
-                dot.className = 'slider-dot';
-                if (i === 0) dot.classList.add('active');
-                dot.addEventListener('click', () => goToSlide(i));
-                dotsContainer.appendChild(dot);
-            }
-            
-            // Auto-slide
-            setInterval(() => {
-                sliderIndex = (sliderIndex + 1) % slideCount;
-                updateSlider();
-            }, 4000);
-        }
+    const slides = document.getElementById('slides');
+    const dotsContainer = document.getElementById('sliderDots');
+    
+    if (!slides || !dotsContainer) return;
+    
+    // Create dots
+    const slideCount = slides.children.length;
+    dotsContainer.innerHTML = '';
+    
+    for (let i = 0; i < slideCount; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'slider-dot';
+        if (i === 0) dot.classList.add('active');
+        dot.addEventListener('click', () => goToSlide(i));
+        dotsContainer.appendChild(dot);
+    }
+    
+    // Auto-slide
+    setInterval(() => {
+        sliderIndex = (sliderIndex + 1) % slideCount;
+        updateSlider();
+    }, 4000);
+}
+
+function goToSlide(index) {
+    const slides = document.getElementById('slides');
+    const slideCount = slides.children.length;
+    
+    // Handle wrap-around
+    if (index >= slideCount) sliderIndex = 0;
+    else if (index < 0) sliderIndex = slideCount - 1;
+    else sliderIndex = index;
+    
+    updateSlider();
+}
+
+function updateSlider() {
+    const slides = document.getElementById('slides');
+    const dots = document.querySelectorAll('.slider-dot');
+    
+    if (slides) {
+        slides.style.transform = `translateX(-${sliderIndex * 100}%)`;
+    }
+    
+    if (dots) {
+        dots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === sliderIndex);
+        });
+    }
+}
 
         // Initialize about slider
         function initAboutSlider() {
