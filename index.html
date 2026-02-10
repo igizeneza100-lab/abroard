@@ -1777,6 +1777,59 @@
         </div>
     </section>
 
+        <!-- Work with Us Section -->
+    <section id="work-with-us" class="content-section">
+        <div class="section-container" style="max-width: 800px; margin: 0 auto; padding: 40px 16px;">
+            <h2 class="section-title" data-translate="work_with_us_title">Work With Us</h2>
+            <p class="section-subtitle" data-translate="work_with_us_intro">We collaborate with individuals and organizations who value clear guidance and ethical international mobility support.</p>
+            <p style="text-align: center; color: var(--muted); margin-bottom: 40px;" data-translate="work_with_us_subtitle">If you're interested in working together, share your idea below.</p>
+            
+            <div class="flexibility-section" style="max-width: 100%;">
+                <form id="workWithUsForm">
+                    <div class="form-group">
+                        <label data-translate="full_name">Full Name *</label>
+                        <input type="text" name="fullName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label data-translate="email_address">Email Address *</label>
+                        <input type="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label data-translate="country_location">Country / Location *</label>
+                        <input type="text" name="country" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label data-translate="type_of_collaboration">Type of Collaboration *</label>
+                        <select name="collaborationType" required style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 12px; font-family: 'Inter', sans-serif;">
+                            <option value="">Select an option</option>
+                            <option value="local-partner">Local partner / agency</option>
+                            <option value="consultant">Consultant / advisor</option>
+                            <option value="content">Content / media</option>
+                            <option value="organization">Organization / institution</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label data-translate="message_proposal">Message / Proposal *</label>
+                        <textarea name="message" rows="5" required style="width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 12px; font-family: 'Inter', sans-serif;"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn" style="margin-top: 20px;">
+                        <span data-translate="send_message">Send Message</span>
+                    </button>
+                    
+                    <p style="text-align: center; margin-top: 20px; color: var(--muted); font-size: 0.9rem;" data-translate="work_form_note">
+                        We review collaboration inquiries carefully and will respond if there is a potential fit.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
    <!-- Footer -->
 <footer>
     <div class="footer-container">
@@ -1824,12 +1877,13 @@
                     <span data-translate="hours">Mon-Fri: 9:00 AM - 6:00 PM CET</span>
                 </div>
                 <!-- ADDED: Work with Us -->
-                <div class="contact-item">
-                    <i class="fas fa-briefcase"></i>
-                    <a href="#work-with-us" style="color: #e9d5ff; text-decoration: none;">
-                        <span data-translate="work_with_us">Work with Us</span>
-                    </a>
-                </div>
+              <!-- NEW CODE (will work) -->
+<div class="contact-item">
+    <i class="fas fa-briefcase"></i>
+    <a href="javascript:void(0);" onclick="showSection('work-with-us')" style="color: #e9d5ff; text-decoration: none; cursor: pointer;">
+        <span data-translate="work_with_us">Work with Us</span>
+    </a>
+</div>
             </div>
             <!-- REMOVED: Duplicate Book Consultation button -->
         </div>
@@ -1991,6 +2045,13 @@
                 hours: "Mon-Fri: 9:00 AM - 6:00 PM CET",
                 book_free: "Book Free Consultation",
                 work_with_us: "Work with Us",
+                work_with_us_title: "Work With Us",
+work_with_us_intro: "We collaborate with individuals and organizations who value clear guidance and ethical international mobility support.",
+work_with_us_subtitle: "If you're interested in working together, share your idea below.",
+country_location: "Country / Location",
+type_of_collaboration: "Type of Collaboration",
+message_proposal: "Message / Proposal",
+work_form_note: "We review collaboration inquiries carefully and will respond if there is a potential fit.",
 
                 copyright: "© 2026 TO Abroad. All rights reserved.",
                 footer_disclaimer: "Your journey abroad starts with the right guidance.",
@@ -2130,6 +2191,16 @@ stat_access: "Access",
                 hours: "Lun-Ven: 9h00 - 18h00 CET",
                 book_free: "Réserver une Consultation Gratuite",
                 work_with_us: "Travailler avec nous",
+
+           work_with_us_title: "Travailler avec nous",
+work_with_us_intro: "Nous collaborons avec des particuliers et des organisations qui valorisent un accompagnement clair et un soutien éthique à la mobilité internationale.",
+work_with_us_subtitle: "Si vous êtes intéressé par une collaboration, partagez votre idée ci-dessous.",
+country_location: "Pays / Localisation",
+type_of_collaboration: "Type de collaboration",
+message_proposal: "Message / Proposition",
+work_form_note: "Nous examinons attentivement les demandes de collaboration et répondrons en cas de compatibilité potentielle.",
+
+
                 copyright: "© 2026 TO Abroad. Tous droits réservés.",
                 footer_disclaimer: "Votre voyage à l'étranger commence avec le bon accompagnement.",
                 
@@ -2208,6 +2279,43 @@ stat_access: "Access",
         let sliderIndex = 0;
         let aboutSliderIndex = 0;
 
+function setupWorkWithUsForm() {
+    const form = document.getElementById('workWithUsForm');
+    if (!form) return;
+    
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Collect form data
+        const formData = {
+            fullName: form.fullName.value,
+            email: form.email.value,
+            country: form.country.value,
+            collaborationType: form.collaborationType.value,
+            message: form.message.value,
+            timestamp: new Date().toISOString(),
+            formType: 'work-with-us'
+        };
+        
+        // Log to console (for testing)
+        console.log('Work with Us Form Submission:', formData);
+        
+        // Show success message
+        alert(currentLang === 'en' 
+            ? 'Thank you for your collaboration inquiry! We will review it carefully and will respond if there is a potential fit.' 
+            : 'Merci pour votre demande de collaboration ! Nous l\'examinerons attentivement et répondrons en cas de compatibilité potentielle.');
+        
+        // Reset form
+        form.reset();
+        
+        return false;
+    });
+}
+
+
+
+
+
         // Initialize when DOM loads
         document.addEventListener('DOMContentLoaded', function() {
             initSlider();
@@ -2215,6 +2323,7 @@ stat_access: "Access",
             setupNavigation();
             setupLanguageSwitcher();
             setupForm();
+            setupWorkWithUsForm();
             updateTranslations();
             populateServices();
             populateWhoWeSupport();
