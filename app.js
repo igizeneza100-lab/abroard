@@ -1,4 +1,28 @@
-// Language data with all translations
+/**
+ * TO ABROAD - Complete JavaScript
+ * Connects frontend site with Worker backend
+ */
+
+// ============================================================================
+// CONFIGURATION
+// ============================================================================
+const CONFIG = {
+    // Worker API URL (Replace with your actual Worker URL)
+    WORKER_URL: 'https://toabroad-api.workers.dev',
+    
+    // Fallback URLs if Worker fails
+    FALLBACK_ENABLED: true,
+    
+    // Timeout for API calls (10 seconds)
+    API_TIMEOUT: 10000,
+    
+    // Debug mode
+    DEBUG: true
+};
+
+// ============================================================================
+// TRANSLATIONS (Matching your site)
+// ============================================================================
 const translations = {
     en: {
         // Navigation
@@ -8,15 +32,66 @@ const translations = {
         opportunities: "Opportunities",
         about: "About",
         contact: "Contact",
+        work_with_us: "Work with Us",
         
         // Hero Section
-        hero_title: "Explore Opportunities Worldwide 🌍",
-        hero_subtitle: "Discover countries where your profile fits best for study, work, or relocation.",
         dream_title: "Dreaming of Life Abroad?",
-        dream_subtitle: "To Abroad Helps You Study, Work, and Relocate Worldwide — With Confidence.",
+        dream_subtitle: "TO Abroad Helps You Study, Work, and Relocate Worldwide — With Confidence.",
         start_journey: "Start Your Journey Now",
-        form_info: "Fill the form and our team will contact you quickly.",
         chat_whatsapp: "Chat on WhatsApp",
+        
+        // Slider
+        slide1: "Study Abroad Opportunities",
+        slide2: "Work & Training Programs",
+        slide3: "Visa & Relocation Guidance",
+        slide4: "Scholarship Guidance",
+        
+        // Country Cards
+        countries_title: "Explore Our 13+ Destination Countries",
+        scroll_hint: "Drag or use arrows to explore",
+        country_germany: "Germany",
+        germany_programs: "Tuition-free Universities",
+        country_switzerland: "Switzerland",
+        switzerland_programs: "Hospitality Excellence",
+        country_france: "France",
+        france_programs: "Affordable Education",
+        country_italy: "Italy",
+        italy_programs: "Art & Design Schools",
+        country_netherlands: "Netherlands",
+        netherlands_programs: "English-Taught Programs",
+        country_spain: "Spain",
+        spain_programs: "Language & Culture",
+        country_uk: "United Kingdom",
+        uk_programs: "Global Universities",
+        country_canada: "Canada",
+        canada_programs: "PR Pathways",
+        country_usa: "USA",
+        usa_programs: "Top Universities Worldwide",
+        country_denmark: "Denmark",
+        denmark_programs: "English-Friendly Programs",
+        country_russia: "Russia",
+        russia_programs: "Affordable STEM Programs",
+        country_finland: "Finland",
+        finland_programs: "World-Class Education",
+        country_poland: "Poland",
+        poland_programs: "Growing EU Hub",
+        
+        // Stats
+        stat_universities: "Univ",
+        stat_postgrad: "Post-Grad",
+        stat_salary: "Salary",
+        stat_placement: "Placement",
+        stat_tuition: "Tuition/Year",
+        stat_work: "Work Visa",
+        stat_programs: "Programs",
+        stat_courses: "Courses",
+        stat_search: "Job Search",
+        stat_cert: "Certified",
+        stat_ranking: "Ranking",
+        stat_graduate: "Graduate",
+        stat_months: "Months",
+        stat_approval: "Approval",
+        stat_access: "Access",
         
         // Success Stories
         success_stories: "Success Stories",
@@ -51,59 +126,85 @@ const translations = {
         
         // Opportunities
         opportunities_title: "Opportunities Abroad",
-        opportunity_intro_title: "What \"Opportunity Abroad\" Means",
-        opportunity_intro_text: "<strong>Opportunity Is Not One Thing</strong><br>Opportunity abroad does not only mean studying or working.<br>It can mean:",
-        opportunity_intro_li1: "Relocating through education",
-        opportunity_intro_li2: "Exploring through short-term programs or visits",
-        opportunity_intro_li3: "Gaining exposure through training or fellowships",
-        opportunity_intro_li4: "Positioning yourself for long-term opportunities",
+        opportunities_subtitle: "Moving abroad is not one single path.<br>People relocate through study, training, exposure programs, visits, and structured opportunities — depending on their goal, profile, and timing.",
+        explore_options: "Explore Your Options",
+        opportunity_intro_title: "Opportunity Is Not One Thing",
+        opportunity_intro_text: "Opportunity abroad does not only mean studying or working.<br>It can mean:",
+        opportunity_intro_li1: "relocating through education",
+        opportunity_intro_li2: "exploring through short-term programs or visits",
+        opportunity_intro_li3: "gaining exposure through training or fellowships",
+        opportunity_intro_li4: "positioning yourself for long-term opportunities",
         opportunity_intro_closing: "The right path depends on where you are now and what you are aiming for.",
         types_opportunities: "Types of Opportunities",
+        type1_title: "Education-Based Pathways",
+        type1_desc: "Academic programs that allow relocation through structured learning, often opening doors to long-term stay and experience.",
+        type2_title: "Training & Exposure Pathways",
+        type2_desc: "Programs focused on skills, professional exposure, or hands-on learning, sometimes used as a stepping stone to relocation.",
+        type3_title: "Visit & Short-Term Pathways",
+        type3_desc: "Opportunities that allow individuals to enter a country for exploration, orientation, or short programs before making long-term decisions.",
+        type4_title: "Funded & Supported Pathways",
+        type4_desc: "Some opportunities include funding or financial support connected to education, training, or institutional programs.",
         regions_title: "Regions Where Opportunities Commonly Exist",
-        preparation_title: "Why Preparation Matters",
-        preparation_text: "<strong>Opportunity Favors the Prepared</strong><br>Opportunities rarely appear fully formed.<br>They are accessed through preparation, clarity, and correct positioning.",
-        preparation_support: "<strong>We guide and support:</strong>",
-        preparation_li1: "Understanding which pathway fits your goal",
-        preparation_li2: "Preparing documents and profiles",
-        preparation_li3: "Planning the right sequence of steps",
-        preparation_li4: "Avoiding common mistakes",
-        preparation_applies: "This applies whether you aim to:<br>study • visit • train • or relocate long-term",
-        our_role_title: "Our Role",
-        our_role_text: "<strong>We Don't Push One Route</strong><br>We don't push everyone toward the same destination or method.<br>Our role is to:",
-        our_role_li1: "Listen to your goal",
-        our_role_li2: "Explain available pathways",
-        our_role_li3: "Help you choose wisely",
-        our_role_li4: "Guide preparation step by step",
-        opportunities_cta_title: "Not Sure Which Path Fits You?",
-        opportunities_cta_desc: "You don't need to have everything figured out, TOabroad is here for you<br>Start with a conversation.",
+        region1_title: "Europe",
+        region1_desc: "Structured systems supporting education, training, visits, and long-term relocation pathways.",
+        region2_title: "Asia",
+        region2_desc: "Academic, training, and institution-supported opportunities offering exposure and mobility options.",
+        region3_title: "Middle East",
+        region3_desc: "Visit, work-related, and exposure-based opportunities in selected sectors and environments.",
+        region4_title: "Africa",
+        region4_desc: "Regional programs, fellowships, training, and mobility opportunities across selected countries.",
+        region5_title: "North America",
+        region5_desc: "Some pathways may exist depending on profile and timing, though access is more limited and selective.",
+        preparation_title: "Opportunity Favors the Prepared",
+        preparation_intro: "Opportunities rarely appear fully formed.<br>They are accessed through preparation, clarity, and correct positioning.",
+        we_guide_title: "We guide and support:",
+        guide1: "understanding which pathway fits your goal",
+        guide2: "preparing documents and profiles",
+        guide3: "planning the right sequence of steps",
+        guide4: "avoiding common mistakes",
+        preparation_applies: "This applies whether you aim to: <strong>study, visit, train, or relocate long-term</strong>",
+        get_guidance: "Get Guidance",
+        our_role_title: "We Don't Push One Route",
+        our_role_desc: "We don't push everyone toward the same destination or method.<br>Our role is to:",
+        role1: "Listen to Your Goal",
+        role1_desc: "Understand your unique situation and aspirations",
+        role2: "Explain Available Pathways",
+        role2_desc: "Present clear options with their requirements and possibilities",
+        role3: "Help You Choose Wisely",
+        role3_desc: "Guide you toward the most suitable path for your profile",
+        role4: "Guide Preparation Step by Step",
+        role4_desc: "Support you through each stage of the process",
+        final_cta_title: "Not Sure Which Path Fits You?",
+        final_cta_desc: "You don't need to have everything figured out, TOabroad is here for you<br>Start with a conversation.",
         talk_to_us: "Talk to Us",
         
         // About
-        about_title: "Meet Our Team",
-        different_title: "What Makes TOabroad Different",
-        different_subtitle: "Why We're the Right Choice for You",
-        different_text: "Choosing TOabroad means partnering with a team that truly understands your dreams and guides you every step of the way. We combine experience, transparency, and real global connections to help you achieve your goal of working, studying, or settling abroad with confidence.",
+        about_title: "About TO Abroad",
+        different_title: "What Makes TO Abroad Different",
+        different_text: "Choosing TO Abroad means partnering with a team that truly understands your dreams and guides you every step of the way. We combine experience, transparency, and real global connections to help you achieve your goal of working, studying, or settling abroad with confidence.",
+        different1: "Personalized Guidance",
+        different1_desc: "No rigid packages, only customized support that adapts to your unique situation.",
+        different2: "Global Network",
+        different2_desc: "Access to opportunities across multiple countries through our established connections.",
+        different3: "End-to-End Support",
+        different3_desc: "From initial consultation to arrival and settlement, we're with you at every step.",
         
         // Contact
         contact_title: "Contact Us",
         contact_intro: "If you have questions about moving abroad, preparation, or next steps, you're welcome to reach out.<br>We believe conversations should be clear, calm, and helpful.",
         primary_contact: "Primary Contact — Online",
         primary_contact_desc: "Fill out our contact form and we'll get back to you within 24 hours with personalized guidance.",
+        contact_form: "📝 Contact Form",
         quick_contact: "Quick Contact — WhatsApp",
         quick_contact_desc: "Prefer WhatsApp? You can reach us directly on WhatsApp for quick questions or initial guidance.",
-        what_happens: "What Happens Next",
-        what_happens_desc: "<strong>What Happens After You Contact Us</strong>",
-        process_step1: "We review your message",
-        process_step2: "We understand your objective",
-        process_step3: "We guide you on the appropriate next steps",
-        process_note: "Simple, clear, and focused on your needs.",
-        local_access: "Local Access Points",
-        local_access_desc: "In some locations, we work with trusted local partners who can provide initial guidance and document support.<br>These access points are designed to assist with orientation and coordination.<br>All application processes are managed centrally.",
-        contact_final_title: "Start with a Conversation",
-        contact_final_desc: "You don't need to have everything figured out.<br>We're here to help you understand what's possible and how to move forward.",
         message_whatsapp: "Message on WhatsApp",
-        contact_form: "📝 Contact Form",
-        book_now: "Book Now (Start Your Journey Now)",
+        
+        // Footer
+        navigation: "Navigation",
+        get_in_touch: "Get In Touch",
+        hours: "Mon-Fri: 9:00 AM - 6:00 PM CET",
+        copyright: "© 2026 TO Abroad. All rights reserved.",
+        footer_disclaimer: "Your journey abroad starts with the right guidance.",
         
         // Modal
         modal_title: "Book a Consultation",
@@ -120,7 +221,25 @@ const translations = {
         topic4: "Relocation",
         topic5: "Not sure yet",
         message_label: "Message",
-        send_message: "Send Message"
+        send_message: "Send Message",
+        
+        // Work with Us Form
+        work_with_us_title: "Work With Us",
+        work_with_us_intro: "We collaborate with individuals and organizations who value clear guidance and ethical international mobility support.",
+        work_with_us_subtitle: "If you're interested in working together, share your idea below.",
+        country_location: "Country / Location",
+        type_of_collaboration: "Type of Collaboration",
+        message_proposal: "Message / Proposal",
+        work_form_note: "We review collaboration inquiries carefully and will respond if there is a potential fit.",
+        
+        // API Messages
+        submitting: "Submitting...",
+        success_submission: "Thank you! Your submission has been received.",
+        error_submission: "Error submitting. Please try again.",
+        loading_testimonials: "Loading success stories...",
+        no_testimonials: "No testimonials available yet.",
+        network_error: "Network error. Please try again.",
+        form_required: "Please fill in all required fields."
     },
     
     fr: {
@@ -131,15 +250,66 @@ const translations = {
         opportunities: "Opportunités",
         about: "À propos",
         contact: "Contact",
+        work_with_us: "Travailler avec nous",
         
         // Hero Section
-        hero_title: "Explorez les Opportunités Mondiales 🌍",
-        hero_subtitle: "Découvrez les pays où votre profil correspond le mieux pour étudier, travailler ou vous installer.",
         dream_title: "Vous rêvez de vivre à l'étranger ?",
-        dream_subtitle: "To Abroad vous aide à étudier, travailler et vous installer dans le monde entier — en toute confiance.",
+        dream_subtitle: "TO Abroad vous aide à étudier, travailler et vous installer dans le monde entier — en toute confiance.",
         start_journey: "Commencez votre voyage maintenant",
-        form_info: "Remplissez le formulaire et notre équipe vous contactera rapidement.",
         chat_whatsapp: "Discuter sur WhatsApp",
+        
+        // Slider
+        slide1: "Opportunités d'études à l'étranger",
+        slide2: "Programmes de travail et formation",
+        slide3: "Conseils Visa & Relocalisation",
+        slide4: "Conseils en Bourses",
+        
+        // Country Cards
+        countries_title: "Explorez nos 13+ pays de destination",
+        scroll_hint: "Faites glisser ou utilisez les flèches pour explorer",
+        country_germany: "Allemagne",
+        germany_programs: "Universités sans frais de scolarité",
+        country_switzerland: "Suisse",
+        switzerland_programs: "Excellence en Hôtellerie",
+        country_france: "France",
+        france_programs: "Éducation abordable",
+        country_italy: "Italie",
+        italy_programs: "Écoles d'art et de design",
+        country_netherlands: "Pays-Bas",
+        netherlands_programs: "Programmes enseignés en anglais",
+        country_spain: "Espagne",
+        spain_programs: "Langue et culture",
+        country_uk: "Royaume-Uni",
+        uk_programs: "Universités mondiales",
+        country_canada: "Canada",
+        canada_programs: "Voies de résidence permanente",
+        country_usa: "États-Unis",
+        usa_programs: "Meilleures universités mondiales",
+        country_denmark: "Danemark",
+        denmark_programs: "Programmes anglophones",
+        country_russia: "Russie",
+        russia_programs: "Programmes STEM abordables",
+        country_finland: "Finlande",
+        finland_programs: "Éducation de classe mondiale",
+        country_poland: "Pologne",
+        poland_programs: "Pôle européen en croissance",
+        
+        // Stats
+        stat_universities: "Univ",
+        stat_postgrad: "Post-Grad",
+        stat_salary: "Salaire",
+        stat_placement: "Placement",
+        stat_tuition: "Frais scolarité",
+        stat_work: "Visa travail",
+        stat_programs: "Programmes",
+        stat_courses: "Cours",
+        stat_search: "Recherche emploi",
+        stat_cert: "Certifié",
+        stat_ranking: "Classement",
+        stat_graduate: "Diplômé",
+        stat_months: "Mois",
+        stat_approval: "Approbation",
+        stat_access: "Accès",
         
         // Success Stories
         success_stories: "Histoires de Réussite",
@@ -174,59 +344,85 @@ const translations = {
         
         // Opportunities
         opportunities_title: "Opportunités à l'Étranger",
-        opportunity_intro_title: "Ce que signifie \"Opportunité à l'Étranger\"",
-        opportunity_intro_text: "<strong>L'opportunité n'est pas une seule chose</strong><br>Une opportunité à l'étranger ne signifie pas seulement étudier ou travailler.<br>Cela peut signifier :",
-        opportunity_intro_li1: "Se relocaliser par l'éducation",
-        opportunity_intro_li2: "Explorer via des programmes ou visites de courte durée",
-        opportunity_intro_li3: "Acquérir de l'expérience par la formation ou les bourses",
-        opportunity_intro_li4: "Se positionner pour des opportunités à long terme",
+        opportunities_subtitle: "Déménager à l'étranger n'est pas un chemin unique.<br>Les gens se relocalisent par des études, des formations, des programmes d'exposition, des visites et des opportunités structurées — en fonction de leur objectif, profil et calendrier.",
+        explore_options: "Explorer vos options",
+        opportunity_intro_title: "L'opportunité n'est pas une seule chose",
+        opportunity_intro_text: "Une opportunité à l'étranger ne signifie pas seulement étudier ou travailler.<br>Cela peut signifier :",
+        opportunity_intro_li1: "se relocaliser par l'éducation",
+        opportunity_intro_li2: "explorer via des programmes ou visites de courte durée",
+        opportunity_intro_li3: "acquérir de l'expérience par la formation ou les bourses",
+        opportunity_intro_li4: "se positionner pour des opportunités à long terme",
         opportunity_intro_closing: "Le bon chemin dépend de là où vous êtes maintenant et de ce que vous visez.",
-        types_opportunities: "Types d'Opportunités",
+        types_opportunities: "Types d'opportunités",
+        type1_title: "Parcours basés sur l'éducation",
+        type1_desc: "Programmes académiques permettant une relocalisation par un apprentissage structuré, ouvrant souvent la porte à un séjour et une expérience à long terme.",
+        type2_title: "Parcours de formation et d'exposition",
+        type2_desc: "Programmes axés sur les compétences, l'exposition professionnelle ou l'apprentissage pratique, parfois utilisés comme tremplin vers la relocalisation.",
+        type3_title: "Parcours de visite et court terme",
+        type3_desc: "Opportunités permettant aux individus d'entrer dans un pays pour l'exploration, l'orientation ou des programmes courts avant de prendre des décisions à long terme.",
+        type4_title: "Parcours financés et soutenus",
+        type4_desc: "Certaines opportunités incluent un financement ou un soutien financier lié à l'éducation, la formation ou des programmes institutionnels.",
         regions_title: "Régions où les opportunités existent couramment",
-        preparation_title: "Pourquoi la préparation compte",
-        preparation_text: "<strong>L'opportunité favorise les préparés</strong><br>Les opportunités apparaissent rarement pleinement formées.<br>Elles sont accessibles par la préparation, la clarté et le positionnement correct.",
-        preparation_support: "<strong>Nous guidons et soutenons :</strong>",
-        preparation_li1: "Comprendre quelle voie correspond à votre objectif",
-        preparation_li2: "Préparer les documents et profils",
-        preparation_li3: "Planifier la bonne séquence d'étapes",
-        preparation_li4: "Éviter les erreurs courantes",
-        preparation_applies: "Cela s'applique que vous visiez à :<br>étudier • visiter • vous former • ou vous installer à long terme",
-        our_role_title: "Notre Rôle",
-        our_role_text: "<strong>Nous ne poussons pas une seule route</strong><br>Nous ne poussons pas tout le monde vers la même destination ou méthode.<br>Notre rôle est de :",
-        our_role_li1: "Écouter votre objectif",
-        our_role_li2: "Expliquer les voies disponibles",
-        our_role_li3: "Vous aider à choisir judicieusement",
-        our_role_li4: "Guider la préparation étape par étape",
-        opportunities_cta_title: "Vous n'êtes pas sûr du chemin qui vous convient ?",
-        opportunities_cta_desc: "Vous n'avez pas besoin de tout comprendre, TOabroad est là pour vous<br>Commencez par une conversation.",
+        region1_title: "Europe",
+        region1_desc: "Systèmes structurés soutenant l'éducation, la formation, les visites et les voies de relocalisation à long terme.",
+        region2_title: "Asie",
+        region2_desc: "Opportunités académiques, de formation et soutenues par des institutions offrant des options d'exposition et de mobilité.",
+        region3_title: "Moyen-Orient",
+        region3_desc: "Opportunités de visite, liées au travail et basées sur l'exposition dans des secteurs et environnements sélectionnés.",
+        region4_title: "Afrique",
+        region4_desc: "Programmes régionaux, bourses, formation et opportunités de mobilité dans certains pays.",
+        region5_title: "Amérique du Nord",
+        region5_desc: "Certaines voies peuvent exister selon le profil et le calendrier, bien que l'accès soit plus limité et sélectif.",
+        preparation_title: "L'opportunité favorise les préparés",
+        preparation_intro: "Les opportunités apparaissent rarement pleinement formées.<br>Elles sont accessibles par la préparation, la clarté et le positionnement correct.",
+        we_guide_title: "Nous guidons et soutenons :",
+        guide1: "comprendre quelle voie correspond à votre objectif",
+        guide2: "préparer les documents et profils",
+        guide3: "planifier la bonne séquence d'étapes",
+        guide4: "éviter les erreurs courantes",
+        preparation_applies: "Cela s'applique que vous visiez à : <strong>étudier, visiter, vous former ou vous installer à long terme</strong>",
+        get_guidance: "Obtenir des conseils",
+        our_role_title: "Nous ne poussons pas une seule voie",
+        our_role_desc: "Nous ne poussons pas tout le monde vers la même destination ou méthode.<br>Notre rôle est de :",
+        role1: "Écouter votre objectif",
+        role1_desc: "Comprendre votre situation unique et vos aspirations",
+        role2: "Expliquer les voies disponibles",
+        role2_desc: "Présenter des options claires avec leurs exigences et possibilités",
+        role3: "Vous aider à choisir judicieusement",
+        role3_desc: "Vous guider vers le chemin le plus adapté à votre profil",
+        role4: "Guider la préparation étape par étape",
+        role4_desc: "Vous accompagner à chaque étape du processus",
+        final_cta_title: "Vous ne savez pas quelle voie vous convient ?",
+        final_cta_desc: "Vous n'avez pas besoin de tout comprendre, TOabroad est là pour vous<br>Commencez par une conversation.",
         talk_to_us: "Parlez-nous",
         
         // About
-        about_title: "Rencontrez Notre Équipe",
-        different_title: "Ce qui rend TOabroad différent",
-        different_subtitle: "Pourquoi nous sommes le bon choix pour vous",
-        different_text: "Choisir TOabroad signifie s'associer à une équipe qui comprend vraiment vos rêves et vous guide à chaque étape. Nous combinons expérience, transparence et véritables connexions mondiales pour vous aider à atteindre votre objectif de travailler, étudier ou vous installer à l'étranger avec confiance.",
+        about_title: "À propos de TO Abroad",
+        different_title: "Ce qui rend TO Abroad différent",
+        different_text: "Choisir TO Abroad signifie s'associer à une équipe qui comprend vraiment vos rêves et vous guide à chaque étape. Nous combinons expérience, transparence et véritables connexions mondiales pour vous aider à atteindre votre objectif de travailler, étudier ou vous installer à l'étranger avec confiance.",
+        different1: "Conseils Personnalisés",
+        different1_desc: "Pas de forfaits rigides, seulement un soutien personnalisé qui s'adapte à votre situation unique.",
+        different2: "Réseau Mondial",
+        different2_desc: "Accès à des opportunités dans plusieurs pays grâce à nos connexions établies.",
+        different3: "Soutien de Bout en Bout",
+        different3_desc: "De la consultation initiale à l'arrivée et à l'installation, nous sommes avec vous à chaque étape.",
         
         // Contact
         contact_title: "Contactez-nous",
         contact_intro: "Si vous avez des questions sur le déménagement à l'étranger, la préparation ou les prochaines étapes, vous êtes invités à nous contacter.<br>Nous croyons que les conversations doivent être claires, calmes et utiles.",
         primary_contact: "Contact Principal — En ligne",
         primary_contact_desc: "Remplissez notre formulaire de contact et nous vous répondrons dans les 24 heures avec un accompagnement personnalisé.",
+        contact_form: "📝 Formulaire de Contact",
         quick_contact: "Contact Rapide — WhatsApp",
         quick_contact_desc: "Vous préférez WhatsApp ? Vous pouvez nous joindre directement sur WhatsApp pour des questions rapides ou un premier accompagnement.",
-        what_happens: "Ce qui se passe ensuite",
-        what_happens_desc: "<strong>Ce qui se passe après nous avoir contactés</strong>",
-        process_step1: "Nous examinons votre message",
-        process_step2: "Nous comprenons votre objectif",
-        process_step3: "Nous vous guidons sur les prochaines étapes appropriées",
-        process_note: "Simple, clair et centré sur vos besoins.",
-        local_access: "Points d'Accès Locaux",
-        local_access_desc: "Dans certains endroits, nous travaillons avec des partenaires locaux de confiance qui peuvent fournir un accompagnement initial et un soutien documentaire.<br>Ces points d'accès sont conçus pour aider à l'orientation et à la coordination.<br>Tous les processus de demande sont gérés centralement.",
-        contact_final_title: "Commencez par une conversation",
-        contact_final_desc: "Vous n'avez pas besoin de tout comprendre.<br>Nous sommes là pour vous aider à comprendre ce qui est possible et comment avancer.",
         message_whatsapp: "Message sur WhatsApp",
-        contact_form: "📝 Formulaire de Contact",
-        book_now: "Réserver maintenant (Commencez votre voyage maintenant)",
+        
+        // Footer
+        navigation: "Navigation",
+        get_in_touch: "Contactez-nous",
+        hours: "Lun-Ven: 9h00 - 18h00 CET",
+        copyright: "© 2026 TO Abroad. Tous droits réservés.",
+        footer_disclaimer: "Votre voyage à l'étranger commence avec le bon accompagnement.",
         
         // Modal
         modal_title: "Réserver une Consultation",
@@ -243,561 +439,289 @@ const translations = {
         topic4: "Relocalisation",
         topic5: "Pas encore sûr",
         message_label: "Message",
-        send_message: "Envoyer le message"
+        send_message: "Envoyer le message",
+        
+        // Work with Us Form
+        work_with_us_title: "Travailler avec nous",
+        work_with_us_intro: "Nous collaborons avec des particuliers et des organisations qui valorisent un accompagnement clair et un soutien éthique à la mobilité internationale.",
+        work_with_us_subtitle: "Si vous êtes intéressé par une collaboration, partagez votre idée ci-dessous.",
+        country_location: "Pays / Localisation",
+        type_of_collaboration: "Type de collaboration",
+        message_proposal: "Message / Proposition",
+        work_form_note: "Nous examinons attentivement les demandes de collaboration et répondrons en cas de compatibilité potentielle.",
+        
+        // API Messages
+        submitting: "Envoi en cours...",
+        success_submission: "Merci ! Votre soumission a été reçue.",
+        error_submission: "Erreur d'envoi. Veuillez réessayer.",
+        loading_testimonials: "Chargement des témoignages...",
+        no_testimonials: "Aucun témoignage disponible pour le moment.",
+        network_error: "Erreur réseau. Veuillez réessayer.",
+        form_required: "Veuillez remplir tous les champs obligatoires."
     }
 };
 
-// Dynamic content data
-const servicesData = [
-    {
-        image: "https://thetoabroad.com/images/new/Opportunity.jpg",
-        icon: "",
-        title: { en: "Study Abroad Guidance", fr: "Orientation Études à l'Étranger" },
-        desc: { en: "Guidance for individuals planning to pursue international education.", fr: "Conseils pour les personnes prévoyant de poursuivre des études internationales." },
-        support: {
-            en: ["Program and university direction", "Admission application guidance", "Academic document preparation support", "English-taught program pathways", "Funding and scholarship guidance"],
-            fr: ["Orientation programme et université", "Aide à la demande d'admission", "Soutien à la préparation de documents académiques", "Parcours de programmes enseignés en anglais", "Conseils sur le financement et les bourses"]
-        },
-        focus: { en: "This service focuses on clarity, preparation, and correct application steps.", fr: "Ce service se concentre sur la clarté, la préparation et les étapes d'application correctes." }
-    },
-    {
-        image: "https://thetoabroad.com/images/new/opportunities1.jpg",
-        icon: "",
-        title: { en: "Visa & Relocation Guidance", fr: "Conseils Visa & Relocalisation" },
-        desc: { en: "Structured guidance for visa preparation and relocation steps.", fr: "Conseils structurés pour la préparation des visas et les étapes de relocalisation." },
-        support: {
-            en: ["Explanation of visa requirements", "Guidance on required documents", "Appointment preparation", "Pre-departure preparation support"],
-            fr: ["Explication des exigences de visa", "Conseils sur les documents requis", "Préparation aux rendez-vous", "Soutien à la préparation avant le départ"]
-        },
-        focus: { en: "This service ensures you approach this stage with confidence.", fr: "Ce service vous permet d'aborder cette étape avec confiance." }
-    },
-    {
-        image: "https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/42.png",
-        icon: "",
-        title: { en: "Document Guidance", fr: "Conseils en Documents" },
-        desc: { en: "Guidance on preparing key documents for applications and visas.", fr: "Conseils pour préparer les documents clés pour les demandes et visas." },
-        support: {
-            en: ["Document checklist creation", "Guidance on required certifications", "Translation assistance guidance", "Review support for key documents"],
-            fr: ["Création de liste de documents", "Conseils sur les certifications requises", "Aide à la traduction", "Vérification des documents clés"]
-        },
-        focus: { en: "This service helps ensure your documents meet the required standards.", fr: "Ce service aide à garantir que vos documents répondent aux normes requises." }
-    },
-    {
-        image: "https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/43.png",
-        icon: "",
-        title: { en: "Application Submission Support", fr: "Soutien à la Soumission de Demande" },
-        desc: { en: "Support for submitting applications correctly and on time.", fr: "Soutien pour soumettre les demandes correctement et à temps." },
-        support: {
-            en: ["Application review guidance", "Submission timeline planning", "Follow-up coordination", "Interview preparation support"],
-            fr: ["Conseils de vérification de demande", "Planification du calendrier de soumission", "Coordination du suivi", "Préparation aux entretiens"]
-        },
-        focus: { en: "This service helps you submit strong, complete applications.", fr: "Ce service vous aide à soumettre des demandes solides et complètes." }
-    }
-];
-
-const whoWeSupportData = [
-    { 
-        image: "https://thetoabroad.com/images/new/Study.jpg", 
-        title: { en: "Students planning to study abroad", fr: "Étudiants prévoyant d'étudier à l'étranger" } 
-    },
-    { 
-        image: "https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/44.png", 
-        title: { en: "Individuals exploring work opportunities", fr: "Personnes explorant des opportunités de travail" } 
-    },
-    { 
-        image: "https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/45.png", 
-        title: { en: "Professionals considering international relocation", fr: "Professionnels envisageant une relocalisation internationale" } 
-    },
-    { 
-        image: "https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/46.png", 
-        title: { en: "Individuals and families preparing to move", fr: "Individus et familles se préparant à déménager" } 
-    },
-    { 
-        image: "https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/47.png", 
-        title: { en: "Applicants for short-term programs or visits", fr: "Candidats à des programmes ou visites de courte durée" } 
-    },
-    { 
-        image: "https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/48.png", 
-        title: { en: "Those needing guidance on available pathways", fr: "Ceux ayant besoin de conseils sur les parcours disponibles" } 
-    }
-];
-
-const opportunitiesData = [
-    {
-        image: "https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/49.png",
-        icon: "🎓",
-        title: { en: "Study Programs", fr: "Programmes d'Études" },
-        description: { en: "Undergraduate, graduate, and specialized courses abroad.", fr: "Cours de premier cycle, cycles supérieurs et spécialisés à l'étranger." }
-    },
-    {
-        image: "https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/50.png",
-        icon: "💼",
-        title: { en: "Work & Training", fr: "Travail & Formation" },
-        description: { en: "Professional opportunities and skill development abroad.", fr: "Opportunités professionnelles et développement des compétences à l'étranger." }
-    },
-    {
-        image: "https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/51.png",
-        icon: "🌍",
-        title: { en: "Relocation Pathways", fr: "Voies de Relocalisation" },
-        description: { en: "Long-term settlement options in various countries.", fr: "Options d'installation à long terme dans divers pays." }
-    },
-    {
-        image: "https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/52.png",
-        icon: "✈️",
-        title: { en: "Short-Term Visits", fr: "Visites de Courte Durée" },
-        description: { en: "Explore through programs, visits, or exchanges.", fr: "Explorez à travers des programmes, visites ou échanges." }
-    }
-];
-
-const regionsData = [
-    {
-        icon: "🇪🇺",
-        title: { en: "European Union", fr: "Union Européenne" },
-        description: { en: "Study, work, and relocation opportunities across EU member states.", fr: "Opportunités d'études, de travail et de relocalisation dans les États membres de l'UE." }
-    },
-    {
-        icon: "🇬🇧",
-        title: { en: "United Kingdom", fr: "Royaume-Uni" },
-        description: { en: "Pathways for study, work, and skilled migration.", fr: "Voies d'études, de travail et de migration qualifiée." }
-    },
-    {
-        icon: "🇨🇦",
-        title: { en: "Canada", fr: "Canada" },
-        description: { en: "Immigration and study programs for various profiles.", fr: "Programmes d'immigration et d'études pour divers profils." }
-    },
-    {
-        icon: "🇺🇸",
-        title: { en: "United States", fr: "États-Unis" },
-        description: { en: "Specialized programs and visa options.", fr: "Programmes spécialisés et options de visa." }
-    }
-];
-
-const teamData = [
-    {
-        image: "https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/53.png",
-        name: { en: "SEZERANO Vainqueur", fr: "SEZERANO Vainqueur" },
-        role: { en: "CEO & Founder", fr: "PDG & Fondateur" }
-    },
-    {
-        image: "https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/54.png",
-        name: { en: "Marie K.", fr: "Marie K." },
-        role: { en: "Study Abroad Specialist", fr: "Spécialiste des Études à l'Étranger" }
-    },
-    {
-        image: "https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/55.png",
-        name: { en: "David L.", fr: "David L." },
-        role: { en: "Relocation Coordinator", fr: "Coordinateur de Relocalisation" }
-    },
-    {
-        image: "https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/56.png",
-        name: { en: "Sarah M.", fr: "Sarah M." },
-        role: { en: "Documentation Expert", fr: "Experte en Documentation" }
-    }
-];
-
-const differentPointsData = [
-    {
-        title: { en: "Personalized Approach", fr: "Approche Personnalisée" },
-        description: { en: "We listen to your unique situation and design a plan that fits your goals and background.", fr: "Nous écoutons votre situation unique et concevons un plan adapté à vos objectifs et à votre parcours." }
-    },
-    {
-        title: { en: "Transparent Process", fr: "Processus Transparent" },
-        description: { en: "Clear guidance at every step—no hidden steps or surprises.", fr: "Conseils clairs à chaque étape—pas d'étapes cachées ou de surprises." }
-    },
-    {
-        title: { en: "Realistic Planning", fr: "Planification Réaliste" },
-        description: { en: "We provide honest assessments and achievable timelines based on your profile.", fr: "Nous fournissons des évaluations honnêtes et des calendriers réalisables basés sur votre profil." }
-    },
-    {
-        title: { en: "Continuous Support", fr: "Soutien Continu" },
-        description: { en: "Guidance doesn't stop after initial advice—we're with you throughout your journey.", fr: "L'accompagnement ne s'arrête pas après le premier conseil—nous sommes avec vous tout au long de votre parcours." }
-    }
-];
-
-const accessPointsData = [
-    { 
-        flag: "🇷🇼", 
-        country: { en: "Rwanda", fr: "Rwanda" }, 
-        points: { en: ["Information and orientation", "Document collection support", "Local coordination"], fr: ["Information et orientation", "Aide à la collecte de documents", "Coordination locale"] },
-        whatsapp: { en: "📱 WhatsApp available on request", fr: "📱 WhatsApp disponible sur demande" }
-    },
-    { 
-        flag: "🇺🇬", 
-        country: { en: "Uganda", fr: "Ouganda" }, 
-        points: { en: ["Information sessions", "Initial document guidance"], fr: ["Sessions d'information", "Conseils initiaux sur les documents"] },
-        whatsapp: { en: "📱 WhatsApp available on request", fr: "📱 WhatsApp disponible sur demande" }
-    },
-    { 
-        flag: "🇰🇪", 
-        country: { en: "Kenya", fr: "Kenya" }, 
-        points: { en: ["Orientation meetings", "Document preparation support"], fr: ["Réunions d'orientation", "Soutien à la préparation des documents"] },
-        whatsapp: { en: "📱 WhatsApp available on request", fr: "📱 WhatsApp disponible sur demande" }
-    }
-];
-
-// Current language state
+// ============================================================================
+// STATE MANAGEMENT
+// ============================================================================
 let currentLang = 'en';
+let sliderIndex = 0;
+let aboutSliderIndex = 0;
+let testimonialsLoaded = false;
 
-// Initialize everything
-document.addEventListener('DOMContentLoaded', function() {
-    // Initialize dynamic content
-    updateAllDynamicContent();
+// ============================================================================
+// UTILITY FUNCTIONS
+// ============================================================================
+
+// Enhanced fetch with timeout and error handling
+async function apiFetch(endpoint, options = {}) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), CONFIG.API_TIMEOUT);
     
-    // Initialize subtitle rotation
-    initSubtitles();
+    try {
+        const url = `${CONFIG.WORKER_URL}${endpoint}`;
+        
+        const response = await fetch(url, {
+            ...options,
+            signal: controller.signal,
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+                ...options.headers
+            }
+        });
+        
+        clearTimeout(timeoutId);
+        
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
+        
+        return await response.json();
+        
+    } catch (error) {
+        clearTimeout(timeoutId);
+        
+        if (CONFIG.DEBUG) {
+            console.error(`API Error (${endpoint}):`, error);
+        }
+        
+        if (CONFIG.FALLBACK_ENABLED) {
+            return { success: false, error: error.message, fallback: true };
+        }
+        
+        throw error;
+    }
+}
+
+// Escape HTML to prevent XSS
+function escapeHTML(str) {
+    if (!str) return '';
+    return str.replace(/[&<>"']/g, c =>
+        ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[c])
+    );
+}
+
+// Show notification
+function showNotification(message, type = 'success') {
+    // Remove existing notification
+    const existingNotification = document.getElementById('global-notification');
+    if (existingNotification) {
+        existingNotification.remove();
+    }
     
-    // Initialize country slider
-    initCountrySlider();
+    // Create notification
+    const notification = document.createElement('div');
+    notification.id = 'global-notification';
+    notification.className = `notification notification-${type}`;
+    notification.innerHTML = `
+        <div class="notification-content">
+            ${message}
+            <button class="notification-close">&times;</button>
+        </div>
+    `;
     
-    // Set up navigation
-    setupNavigation();
+    // Add styles if not already present
+    if (!document.querySelector('#notification-styles')) {
+        const styles = document.createElement('style');
+        styles.id = 'notification-styles';
+        styles.textContent = `
+            .notification {
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                z-index: 9999;
+                animation: slideIn 0.3s ease-out;
+            }
+            .notification-content {
+                background: ${type === 'success' ? '#10b981' : '#ef4444'};
+                color: white;
+                padding: 15px 20px;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                min-width: 300px;
+            }
+            .notification-close {
+                background: none;
+                border: none;
+                color: white;
+                font-size: 20px;
+                cursor: pointer;
+                margin-left: 15px;
+            }
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+        `;
+        document.head.appendChild(styles);
+    }
     
-    // Set up language switcher
-    setupLanguageSwitcher();
+    document.body.appendChild(notification);
     
-    // Set up form submission
-    setupForm();
+    // Auto remove after 5 seconds
+    setTimeout(() => {
+        notification.style.animation = 'slideOut 0.3s ease-out';
+        setTimeout(() => notification.remove(), 300);
+    }, 5000);
     
-    // Set up footer navigation
-    setupFooterNavigation();
-});
-
-// Refresh all dynamic content
-function updateAllDynamicContent() {
-    populateServices();
-    populateWhoWeSupport();
-    populateOpportunities();
-    populateRegions();
-    populateTeam();
-    populateDifferentPoints();
-    populateAccessPoints();
+    // Close button
+    notification.querySelector('.notification-close').addEventListener('click', () => {
+        notification.remove();
+    });
 }
 
-// Populate Services
-function populateServices() {
-    const grid = document.getElementById('servicesGrid');
-    if (!grid) return;
-    grid.innerHTML = servicesData.map(service => `
-        <div class="service-card">
-            <div class="service-image"><img src="${service.image}"></div>
-            <div class="service-content">
-                <h3>${service.title[currentLang]}</h3>
-                <p class="service-desc">${service.desc[currentLang]}</p>
-                <div class="support-includes">
-                    <ul>${service.support[currentLang].map(item => `<li>${item}</li>`).join('')}</ul>
-                </div>
-                <p class="service-focus">${service.focus[currentLang]}</p>
-            </div>
-        </div>`).join('');
+// ============================================================================
+// CORE SITE FUNCTIONALITY
+// ============================================================================
+
+// Initialize slider
+function initSlider() {
+    const slides = document.getElementById('slides');
+    const dotsContainer = document.getElementById('sliderDots');
+    
+    if (!slides || !dotsContainer) return;
+    
+    const slideCount = slides.children.length;
+    dotsContainer.innerHTML = '';
+    
+    for (let i = 0; i < slideCount; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'slider-dot';
+        if (i === 0) dot.classList.add('active');
+        dot.addEventListener('click', () => goToSlide(i));
+        dotsContainer.appendChild(dot);
+    }
+    
+    // Auto-slide every 4 seconds
+    setInterval(() => {
+        sliderIndex = (sliderIndex + 1) % slideCount;
+        updateSlider();
+    }, 4000);
 }
 
-// Populate Who We Support
-function populateWhoWeSupport() {
-    const grid = document.getElementById('whoWeSupportGrid');
-    if (!grid) return;
-    grid.innerHTML = whoWeSupportData.map(item => `
-        <div class="support-card">
-            <img src="${item.image}">
-            <h4>${item.title[currentLang]}</h4>
-        </div>`).join('');
+function goToSlide(index) {
+    const slides = document.getElementById('slides');
+    const slideCount = slides.children.length;
+    
+    if (index >= slideCount) sliderIndex = 0;
+    else if (index < 0) sliderIndex = slideCount - 1;
+    else sliderIndex = index;
+    
+    updateSlider();
 }
 
-// Populate Opportunities
-function populateOpportunities() {
-    const grid = document.getElementById('opportunitiesGrid');
-    if (!grid) return;
-    grid.innerHTML = opportunitiesData.map(opportunity => `
-        <div class="opportunity-card">
-            <img src="${opportunity.image}">
-            <div class="opportunity-content">
-                <div class="opportunity-icon">${opportunity.icon}</div>
-                <h4>${opportunity.title[currentLang]}</h4>
-                <p>${opportunity.description[currentLang]}</p>
-            </div>
-        </div>`).join('');
+function updateSlider() {
+    const slides = document.getElementById('slides');
+    const dots = document.querySelectorAll('.slider-dot');
+    
+    if (slides) {
+        slides.style.transform = `translateX(-${sliderIndex * 100}%)`;
+    }
+    
+    dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === sliderIndex);
+    });
 }
 
-// Populate Regions
-function populateRegions() {
-    const grid = document.getElementById('regionsGrid');
-    if (!grid) return;
-    grid.innerHTML = regionsData.map(region => `
-        <div class="region-card">
-            <div class="region-icon">${region.icon}</div>
-            <h4>${region.title[currentLang]}</h4>
-            <p>${region.description[currentLang]}</p>
-        </div>`).join('');
-}
-
-// Populate Team
-function populateTeam() {
-    const grid = document.getElementById('teamGrid');
-    if (!grid) return;
-    grid.innerHTML = teamData.map(member => `
-        <div class="team-member">
-            <img src="${member.image}">
-            <h3>${member.name[currentLang]}</h3>
-            <p>${member.role[currentLang]}</p>
-        </div>`).join('');
-}
-
-// Populate Different Points
-function populateDifferentPoints() {
-    const grid = document.getElementById('differentGrid');
-    if (!grid) return;
-    grid.innerHTML = differentPointsData.map(point => `
-        <div class="different-point">
-            <h4>${point.title[currentLang]}</h4>
-            <p>${point.description[currentLang]}</p>
-        </div>`).join('');
-}
-
-// Populate Access Points
-function populateAccessPoints() {
-    const grid = document.getElementById('accessPointsGrid');
-    if (!grid) return;
-    grid.innerHTML = accessPointsData.map(point => `
-        <div class="access-point-card">
-            <div class="country-flag">${point.flag}</div>
-            <h4>${point.country[currentLang]}</h4>
-            <ul>${point.points[currentLang].map(item => `<li>${item}</li>`).join('')}</ul>
-            <p class="whatsapp-note">${point.whatsapp[currentLang]}</p>
-        </div>`).join('');
+// Country cards scrolling
+function scrollCards(amount) {
+    const container = document.getElementById('countryCards');
+    if (container) {
+        container.scrollBy({
+            left: amount,
+            behavior: 'smooth'
+        });
+    }
 }
 
 // Toggle mobile menu
 function toggleMenu() {
-    const menu = document.getElementById('mobileMenu');
-    if (menu.style.display === 'block') {
+    const menu = document.getElementById('menu');
+    if (menu.style.display === 'flex') {
         menu.style.display = 'none';
     } else {
-        menu.style.display = 'block';
+        menu.style.display = 'flex';
     }
 }
 
-// Setup navigation
-function setupNavigation() {
-    const desktopLinks = document.querySelectorAll('.desktop-nav .nav-link, .mobile-scroll-nav .nav-link');
-    desktopLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
-            const sectionId = this.getAttribute('data-section');
-            showSection(sectionId);
-            
-            desktopLinks.forEach(l => l.classList.remove('active'));
-            this.classList.add('active');
-            
-            document.getElementById('mobileMenu').style.display = 'none';
-        });
-    });
-}
-
-// Setup footer navigation
-function setupFooterNavigation() {
-    const footerLinks = document.querySelectorAll('.footer-links .nav-link');
-    footerLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
-            const sectionId = this.getAttribute('data-section');
-            showSection(sectionId);
-            
-            document.querySelectorAll('.desktop-nav .nav-link, .mobile-scroll-nav .nav-link').forEach(l => {
-                l.classList.remove('active');
-            });
-            document.querySelector(`.desktop-nav .nav-link[data-section="${sectionId}"]`)?.classList.add('active');
-        });
-    });
-}
-
-// Show specific section
+// Show section
 function showSection(sectionId) {
-    const sections = document.querySelectorAll('.content-section');
-    sections.forEach(section => {
+    // Hide all sections
+    document.querySelectorAll('.content-section').forEach(section => {
         section.classList.remove('active');
     });
     
+    // Show target section
     const targetSection = document.getElementById(sectionId);
     if (targetSection) {
         targetSection.classList.add('active');
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-}
-
-// Setup language switcher
-function setupLanguageSwitcher() {
-    const langButtons = document.querySelectorAll('.lang-btn');
-    langButtons.forEach(btn => {
-        btn.addEventListener('click', function() {
-            const lang = this.getAttribute('data-lang');
-            switchLanguage(lang);
-            
-            langButtons.forEach(b => b.classList.remove('active'));
-            this.classList.add('active');
-        });
-    });
-}
-
-// Switch language
-function switchLanguage(lang) {
-    currentLang = lang;
-    const langData = translations[lang];
     
-    // Translate static elements
-    document.querySelectorAll('[data-translate]').forEach(element => {
-        const key = element.getAttribute('data-translate');
-        if (langData[key]) {
-            if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
-                element.placeholder = langData[key];
-            } else {
-                element.innerHTML = langData[key];
-            }
+    // Close mobile menu
+    document.getElementById('menu').style.display = 'none';
+    
+    // Load testimonials when viewing success stories
+    if (sectionId === 'home' && !testimonialsLoaded) {
+        loadTestimonials();
+    }
+}
+
+// ============================================================================
+// WORKER API INTEGRATION
+// ============================================================================
+
+// Load testimonials from Worker
+async function loadTestimonials() {
+    try {
+        const data = await apiFetch('/api/testimonials');
+        
+        if (data.success && data.testimonials && data.testimonials.length > 0) {
+            updateTestimonialsUI(data.testimonials);
+            testimonialsLoaded = true;
+        } else if (data.fallback) {
+            // Use hardcoded testimonials as fallback
+            useHardcodedTestimonials();
         }
-    });
-    
-    // Update dynamic content
-    updateAllDynamicContent();
-    
-    // Restart subtitles in the new language
-    initSubtitles();
+    } catch (error) {
+        console.error('Failed to load testimonials:', error);
+        useHardcodedTestimonials();
+    }
 }
 
-// Subtitle rotation
-function initSubtitles() {
-    const subtitles = {
-        en: [
-            "Study abroad made simple ",
-            "Work opportunities worldwide ",
-            "Relocate with confidence ",
-            "Trusted guidance step by step ",
-            "Your future starts today "
-        ],
-        fr: [
-            "Étudier à l'étranger simplifié ✈️",
-            "Opportunités de travail mondiales 💼",
-            "Installez-vous en toute confiance 🌍",
-            "Accompagnement de confiance étape par étape ✅",
-            "Votre futur commence aujourd'hui 🚀"
-        ]
-    };
-
-    const track = document.getElementById('subtitlesTrack');
-    if (!track) return;
+// Update testimonials UI with data from Worker
+function updateTestimonialsUI(testimonials) {
+    const testimonialsGrid = document.querySelector('.testimonials-grid');
+    if (!testimonialsGrid) return;
     
-    track.innerHTML = '';
-    
-    subtitles[currentLang].forEach((text, i) => {
-        const line = document.createElement('div');
-        line.className = 'subtitle-line';
-        line.textContent = text;
-        if (i === 0) line.classList.add('active');
-        track.appendChild(line);
-    });
-
-    const lines = document.querySelectorAll('.subtitle-line');
-    if (lines.length === 0) return;
-    
-    let current = 0;
-
-    if (window.subtitleInterval) {
-        clearInterval(window.subtitleInterval);
-    }
-
-    window.subtitleInterval = setInterval(() => {
-        lines[current].classList.remove('active');
-        current = (current + 1) % subtitles[currentLang].length;
-        lines[current].classList.add('active');
-    }, 3500);
-}
-
-// Country slider
-function initCountrySlider() {
-    const countries = [
-        { name: "Italy", image: "https://m.media-amazon.com/images/I/41NotqJk87L._AC_UF894,1000_QL80_.jpg" },
-        { name: "Germany", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRG9KUhsTGBBoqQ7UQT0b4xRJ-5Td68nOi37g&s" },
-        { name: "France", image: "https://thumbs.dreamstime.com/b/france-flag-texture-background-wave-silk-159396328.jpg" },
-        { name: "Switzerland", image: "https://t3.ftcdn.net/jpg/01/88/35/18/360_F_188351842_K1myEKHTfThn9KNA4DiOfFPRTiZ6MEfX.jpg" },
-        { name: "United Kingdom", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9AWMMkrIGvrBOo7egHV5hA-xRgaPFBInIdw&s" }
-    ];
-
-    const slideArea = document.getElementById('countrySlideArea');
-    const dotsArea = document.getElementById('countryDots');
-
-    if (!slideArea || !dotsArea) return;
-
-    let index = 0;
-
-    function renderSlide(i) {
-        slideArea.innerHTML = `
-            <div class="country-image">
-                <img src="${countries[i].image}" alt="${countries[i].name}">
-            </div>
-            <h2 class="country-name">${countries[i].name}</h2>
-        `;
-
-        document.querySelectorAll('.dot').forEach(dot => dot.classList.remove('active'));
-        const targetDot = document.querySelector(`.dot[data-i="${i}"]`);
-        if (targetDot) {
-            targetDot.classList.add('active');
-        }
-    }
-
-    dotsArea.innerHTML = '';
-    
-    countries.forEach((c, i) => {
-        const dot = document.createElement('div');
-        dot.className = 'dot';
-        dot.dataset.i = i;
-        if (i === 0) dot.classList.add('active');
-
-        dot.addEventListener('click', () => {
-            index = i;
-            renderSlide(index);
-        });
-
-        dotsArea.appendChild(dot);
-    });
-
-    renderSlide(0);
-
-    if (window.countrySliderInterval) {
-        clearInterval(window.countrySliderInterval);
-    }
-
-    window.countrySliderInterval = setInterval(() => {
-        index = (index + 1) % countries.length;
-        renderSlide(index);
-    }, 3200);
-}
-
-// Setup form submission
-function setupForm() {
-    const form = document.getElementById('consultationForm');
-    if (!form) return;
-    
-    form.addEventListener('submit', function(e) {
-        e.preventDefault();
-        
-        alert(currentLang === 'en' 
-            ? 'Thank you for your submission! Our team will contact you shortly.' 
-            : 'Merci pour votre soumission ! Notre équipe vous contactera sous peu.');
-        
-        this.reset();
-        
-        const modal = bootstrap.Modal.getInstance(document.getElementById('consultationModal'));
-        if (modal) modal.hide();
-        
-        return false;
-    });
-}
-
-// Close mobile menu when clicking outside
-document.addEventListener('click', function(event) {
-    const mobileMenu = document.getElementById('mobileMenu');
-    const hamburger = document.querySelector('.hamburger');
-    
-    if (mobileMenu && mobileMenu.style.display === 'block' && 
-        hamburger && !mobileMenu.contains(event.target) && 
-        !hamburger.contains(event.target)) {
-        mobileMenu.style.display = 'none';
-    }
-});
+    testimonialsGrid.innerHTML = testimonials.map(testim
