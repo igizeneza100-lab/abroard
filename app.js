@@ -519,7 +519,8 @@ function setupWorkWithUsForm() {
 // ============================================================================
 
 // Initialize when DOM loads
-document.addEventListener('DOMLoaded', function() {
+document.addEventListener('DOMContentLoaded', function() {
+
     console.log('🚀 Initializing TO Abroad site...');
     
     // Initialize core functionality
