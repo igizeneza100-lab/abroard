@@ -607,21 +607,3 @@ document.addEventListener('DOMContentLoaded', function() {
     console.log('✅ Site initialized successfully');
 });
 
-// Fallback if DOMContentLoaded already fired
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-} else {
-    init();
-}
-
-function init() {
-    console.log('🚀 Initializing TO Abroad site...');
-    
-    // Call all initialization functions
-    initSlider();
-    setupForm();
-    setupWorkWithUsForm();
-    loadTestimonials();
-    
-    // Set up other event listeners...
-}
