@@ -1657,7 +1657,7 @@
         <!-- ===== HERO ===== -->
         <div class="hero" style="padding: 40px 0 20px; text-align: center;">
             <h1 style="font-size: 1rem; font-weight: 700; margin-bottom: 2px; color: var(--text);" data-translate="to_abroad_heading">TO Abroad</h1>
-<h2 style="font-size: 2rem; font-weight: 800; margin-bottom: 8px; color: var(--primary);" data-translate="opportunities_main">Opportunities Abroad</h2>
+<h2 style="font-size: 0.8rem; font-weight: 800; margin-bottom: 8px; color: var(--primary);" data-translate="opportunities_main">Opportunities Abroad</h2>
             <p style="font-size: 1rem; color: var(--muted); max-width: 750px; margin: 0 auto 20px; line-height: 1;" data-translate="hero_text">
                 There is more than one way to move abroad.<br>
                 Different paths exist depending on your goals, timing, and profile.
@@ -3040,6 +3040,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </script>
 </body>
 </html>
+
 
 
 
