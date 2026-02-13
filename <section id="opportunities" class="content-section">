@@ -1206,6 +1206,52 @@
 
 
 
+/* FIX OPPORTUNITIES MOBILE SPACING */
+#opportunities .section-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px !important;
+}
+
+@media (max-width: 768px) {
+    #opportunities .section-container {
+        padding: 0 16px !important;
+    }
+    
+    #opportunities .hero {
+        padding: 20px 0 10px !important;
+    }
+    
+    #opportunities h1 {
+        font-size: 1.6rem !important;
+    }
+    
+    #opportunities h2 {
+        font-size: 1.9rem !important;
+    }
+    
+    /* Fix cards touching edges */
+    #opportunities .steps-grid,
+    #opportunities div[style*="display: grid"] {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        width: 100% !important;
+    }
+    
+    /* Remove any negative margins */
+    #opportunities .flexibility-section {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        width: 100% !important;
+        box-sizing: border-box;
+    }
+}
+
+
+
+
+
+
     </style>
 </head>
 
@@ -1666,8 +1712,8 @@
                 <button class="cta-btn cta-primary" onclick="openModal()" style="padding: 14px 36px;">
                     <span data-translate="explore_options_btn">Explore Your Options</span>
                 </button>
-            </div>
-        </div>
+          </div>
+</section>
 
         <!-- ===== OUR PHILOSOPHY ===== -->
         <div class="flexibility-section" style="margin: 60px 0; background: var(--soft); padding: 50px 40px; border-radius: 32px;">
@@ -1683,14 +1729,15 @@
                 <p style="font-size: 1.3rem; font-weight: 700; color: var(--primary-dark); margin-top: 32px;">
                     <span data-translate="philosophy_question">The question is not "Which country?" —<br>it is "Which path fits you right now?"</span>
                 </p>
-            </div>
-        </div>
+           </div>
+</section>
 
         <!-- ===== WHAT WE COVER / TYPES OF OPPORTUNITIES ===== -->
         <div style="margin: 80px 0 40px; text-align: center;">
             <h2 class="section-title" style="margin-bottom: 8px;" data-translate="what_we_cover_title">What We Cover</h2>
             <p style="font-size: 1.3rem; color: var(--muted); margin-bottom: 48px;" data-translate="types_subtitle_main">Types of Opportunities</p>
         </div>
+</section>
 
         <div class="steps-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px;">
             <!-- Education -->
@@ -1699,6 +1746,7 @@
                 <h4 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 12px;" data-translate="type_edu">Education Pathways</h4>
                 <p style="color: var(--muted); line-height: 1.6;" data-translate="type_edu_desc">Structured academic programs that allow individuals to relocate while studying and gaining international experience.</p>
             </div>
+</section>
             <!-- Training -->
             <div class="step-card" style="padding: 32px 24px; text-align: center;">
                 <div style="font-size: 3.2rem; margin-bottom: 16px;">🛠️</div>
@@ -1711,6 +1759,7 @@
                 <h4 style="font-size: 1.4rem; font-weight: 700; margin-bottom: 12px;" data-translate="type_visit">Visit & Exploration</h4>
                 <p style="color: var(--muted); line-height: 1.6;" data-translate="type_visit_desc">Short-term stays that allow individuals to explore a country, understand the environment, and prepare for future steps.</p>
             </div>
+</section>
             <!-- Funded -->
             <div class="step-card" style="padding: 32px 24px; text-align: center;">
                 <div style="font-size: 3.2rem; margin-bottom: 16px;">💰</div>
@@ -1718,13 +1767,14 @@
                 <p style="color: var(--muted); line-height: 1.6;" data-translate="type_funded_desc">Some programs offer financial support connected to education, training, or institutional initiatives.</p>
             </div>
         </div>
+</section>
 
         <!-- ===== WHERE WE LOOK / REGIONS ===== -->
         <div style="margin: 90px 0 30px; text-align: center;">
             <h2 class="section-title" style="margin-bottom: 8px;" data-translate="where_we_look_title">Where We Look</h2>
             <p style="font-size: 1.3rem; color: var(--muted); margin-bottom: 48px;" data-translate="regions_subtitle_main">Regions Where Opportunities Exist</p>
         </div>
-
+</section>
         <div class="steps-grid" style="grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 25px;">
             <!-- Europe -->
             <div class="step-card" style="padding: 28px 20px; text-align: center;">
@@ -1738,18 +1788,21 @@
                 <h4 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 10px;" data-translate="region_asia">Asia</h4>
                 <p style="color: var(--muted); line-height: 1.5;" data-translate="region_asia_desc">Academic and institutional programs offering strong exposure and learning environments.</p>
             </div>
+</section>
             <!-- Middle East -->
             <div class="step-card" style="padding: 28px 20px; text-align: center;">
                 <div style="font-size: 2.8rem; margin-bottom: 12px;">🌙</div>
                 <h4 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 10px;" data-translate="region_middleeast">Middle East</h4>
                 <p style="color: var(--muted); line-height: 1.5;" data-translate="region_middleeast_desc">Visit, work-related, and sector-based opportunities in selected environments.</p>
             </div>
+</section>
             <!-- Africa -->
             <div class="step-card" style="padding: 28px 20px; text-align: center;">
                 <div style="font-size: 2.8rem; margin-bottom: 12px;">🌍</div>
                 <h4 style="font-size: 1.3rem; font-weight: 700; margin-bottom: 10px;" data-translate="region_africa">Africa</h4>
                 <p style="color: var(--muted); line-height: 1.5;" data-translate="region_africa_desc">Regional fellowships, training programs, and mobility opportunities across different countries.</p>
             </div>
+</section>
             <!-- North America -->
             <div class="step-card" style="padding: 28px 20px; text-align: center;">
                 <div style="font-size: 2.8rem; margin-bottom: 12px;">🌎</div>
@@ -1757,7 +1810,7 @@
                 <p style="color: var(--muted); line-height: 1.5;" data-translate="region_northamerica_desc">Selective and competitive pathways depending on profile and timing.</p>
             </div>
         </div>
-
+</section>
         <!-- ===== WHY IT MATTERS / TIMING ===== -->
         <div class="flexibility-section" style="margin: 80px 0; background: linear-gradient(145deg, #faf5ff, #ffffff); padding: 50px 40px; border-radius: 32px; text-align: center;">
             <span style="display: inline-block; font-size: 1rem; font-weight: 600; color: var(--red); letter-spacing: 2px; margin-bottom: 16px; text-transform: uppercase;" data-translate="why_matters_label">Why It Matters</span>
@@ -1771,13 +1824,13 @@
                 </p>
             </div>
         </div>
-
+</section>
         <!-- ===== YOUR APPROACH / ONE PATH AT A TIME ===== -->
         <div style="margin: 80px 0 40px; text-align: center;">
             <h2 class="section-title" style="margin-bottom: 8px;" data-translate="your_approach_title">Your Approach</h2>
             <p style="font-size: 1.5rem; font-weight: 600; color: var(--primary); margin-bottom: 32px;" data-translate="one_path_sub">One Path at a Time</p>
         </div>
-
+</section>
         <div style="background: white; border-radius: 32px; padding: 40px; box-shadow: 0 15px 35px rgba(0,0,0,0.05); margin-bottom: 40px;">
             <p style="font-size: 1.2rem; margin-bottom: 40px; color: var(--text); text-align: center; max-width: 800px; margin-left: auto; margin-right: auto;" data-translate="approach_main">
                 You do not need to follow the same path as everyone else. What matters is choosing the step that makes sense for you now — and building forward from there.
@@ -1793,11 +1846,12 @@
                     <p style="font-weight: 700; font-size: 1.15rem; margin: 0;" data-translate="path_training">Some begin with training or internship routes</p>
                 </div>
             </div>
+</section>
             <p style="font-size: 1.3rem; font-weight: 700; font-style: italic; color: var(--primary-dark); margin-top: 45px; text-align: center;" data-translate="path_conclusion">
                 Each small step can open the next, bigger door
             </p>
         </div>
-
+</section>
         <!-- ===== FINAL CTA ===== -->
         <div style="margin: 80px 0 60px; text-align: center; background: linear-gradient(145deg, var(--primary), var(--primary-dark)); padding: 60px 40px; border-radius: 48px; color: white;">
             <h3 style="font-size: 2.4rem; font-weight: 800; margin-bottom: 20px; color: white;" data-translate="final_cta_start">Start Exploring Your Path Abroad</h3>
@@ -3040,6 +3094,7 @@ document.addEventListener('DOMContentLoaded', function() {
     </script>
 </body>
 </html>
+
 
 
 
