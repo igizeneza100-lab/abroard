@@ -196,7 +196,7 @@
         /* ===== HERO SECTION with SLIDER ===== */
      .hero {
     text-align: center;
-    padding: 60px 16px 40px;
+    padding: 30px 16px 20px;
     max-width: 100%;  /* ← Changed from 1100px */
     margin: 0 auto;
     width: 100%;
@@ -3040,3 +3040,4 @@ document.addEventListener('DOMContentLoaded', function() {
     </script>
 </body>
 </html>
+
