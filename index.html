@@ -195,14 +195,14 @@ header {
   }
 }
 
-/* ===== BUTTONS ===== */
+/* ===== BUTTONS - REDESIGNED FOR MOBILE ===== */
 .cta-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.75rem;
   padding: 0.875rem 2rem;
-  border-radius: 12px;
+  border-radius: 50px;
   font-weight: 700;
   font-size: 1rem;
   border: 1px solid rgb(7, 1, 1);
@@ -210,42 +210,72 @@ header {
   transition: all 0.3s ease;
   text-decoration: none;
   white-space: nowrap;
-  box-shadow: 0 0 15px rgb(0, 0, 0);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
   position: relative;
   overflow: hidden;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
 }
 
 .cta-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 0 25px rgb(0, 0, 0);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.cta-btn:active {
+  transform: translateY(-1px);
 }
 
 .cta-primary {
-  background: #e11d48;
+  background: linear-gradient(145deg, #e11d48, #b91c3a);
   color: white;
+  border: none;
+  position: relative;
+  z-index: 1;
+}
+
+.cta-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(145deg, #b91c3a, #e11d48);
+  border-radius: 50px;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.cta-primary:hover::before {
+  opacity: 1;
 }
 
 .cta-whatsapp {
-  background: #25D366;
+  background: linear-gradient(145deg, #25D366, #128C7E);
   color: white;
+  border: none;
+  position: relative;
+  z-index: 1;
 }
 
-.cta-whatsapp:hover {
-  background: #1da851;
-}
-
-.cta-primary::before, .cta-whatsapp::before, .footer-cta-btn::before, .submit-btn::before {
+.cta-whatsapp::before {
   content: '';
   position: absolute;
-  top: -2px;
-  left: -2px;
-  right: -2px;
-  bottom: -2px;
-  background: linear-gradient(45deg, #000000, #000000, #000000);
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(145deg, #128C7E, #25D366);
+  border-radius: 50px;
   z-index: -1;
-  opacity: 0.5;
-  filter: blur(4px);
-  border-radius: 16px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.cta-whatsapp:hover::before {
+  opacity: 1;
 }
 
 .cta-buttons {
@@ -256,11 +286,33 @@ header {
   flex-wrap: wrap;
 }
 
+/* Mobile button styles - MODERN AND EYE-CATCHING */
 @media (max-width: 640px) {
+  .cta-buttons {
+    flex-direction: row;
+    gap: 0.75rem;
+    padding: 0 1rem;
+  }
+  
   .cta-btn {
-    width: 100%;
+    padding: 0.7rem 1.2rem;
+    font-size: 0.85rem;
     white-space: normal;
-    padding: 0.875rem 1.5rem;
+    min-width: 140px;
+    flex: 0 1 auto;
+    border-radius: 40px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  }
+  
+  .cta-primary, .cta-whatsapp {
+    background-size: 200% auto;
+    animation: gradientShift 3s ease infinite;
+  }
+  
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
   }
 }
 
@@ -290,15 +342,15 @@ header {
   padding: 0 1rem;
 }
 
-/* ===== SLIDER ===== */
+/* ===== SLIDER - REMOVED ROUNDED CORNERS ===== */
 .slider {
   position: relative;
   overflow: hidden;
-  border-radius: 20px;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
   max-width: 900px;
   margin: 2rem auto;
   width: 100%;
+  border-radius: 0;
 }
 
 .slides {
@@ -310,9 +362,9 @@ header {
   min-width: 100%;
   position: relative;
   border: 2px solid rgb(2, 0, 0);
-  border-radius: 20px;
   overflow: hidden;
   box-shadow: 0 0 20px rgb(255, 254, 255);
+  border-radius: 0;
 }
 
 .slide img {
@@ -320,6 +372,7 @@ header {
   height: 400px;
   object-fit: cover;
   display: block;
+  border-radius: 0;
 }
 
 .slide span {
@@ -329,11 +382,11 @@ header {
   background: rgb(0, 0, 0);
   color: #fff;
   padding: 0.5rem 1rem;
-  border-radius: 10px;
   font-size: 0.875rem;
   font-weight: 600;
   border: 1px solid rgb(0, 0, 0);
   box-shadow: 0 0 10px rgb(0, 0, 0);
+  border-radius: 0;
 }
 
 .slider-controls {
@@ -652,6 +705,25 @@ header {
   margin-top: 2rem;
 }
 
+/* FIXED: Ensure testimonials display properly on all devices */
+#dynamicTestimonials,
+#fallbackTestimonials {
+  display: none;
+}
+
+#dynamicTestimonials[style*="display: grid"],
+#fallbackTestimonials[style*="display: grid"] {
+  display: grid !important;
+}
+
+@media (max-width: 640px) {
+  #dynamicTestimonials[style*="display: grid"],
+  #fallbackTestimonials[style*="display: grid"] {
+    grid-template-columns: 1fr !important;
+    gap: 1rem;
+  }
+}
+
 .testimonial-card {
   background: white;
   border-radius: 24px;
@@ -660,6 +732,9 @@ header {
   border: 1px solid rgb(0, 0, 0);
   box-shadow: 0 0 25px rgb(0, 0, 0), inset 0 0 15px rgb(0, 0, 0);
   transition: transform 0.3s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
 .testimonial-card:hover {
@@ -671,12 +746,14 @@ header {
   font-size: 0.95rem;
   line-height: 1.6;
   margin-bottom: 1.25rem;
+  flex: 1;
 }
 
 .testimonial-author {
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  margin-top: auto;
 }
 
 .author-img {
@@ -1254,7 +1331,6 @@ footer {
 @media (max-width: 640px) {
   .section-title { margin-bottom: 0.75rem; }
   .section-subtitle { margin-bottom: 1.5rem; }
-  .cta-buttons { flex-direction: column; gap: 0.75rem; }
   .steps-grid { gap: 1rem; }
 }
 
@@ -3064,7 +3140,7 @@ function setupScrollProgress() {
 }
 
 // ============================================================================
-// DYNAMIC TESTIMONIALS FROM BACKEND
+// DYNAMIC TESTIMONIALS FROM BACKEND - FIXED FOR MOBILE
 // ============================================================================
 async function loadDynamicTestimonials() {
     console.log('🔄 Loading testimonials from backend...');
@@ -3151,7 +3227,13 @@ async function loadDynamicTestimonials() {
             console.log(`✅ Displayed ${dynamicContainer.children.length} testimonials on page`);
         } else {
             // No testimonials from API, show fallback
-            throw new Error('No testimonials from API');
+            console.log('No testimonials from API, showing fallback');
+            if (loadingEl) loadingEl.style.display = 'none';
+            dynamicContainer.style.display = 'none';
+            if (fallbackContainer) {
+                fallbackContainer.style.display = 'grid';
+                console.log('⚠️ Using fallback testimonials (3 hardcoded)');
+            }
         }
     } catch (error) {
         console.error('❌ Error loading testimonials:', error);
