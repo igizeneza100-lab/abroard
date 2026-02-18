@@ -1571,42 +1571,62 @@ footer {
 
 <!-- Success Stories -->
 <div class="success-stories">
-<h2 class="section-title" data-translate="success_stories">Success Stories</h2>
-<p class="section-subtitle" data-translate="success_subtitle">Hear from individuals who achieved their dreams abroad with our guidance.</p>
-<div class="testimonials-grid" id="dynamicTestimonials">
-<!-- Testimonials will be loaded here dynamically -->
-<div class="testimonial-card">
-<p class="testimonial-text" data-translate="testimonial_1">"TO Abroad helped me navigate the complex visa process for studying in Germany. Their guidance was precise and their support was continuous throughout my journey."</p>
-<div class="testimonial-author">
-<img src="https://randomuser.me/api/portraits/women/32.jpg" class="author-img">
-<div>
-<h4 class="author-name">Marie K.</h4>
-<p class="author-location" data-translate="location_1">Student in Berlin</p>
+    <h2 class="section-title" data-translate="success_stories">Success Stories</h2>
+    <p class="section-subtitle" data-translate="success_subtitle">Hear from individuals who achieved their dreams abroad with our guidance.</p>
+    
+    <!-- Loading indicator -->
+    <div id="testimonials-loading" style="text-align: center; padding: 2rem;">
+        <div class="spinner" style="width: 40px; height: 40px; border: 4px solid #f3f3f3; border-top: 4px solid var(--primary); border-radius: 50%; margin: 0 auto 1rem; animation: spin 1s linear infinite;"></div>
+        <p style="color: var(--muted);">Loading success stories...</p>
+    </div>
+    
+    <!-- Testimonials container (will be populated by JavaScript) -->
+    <div class="testimonials-grid" id="dynamicTestimonials" style="display: none;">
+        <!-- Testimonials will be loaded here dynamically -->
+    </div>
+    
+    <!-- Fallback testimonials (only shown if API fails) -->
+    <div class="testimonials-grid" id="fallbackTestimonials" style="display: none;">
+        <div class="testimonial-card">
+            <p class="testimonial-text" data-translate="testimonial_1">"TO Abroad helped me navigate the complex visa process for studying in Germany. Their guidance was precise and their support was continuous throughout my journey."</p>
+            <div class="testimonial-author">
+                <img src="https://randomuser.me/api/portraits/women/32.jpg" class="author-img">
+                <div>
+                    <h4 class="author-name">Marie K.</h4>
+                    <p class="author-location" data-translate="location_1">Student in Berlin</p>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-card">
+            <p class="testimonial-text" data-translate="testimonial_2">"Moving to Switzerland for work seemed impossible until I connected with TO Abroad. They provided realistic options and step-by-step guidance that made my relocation smooth."</p>
+            <div class="testimonial-author">
+                <img src="https://randomuser.me/api/portraits/men/54.jpg" class="author-img">
+                <div>
+                    <h4 class="author-name">David L.</h4>
+                    <p class="author-location" data-translate="location_2">Software Engineer in Zurich</p>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-card">
+            <p class="testimonial-text" data-translate="testimonial_3">"As a family looking to relocate, we needed comprehensive support. TO Abroad not only helped with visas but also connected us with local resources. Highly recommended!"</p>
+            <div class="testimonial-author">
+                <img src="https://randomuser.me/api/portraits/women/68.jpg" class="author-img">
+                <div>
+                    <h4 class="author-name">Sarah M.</h4>
+                    <p class="author-location" data-translate="location_3">Relocated to France</p>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
-</div>
-</div>
-<div class="testimonial-card">
-<p class="testimonial-text" data-translate="testimonial_2">"Moving to Switzerland for work seemed impossible until I connected with TO Abroad. They provided realistic options and step-by-step guidance that made my relocation smooth."</p>
-<div class="testimonial-author">
-<img src="https://randomuser.me/api/portraits/men/54.jpg" class="author-img">
-<div>
-<h4 class="author-name">David L.</h4>
-<p class="author-location" data-translate="location_2">Software Engineer in Zurich</p>
-</div>
-</div>
-</div>
-<div class="testimonial-card">
-<p class="testimonial-text" data-translate="testimonial_3">"As a family looking to relocate, we needed comprehensive support. TO Abroad not only helped with visas but also connected us with local resources. Highly recommended!"</p>
-<div class="testimonial-author">
-<img src="https://randomuser.me/api/portraits/women/68.jpg" class="author-img">
-<div>
-<h4 class="author-name">Sarah M.</h4>
-<p class="author-location" data-translate="location_3">Relocated to France</p>
-</div>
-</div>
-</div>
-</div>
-</div>
+
+<!-- Add spinner animation style -->
+<style>
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+</style>
 
 <div class="cta-buttons">
 <a href="https://wa.me/393509985488?text=Hello%20TO%20Abroad,%20I%20want%20help%20to%20go%20abroad." target="_blank" class="cta-btn cta-whatsapp">
@@ -2810,6 +2830,7 @@ document.getElementById('modalOverlay').addEventListener('click', function(e) {
 });
 
 // Setup form submission
+// Setup form submission
 function setupForm() {
   const form = document.getElementById('consultationForm');
   if (!form) return;
@@ -2833,20 +2854,40 @@ function setupForm() {
     submitBtn.innerHTML = '<span>Sending...</span>';
     submitBtn.disabled = true;
     
-    // Simulate successful submission (replace with actual API call)
-    setTimeout(() => {
+    try {
+      const response = await fetch('https://marketing.cucina656.workers.dev/submit-form', {
+        method: 'POST',
+        mode: 'cors',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData)
+      });
+      
+      const result = await response.json();
+      
+      if (result.success) {
+        alert(currentLang === 'en' 
+          ? 'Thank you! Your consultation request has been submitted successfully.' 
+          : 'Merci ! Votre demande de consultation a été soumise avec succès.');
+        form.reset();
+        closeModal();
+      } else {
+        throw new Error(result.error || 'Submission failed');
+      }
+    } catch (error) {
+      console.error('Form submission error:', error);
       alert(currentLang === 'en' 
-        ? 'Thank you! Your consultation request has been submitted successfully.' 
-        : 'Merci ! Votre demande de consultation a été soumise avec succès.');
-      form.reset();
-      closeModal();
+        ? 'Sorry, there was an error. Please try again or contact us directly.' 
+        : 'Désolé, une erreur s\'est produite. Veuillez réessayer ou nous contacter directement.');
+    } finally {
       submitBtn.innerHTML = originalText;
       submitBtn.disabled = false;
-    }, 1000);
+    }
   });
 }
-
 // Setup work with us form
+
 function setupWorkWithUsForm() {
   const form = document.getElementById('workWithUsForm');
   if (!form) return;
@@ -2869,15 +2910,35 @@ function setupWorkWithUsForm() {
     submitBtn.innerHTML = '<span>Sending...</span>';
     submitBtn.disabled = true;
     
-    // Simulate successful submission
-    setTimeout(() => {
+    try {
+      const response = await fetch('https://marketing.cucina656.workers.dev/submit-form', {
+        method: 'POST',
+        mode: 'cors',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData)
+      });
+      
+      const result = await response.json();
+      
+      if (result.success) {
+        alert(currentLang === 'en' 
+          ? 'Thank you! Your collaboration request has been submitted successfully.' 
+          : 'Merci ! Votre demande de collaboration a été soumise avec succès.');
+        form.reset();
+      } else {
+        throw new Error(result.error || 'Submission failed');
+      }
+    } catch (error) {
+      console.error('Form submission error:', error);
       alert(currentLang === 'en' 
-        ? 'Thank you! Your collaboration request has been submitted successfully.' 
-        : 'Merci ! Votre demande de collaboration a été soumise avec succès.');
-      form.reset();
+        ? 'Sorry, there was an error. Please try again or contact us directly.' 
+        : 'Désolé, une erreur s\'est produite. Veuillez réessayer ou nous contacter directement.');
+    } finally {
       submitBtn.innerHTML = originalText;
       submitBtn.disabled = false;
-    }, 1000);
+    }
   });
 }
 
@@ -2989,10 +3050,77 @@ function setupScrollProgress() {
   });
 }
 
-// Load dynamic testimonials
-function loadDynamicTestimonials() {
-  // Using static testimonials for now
-  console.log('Testimonials loaded');
+// ============================================================================
+// DYNAMIC TESTIMONIALS FROM BACKEND
+// ============================================================================
+async function loadDynamicTestimonials() {
+    console.log('🔄 Loading testimonials from backend...');
+    
+    const loadingEl = document.getElementById('testimonials-loading');
+    const dynamicContainer = document.getElementById('dynamicTestimonials');
+    const fallbackContainer = document.getElementById('fallbackTestimonials');
+    
+    if (!dynamicContainer) return;
+    
+    try {
+        // Show loading
+        if (loadingEl) loadingEl.style.display = 'block';
+        dynamicContainer.style.display = 'none';
+        if (fallbackContainer) fallbackContainer.style.display = 'none';
+        
+        // Fetch from backend API
+        const response = await fetch('https://marketing.cucina656.workers.dev/api/testimonials', {
+            method: 'GET',
+            mode: 'cors',
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
+        
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        
+        const data = await response.json();
+        console.log('✅ API response:', data);
+        
+        if (data.success && data.testimonials && data.testimonials.length > 0) {
+            // Hide loading
+            if (loadingEl) loadingEl.style.display = 'none';
+            
+            // Display dynamic testimonials
+            dynamicContainer.style.display = 'grid';
+            dynamicContainer.innerHTML = data.testimonials.map(t => `
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"${escapeHTML(t.text)}"</p>
+                    <div class="testimonial-author">
+                        <img src="${t.image_url || 'https://randomuser.me/api/portraits/lego/1.jpg'}" 
+                             class="author-img" alt="${escapeHTML(t.author)}"
+                             onerror="this.src='https://randomuser.me/api/portraits/lego/1.jpg'">
+                        <div>
+                            <h4 class="author-name">${escapeHTML(t.author)}</h4>
+                            <p class="author-location">${escapeHTML(t.role)}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            console.log(`✅ Loaded ${data.testimonials.length} testimonials from backend`);
+        } else {
+            // No testimonials from API, show fallback
+            throw new Error('No testimonials from API');
+        }
+    } catch (error) {
+        console.error('❌ Error loading testimonials:', error);
+        
+        // Hide loading, show fallback
+        if (loadingEl) loadingEl.style.display = 'none';
+        dynamicContainer.style.display = 'none';
+        if (fallbackContainer) {
+            fallbackContainer.style.display = 'grid';
+            console.log('⚠️ Using fallback testimonials');
+        }
+    }
 }
 
 // Add window click handler for closing menu
