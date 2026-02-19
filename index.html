@@ -28,8 +28,8 @@
   --card-border: #e5e7eb;
   --gradient: linear-gradient(135deg, #6d28d9 0%, #5b21b6 100%);
   --container-width: 1280px;
-  --section-spacing: 4rem;
-  --card-spacing: 2rem;
+  --section-spacing: 2.5rem; /* REDUCED from 4rem */
+  --card-spacing: 1.5rem; /* REDUCED from 2rem */
 }
 
 * {
@@ -281,7 +281,7 @@ header {
 .cta-buttons {
   display: flex;
   gap: 1rem;
-  margin: 1.5rem 0 2.5rem;
+  margin: 1.5rem 0 2rem; /* REDUCED from 2.5rem */
   justify-content: center;
   flex-wrap: wrap;
 }
@@ -319,7 +319,7 @@ header {
 /* ===== HERO SECTION ===== */
 .hero {
   text-align: center;
-  padding: 3rem 0 2rem;
+  padding: 2rem 0 1.5rem; /* REDUCED from 3rem 0 2rem */
   max-width: 900px;
   margin: 0 auto;
   width: 100%;
@@ -328,7 +328,7 @@ header {
 .hero h1 {
   font-size: clamp(2rem, 5vw, 3rem);
   font-weight: 800;
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem; /* REDUCED from 1rem */
   color: var(--text);
   line-height: 1.2;
 }
@@ -336,7 +336,7 @@ header {
 .hero p {
   color: var(--muted);
   max-width: 700px;
-  margin: 0 auto 2rem;
+  margin: 0 auto 1.5rem; /* REDUCED from 2rem */
   font-size: clamp(1rem, 2vw, 1.1rem);
   line-height: 1.6;
   padding: 0 1rem;
@@ -348,7 +348,7 @@ header {
   overflow: hidden;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
   max-width: 900px;
-  margin: 2rem auto;
+  margin: 1.5rem auto; /* REDUCED from 2rem */
   width: 100%;
   border-radius: 0;
 }
@@ -393,7 +393,7 @@ header {
   display: flex;
   justify-content: center;
   gap: 0.75rem;
-  margin-top: 1rem;
+  margin-top: 0.75rem; /* REDUCED from 1rem */
 }
 
 .slider-dot {
@@ -421,7 +421,7 @@ header {
   font-size: clamp(1.8rem, 4vw, 2.5rem);
   font-weight: 900;
   text-align: center;
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem; /* REDUCED from 1rem */
   color: var(--text);
   line-height: 1.2;
 }
@@ -432,14 +432,14 @@ header {
   font-size: clamp(1rem, 2vw, 1.1rem);
   max-width: 800px;
   font-weight: 400;
-  margin: 0 auto 2.5rem;
+  margin: 0 auto 1.5rem; /* REDUCED from 2.5rem */
   line-height: 1.6;
   padding: 0 1rem;
 }
 
 /* ===== MODERN COUNTRY CARDS ===== */
 .country-cards-section {
-  margin: 2.5rem 0 3rem;
+  margin: 2rem 0 2rem; /* REDUCED from 2.5rem 0 3rem */
   padding: 1rem 0;
   position: relative;
   max-width: 100%;
@@ -632,7 +632,7 @@ header {
   height: 4px;
   background: var(--border);
   border-radius: 2px;
-  margin: 1.5rem auto 0.5rem;
+  margin: 1rem auto 0.5rem; /* REDUCED from 1.5rem */
   max-width: 300px;
   overflow: hidden;
   position: relative;
@@ -668,7 +668,7 @@ header {
 /* ===== CONTENT SECTIONS ===== */
 .content-section {
   display: none;
-  padding: 3rem 0;
+  padding: 2rem 0; /* REDUCED from 3rem 0 */
   width: 100%;
 }
 
@@ -684,25 +684,25 @@ header {
 }
 
 @media (max-width: 640px) {
-  .content-section { padding: 2rem 0; }
+  .content-section { padding: 1.5rem 0; } /* REDUCED from 2rem */
   .section-container { padding: 0 1rem; }
 }
 
-/* ===== SUCCESS STORIES ===== */
+/* ===== SUCCESS STORIES - MODERN REDESIGN ===== */
 .success-stories {
-  padding: 3rem 1.5rem;
+  padding: 2rem 1.5rem; /* REDUCED from 3rem 1.5rem */
   background: linear-gradient(180deg, #fff, var(--soft));
   border: 2px dashed #ddd6fe;
   border-radius: 32px;
-  margin: 2.5rem auto;
+  margin: 2rem auto; /* REDUCED from 2.5rem auto */
   max-width: 1100px;
 }
 
 .testimonials-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 1.5rem;
-  margin-top: 2rem;
+  margin-top: 1.5rem; /* REDUCED from 2rem */
 }
 
 /* FIXED: Ensure testimonials display properly on all devices */
@@ -724,57 +724,119 @@ header {
   }
 }
 
+/* MODERNIZED TESTIMONIAL CARDS - Enhanced design while keeping colors */
 .testimonial-card {
   background: white;
   border-radius: 24px;
-  padding: 1.5rem;
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.08);
+  padding: 1.75rem;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1), 0 0 25px rgb(0, 0, 0), inset 0 0 10px rgb(0, 0, 0);
   border: 1px solid rgb(0, 0, 0);
-  box-shadow: 0 0 25px rgb(0, 0, 0), inset 0 0 15px rgb(0, 0, 0);
-  transition: transform 0.3s ease;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   height: 100%;
   display: flex;
   flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.testimonial-card::before {
+  content: '"';
+  position: absolute;
+  top: -20px;
+  right: 10px;
+  font-size: 8rem;
+  color: var(--primary);
+  opacity: 0.1;
+  font-family: serif;
+  line-height: 1;
+  pointer-events: none;
 }
 
 .testimonial-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 25px 45px rgb(228, 3, 3), 0 0 0 1px rgb(236, 1, 1), 0 0 30px rgba(255, 0, 30, 0.5);
+  border: 1px solid rgb(202, 9, 9);
 }
 
 .testimonial-text {
   color: var(--muted);
   font-size: 0.95rem;
-  line-height: 1.6;
-  margin-bottom: 1.25rem;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
   flex: 1;
+  position: relative;
+  z-index: 1;
+  font-style: italic;
 }
 
 .testimonial-author {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 1rem;
   margin-top: auto;
+  padding-top: 1rem;
+  border-top: 2px solid rgba(241, 32, 216, 0.2);
+  position: relative;
+  z-index: 1;
 }
 
 .author-img {
-  width: 50px;
-  height: 50px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid var(--primary);
+  border: 3px solid var(--primary);
+  box-shadow: 0 0 20px rgba(241, 32, 216, 0.5);
+  transition: transform 0.3s ease;
+}
+
+.testimonial-card:hover .author-img {
+  transform: scale(1.1);
 }
 
 .author-name {
   margin: 0;
   color: var(--text);
   font-weight: 700;
-  font-size: 1rem;
+  font-size: 1.1rem;
+  line-height: 1.3;
 }
 
 .author-location {
   margin: 0;
-  color: var(--muted);
+  color: var(--primary);
   font-size: 0.85rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.author-location::before {
+  content: "📍";
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+/* Loading spinner for testimonials */
+#testimonials-loading {
+  text-align: center;
+  padding: 1.5rem; /* REDUCED from 2rem */
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid var(--primary);
+  border-radius: 50%;
+  margin: 0 auto 1rem;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
 
 /* ===== HOW IT WORKS ===== */
@@ -782,7 +844,7 @@ header {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 1.5rem;
-  margin: 2rem 0;
+  margin: 1.5rem 0; /* REDUCED from 2rem 0 */
 }
 
 .step-card {
@@ -841,7 +903,7 @@ header {
   text-align: center;
   font-size: 1.1rem;
   line-height: 1.7;
-  margin-bottom: 2.5rem;
+  margin-bottom: 2rem; /* REDUCED from 2.5rem */
   color: var(--muted);
   max-width: 900px;
   margin-left: auto;
@@ -851,7 +913,7 @@ header {
 .services-grid {
   display: grid;
   gap: 2rem;
-  margin-bottom: 2.5rem;
+  margin-bottom: 2rem; /* REDUCED from 2.5rem */
 }
 
 .service-card {
@@ -943,15 +1005,15 @@ header {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   border-radius: 32px;
-  padding: 2.5rem;
+  padding: 2rem; /* REDUCED from 2.5rem */
   text-align: center;
-  margin: 2.5rem 0;
+  margin: 2rem 0; /* REDUCED from 2.5rem 0 */
   box-shadow: 0 12px 26px rgba(0, 0, 0, 0.08);
 }
 
 .flexibility-section h3 {
   font-size: clamp(1.5rem, 3vw, 1.8rem);
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem; /* REDUCED from 1rem */
   color: var(--text);
   line-height: 1.2;
 }
@@ -976,7 +1038,7 @@ header {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 1.5rem;
-  margin: 2rem 0;
+  margin: 1.5rem 0; /* REDUCED from 2rem 0 */
 }
 
 .support-card {
@@ -1044,16 +1106,16 @@ header {
 /* ===== FOOTER ===== */
 footer {
   background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-  padding: 3rem 1.5rem 1.5rem;
+  padding: 2.5rem 1.5rem 1.5rem; /* REDUCED from 3rem 1.5rem 1.5rem */
   color: #fff;
-  margin-top: 3rem;
+  margin-top: 2rem; /* REDUCED from 3rem */
 }
 
 .footer-container {
   max-width: var(--container-width);
   margin: 0 auto;
   display: grid;
-  gap: 2.5rem;
+  gap: 2rem; /* REDUCED from 2.5rem */
 }
 
 @media (min-width: 900px) {
@@ -1189,8 +1251,8 @@ footer {
   text-align: center;
   font-size: 0.875rem;
   color: #e9d5ff;
-  margin-top: 2rem;
-  padding-top: 2rem;
+  margin-top: 1.5rem; /* REDUCED from 2rem */
+  padding-top: 1.5rem; /* REDUCED from 2rem */
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
@@ -1329,8 +1391,8 @@ footer {
 
 /* ===== RESPONSIVE UTILITIES ===== */
 @media (max-width: 640px) {
-  .section-title { margin-bottom: 0.75rem; }
-  .section-subtitle { margin-bottom: 1.5rem; }
+  .section-title { margin-bottom: 0.5rem; } /* REDUCED */
+  .section-subtitle { margin-bottom: 1rem; } /* REDUCED from 1.5rem */
   .steps-grid { gap: 1rem; }
 }
 
@@ -1652,7 +1714,7 @@ footer {
     
     <!-- Loading indicator -->
     <div id="testimonials-loading" style="text-align: center; padding: 2rem;">
-        <div class="spinner" style="width: 40px; height: 40px; border: 4px solid #f3f3f3; border-top: 4px solid var(--primary); border-radius: 50%; margin: 0 auto 1rem; animation: spin 1s linear infinite;"></div>
+        <div class="spinner"></div>
         <p style="color: var(--muted);">Loading success stories...</p>
     </div>
     
@@ -2241,24 +2303,11 @@ We review collaboration inquiries carefully and will respond if there is a poten
 </div>
 <div class="footer-contact-section">
 <h4 data-translate="get_in_touch">Get In Touch</h4>
-<div class="contact-info">
+<div class="contact-info" id="contact-info-container">
+<!-- Contact info will be loaded dynamically from backend -->
 <div class="contact-item">
-<i class="fab fa-whatsapp"></i>
-<span>+39 350 998 5488</span>
-</div>
-<div class="contact-item">
-<i class="fas fa-envelope"></i>
-<span>info@toabroad.com</span>
-</div>
-<div class="contact-item">
-<i class="fas fa-clock"></i>
-<span data-translate="hours">Mon-Fri: 9:00 AM - 6:00 PM CET</span>
-</div>
-<div class="contact-item">
-<i class="fas fa-briefcase"></i>
-<a href="javascript:void(0);" onclick="showSection('work-with-us')" style="color: #e9d5ff; text-decoration: none; cursor: pointer;">
-<span data-translate="work_with_us">Work with Us</span>
-</a>
+<i class="fas fa-spinner fa-spin"></i>
+<span data-translate="loading_contact">Loading contact information...</span>
 </div>
 </div>
 </div>
@@ -2268,6 +2317,13 @@ We review collaboration inquiries carefully and will respond if there is a poten
 <p class="footer-disclaimer" data-translate="footer_disclaimer">Your journey abroad starts with the right guidance.</p>
 </div>
 </footer>
+
+<!-- Hidden data attributes for contact info fallback (not visible in HTML) -->
+<div style="display: none;" id="contact-data"
+     data-phone="+39 350 998 5488"
+     data-email="info@toabroad.com"
+     data-whatsapp="+39 350 998 5488">
+</div>
 
 <!-- Consultation Modal -->
 <div class="modal-overlay" id="modalOverlay">
@@ -2502,7 +2558,9 @@ stat_ranking: "Ranking",
 stat_graduate: "Graduate",
 stat_months: "Months",
 stat_approval: "Approval",
-stat_access: "Access"
+stat_access: "Access",
+// ADDED: Loading contact translation
+loading_contact: "Loading contact information..."
 },
 fr: {
 // Navigation
@@ -2620,12 +2678,6 @@ about_team: "Rencontrez Notre Équipe",
 about_team_sub: "Rencontrez nos experts consultants en visa.",
 about_final: "Des conseils clairs mènent à de meilleurs voyages.",
 about_final_desc: "Si vous souhaitez comprendre vos options et planifier votre prochaine étape, vous êtes invités à nous contacter.",
-
-
-
-
-
-
 // Additional About Section translations
 "Listen First": "Écouter d'abord",
 "Understand Your Goal": "Comprendre Votre Objectif",
@@ -2655,10 +2707,6 @@ about_final_desc: "Si vous souhaitez comprendre vos options et planifier votre p
 "Access to opportunities across multiple countries through our established connections.": "Accès à des opportunités dans plusieurs pays grâce à nos connexions établies.",
 "End-to-End Support": "Soutien de Bout en Bout",
 "From initial consultation to arrival and settlement, we're with you at every step.": "De la consultation initiale à l'arrivée et à l'installation, nous sommes avec vous à chaque étape.",
-
-
-
-
 // Contact Section
 contact_title: "Contactez-nous",
 contact_intro: "Si vous avez des questions sur le déménagement à l'étranger, la préparation ou les prochaines étapes, vous êtes invités à nous contacter.<br>Nous croyons que les conversations doivent être claires, calmes et utiles.",
@@ -2740,11 +2788,11 @@ stat_ranking: "Classement",
 stat_graduate: "Diplômé",
 stat_months: "Mois",
 stat_approval: "Approbation",
-stat_access: "Accès"
+stat_access: "Accès",
+// ADDED: Loading contact translation
+loading_contact: "Chargement des coordonnées..."
 }
 };
-
-
 
 // Helper function to escape HTML
 function escapeHTML(str) {
@@ -2761,6 +2809,91 @@ let currentLang = 'en';
 let sliderIndex = 0;
 let aboutSliderIndex = 0;
 
+// ============================================================================
+// FETCH CONTACT INFORMATION FROM BACKEND
+// ============================================================================
+async function loadContactInfo() {
+    console.log('🔄 Loading contact information from backend...');
+    
+    const contactContainer = document.getElementById('contact-info-container');
+    if (!contactContainer) return;
+    
+    try {
+        // Fetch contact info from backend
+        const response = await fetch('https://marketing.cucina656.workers.dev/api/contact-info', {
+            method: 'GET',
+            mode: 'cors',
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
+        
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        
+        const data = await response.json();
+        console.log('✅ Contact info received:', data);
+        
+        if (data.success && data.contact) {
+            // Display the contact info from backend
+            contactContainer.innerHTML = `
+                <div class="contact-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>${escapeHTML(data.contact.phone)}</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>${escapeHTML(data.contact.email)}</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <span data-translate="hours">${escapeHTML(data.contact.hours || 'Mon-Fri: 9:00 AM - 6:00 PM CET')}</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-briefcase"></i>
+                    <a href="javascript:void(0);" onclick="showSection('work-with-us')" style="color: #e9d5ff; text-decoration: none; cursor: pointer;">
+                        <span data-translate="work_with_us">Work with Us</span>
+                    </a>
+                </div>
+            `;
+        } else {
+            // Fallback to hidden data attributes
+            throw new Error('No contact data from API');
+        }
+    } catch (error) {
+        console.error('❌ Error loading contact info:', error);
+        
+        // Fallback to hidden data attributes (still not visible in HTML source)
+        const contactData = document.getElementById('contact-data');
+        if (contactData) {
+            const phone = contactData.dataset.phone || '+39 350 998 5488';
+            const email = contactData.dataset.email || 'info@toabroad.com';
+            
+            contactContainer.innerHTML = `
+                <div class="contact-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>${escapeHTML(phone)}</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>${escapeHTML(email)}</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <span data-translate="hours">Mon-Fri: 9:00 AM - 6:00 PM CET</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-briefcase"></i>
+                    <a href="javascript:void(0);" onclick="showSection('work-with-us')" style="color: #e9d5ff; text-decoration: none; cursor: pointer;">
+                        <span data-translate="work_with_us">Work with Us</span>
+                    </a>
+                </div>
+            `;
+        }
+    }
+}
+
 // Initialize when DOM loads
 document.addEventListener('DOMContentLoaded', function() {
   initSlider();
@@ -2774,6 +2907,7 @@ document.addEventListener('DOMContentLoaded', function() {
   populateWhoWeSupport();
   loadDynamicTestimonials();
   setupScrollProgress();
+  loadContactInfo(); // Load contact info from backend
 });
 
 // Initialize main slider
@@ -2919,7 +3053,6 @@ document.getElementById('modalOverlay').addEventListener('click', function(e) {
 });
 
 // Setup form submission
-// Setup form submission
 function setupForm() {
   const form = document.getElementById('consultationForm');
   if (!form) return;
@@ -2975,8 +3108,8 @@ function setupForm() {
     }
   });
 }
-// Setup work with us form
 
+// Setup work with us form
 function setupWorkWithUsForm() {
   const form = document.getElementById('workWithUsForm');
   if (!form) return;
