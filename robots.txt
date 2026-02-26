@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Allow: /images/
+Disallow: /api/
+Disallow: /private/
+
+Sitemap: https://thetoabroad.com/sitemap.xml
