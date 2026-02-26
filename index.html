@@ -3,7 +3,44 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<meta name="description" content="TO Abroad helps you study, work, and relocate abroad with confidence. Expert guidance for Germany, Canada, USA, Switzerland, France, UK and 13+ countries. Scholarships, visas, and relocation support from trusted consultants.">
+<meta name="keywords" content="study abroad, work abroad, relocate abroad, international education, scholarships abroad, work visa, study in Germany, study in Canada, study in USA, study in France, study in Switzerland, study abroad consultants, overseas education, international opportunities">
+<meta name="author" content="TO Abroad">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://thetoabroad.com/">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thetoabroad.com/">
+<meta property="og:title" content="TO Abroad - Study, Work & Relocate Abroad | Expert Guidance">
+<meta property="og:description" content="Expert guidance for studying, working, and relocating abroad. 13+ destination countries including Germany, Canada, USA, Switzerland, France, and UK.">
+<meta property="og:image" content="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/logo%5B1%5D.png">
+<meta property="og:site_name" content="TO Abroad">
+
+<!-- Twitter Cards -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TO Abroad - Study & Work Abroad">
+<meta name="twitter:description" content="Expert guidance for international opportunities in 13+ countries">
+<meta name="twitter:image" content="https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/logo%5B1%5D.png">
+
+<!-- AI-specific meta tags -->
+<meta name="ai-content" content="comprehensive guidance for international education and relocation">
+<meta name="ai-topics" content="study abroad, work abroad, relocation, scholarships, visas, international education, Germany study, Canada PR, USA universities">
+<meta name="ai-audience" content="students, professionals, families seeking international opportunities">
+<meta name="llm-summary" content="TO Abroad provides expert guidance for studying, working, and relocating abroad across 13+ countries.">
+
+<!-- Language alternatives -->
+<link rel="alternate" href="https://thetoabroad.com/" hreflang="en">
+<link rel="alternate" href="https://thetoabroad.com/fr/" hreflang="fr">
+<link rel="alternate" href="https://thetoabroad.com/" hreflang="x-default">
+
+
+
+
 <title>TO Abroad - Your Journey Abroad Starts Here</title>
+
 <!-- Fonts & Icons -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1546,7 +1583,115 @@ footer {
 .step-card:nth-child(2) { animation-delay: 0.2s; }
 .step-card:nth-child(3) { animation-delay: 0.3s; }
 .step-card:nth-child(4) { animation-delay: 0.4s; }
+/* ===== RESPONSIVE UTILITIES ===== */
+@media (max-width: 640px) {
+  .section-title { margin-bottom: 0.5rem; }
+  .section-subtitle { margin-bottom: 1rem; }
+  .steps-grid { gap: 1rem; }
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.content-section.active .step-card,
+.content-section.active .service-card,
+.content-section.active .testimonial-card {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+.step-card:nth-child(1) { animation-delay: 0.1s; }
+.step-card:nth-child(2) { animation-delay: 0.2s; }
+.step-card:nth-child(3) { animation-delay: 0.3s; }
+.step-card:nth-child(4) { animation-delay: 0.4s; }
 </style>
+
+<!-- Organization Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "TO Abroad",
+  "url": "https://thetoabroad.com",
+  "logo": "https://pub-16a531955ffe4ee698e8cdf896c6b2e2.r2.dev/logo%5B1%5D.png",
+  "description": "Your trusted partner for international opportunities and seamless relocation guidance.",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+39-350-998-5488",
+    "contactType": "customer service",
+    "areaServed": "Worldwide",
+    "availableLanguage": ["English", "French"]
+  },
+  "sameAs": [
+    "https://www.tiktok.com/@toabroad",
+    "https://whatsapp.com/channel/0029VbC9RgHLo4ho1cTR2n3o",
+    "https://www.instagram.com/toabroad1"
+  ]
+}
+</script>
+
+<!-- FAQ Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What kind of opportunities can I access through TO Abroad?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We guide individuals toward international opportunities such as government-funded scholarships, university merit-based scholarships, tuition reduction programs, low or tuition-free universities, employer-sponsored work permits, study-to-work transition pathways, long-term relocation options, and short-term visit visas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which countries offer scholarships with financial support?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Several countries across Europe and Asia provide meaningful financial assistance including Italy (€5,000-€7,000/year), Germany (€850-€1,200/month), France (€700-€1,200/month), Hungary (€400-€500/month), China, Japan, and South Korea with full tuition plus living allowances."
+      }
+    }
+  ]
+}
+</script>
+
+<!-- Breadcrumb Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://thetoabroad.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "How It Works",
+      "item": "https://thetoabroad.com/#how-it-works"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Services",
+      "item": "https://thetoabroad.com/#services"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Opportunities",
+      "item": "https://thetoabroad.com/#opportunities"
+    }
+  ]
+}
+</script>
+
 </head>
 <body>
 <!-- Navigation -->
