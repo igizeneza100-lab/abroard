@@ -1,15 +1,15 @@
 
 const CONFIG = {
-    // Worker API URL - CORRECT URL!
+   
     WORKER_URL: 'https://marketing.cucina656.workers.dev',
     
-    // Fallback URLs if Worker fails
+   
     FALLBACK_ENABLED: true,
     
-    // Timeout for API calls (10 seconds)
+   
     API_TIMEOUT: 10000,
     
-    // Debug mode
+ 
     DEBUG: true
 };
 
