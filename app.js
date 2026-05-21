@@ -1,11 +1,4 @@
-/**
- * TO ABROAD - Fixed JavaScript
- * Connects frontend site with Worker backend
- */
 
-// ============================================================================
-// CONFIGURATION - FIXED!
-// ============================================================================
 const CONFIG = {
     // Worker API URL - CORRECT URL!
     WORKER_URL: 'https://marketing.cucina656.workers.dev',
@@ -20,31 +13,24 @@ const CONFIG = {
     DEBUG: true
 };
 
-// ============================================================================
-// TRANSLATIONS (Keep your existing translations)
-// ============================================================================
+
 const translations = {
     en: {
-        // ... keep ALL your existing English translations ...
+        
     },
     fr: {
-        // ... keep ALL your existing French translations ...
+        
     }
 };
 
-// ============================================================================
-// STATE MANAGEMENT
-// ============================================================================
+
 let currentLang = 'en';
 let sliderIndex = 0;
 let aboutSliderIndex = 0;
 let testimonialsLoaded = false;
 
-// ============================================================================
-// UTILITY FUNCTIONS - FIXED!
-// ============================================================================
 
-// Enhanced fetch with timeout and error handling - FIXED WITH CORS!
+
 async function apiFetch(endpoint, options = {}) {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), CONFIG.API_TIMEOUT);
@@ -58,8 +44,8 @@ async function apiFetch(endpoint, options = {}) {
         
         const response = await fetch(url, {
             ...options,
-            mode: 'cors',  // FIX: Add CORS mode
-            credentials: 'omit',  // FIX: Don't send credentials
+            mode: 'cors', 
+            credentials: 'omit', 
             signal: controller.signal,
             headers: {
                 'Content-Type': 'application/json',
@@ -91,7 +77,7 @@ async function apiFetch(endpoint, options = {}) {
     }
 }
 
-// Escape HTML to prevent XSS
+
 function escapeHTML(str) {
     if (!str) return '';
     return str.replace(/[&<>"']/g, c =>
@@ -105,15 +91,15 @@ function escapeHTML(str) {
     );
 }
 
-// Show notification
+
 function showNotification(message, type = 'success') {
-    // Remove existing notification
+   
     const existingNotification = document.getElementById('global-notification');
     if (existingNotification) {
         existingNotification.remove();
     }
     
-    // Create notification
+    
     const notification = document.createElement('div');
     notification.id = 'global-notification';
     notification.className = `notification notification-${type}`;
@@ -124,7 +110,6 @@ function showNotification(message, type = 'success') {
         </div>
     `;
     
-    // Add styles if not already present
     if (!document.querySelector('#notification-styles')) {
         const styles = document.createElement('style');
         styles.id = 'notification-styles';
@@ -165,23 +150,21 @@ function showNotification(message, type = 'success') {
     
     document.body.appendChild(notification);
     
-    // Auto remove after 5 seconds
+  
     setTimeout(() => {
         notification.style.animation = 'slideOut 0.3s ease-out';
         setTimeout(() => notification.remove(), 300);
     }, 5000);
     
-    // Close button
+  
     notification.querySelector('.notification-close').addEventListener('click', () => {
         notification.remove();
     });
 }
 
-// ============================================================================
-// CORE SITE FUNCTIONALITY (Keep your existing functions)
-// ============================================================================
 
-// Initialize slider
+
+
 function initSlider() {
     const slides = document.getElementById('slides');
     const dotsContainer = document.getElementById('sliderDots');
@@ -199,7 +182,6 @@ function initSlider() {
         dotsContainer.appendChild(dot);
     }
     
-    // Auto-slide every 4 seconds
     setInterval(() => {
         sliderIndex = (sliderIndex + 1) % slideCount;
         updateSlider();
@@ -230,7 +212,6 @@ function updateSlider() {
     });
 }
 
-// Country cards scrolling
 function scrollCards(amount) {
     const container = document.getElementById('countryCards');
     if (container) {
@@ -241,7 +222,7 @@ function scrollCards(amount) {
     }
 }
 
-// Toggle mobile menu
+
 function toggleMenu() {
     const menu = document.getElementById('menu');
     if (menu.style.display === 'flex') {
@@ -251,34 +232,27 @@ function toggleMenu() {
     }
 }
 
-// Show section
+
 function showSection(sectionId) {
-    // Hide all sections
+  
     document.querySelectorAll('.content-section').forEach(section => {
         section.classList.remove('active');
     });
     
-    // Show target section
+    
     const targetSection = document.getElementById(sectionId);
     if (targetSection) {
         targetSection.classList.add('active');
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     
-    // Close mobile menu
     document.getElementById('menu').style.display = 'none';
     
-    // Load testimonials when viewing success stories
     if (sectionId === 'home' && !testimonialsLoaded) {
         loadTestimonials();
     }
 }
 
-// ============================================================================
-// WORKER API INTEGRATION - FIXED!
-// ============================================================================
-
-// Load testimonials from Worker - FIXED!
 async function loadTestimonials() {
     console.log('🔄 Loading testimonials from backend...');
     
@@ -302,7 +276,6 @@ async function loadTestimonials() {
     }
 }
 
-// Update testimonials UI with data from Worker - COMPLETED!
 function updateTestimonialsUI(testimonials) {
     const testimonialsGrid = document.querySelector('.testimonials-grid');
     if (!testimonialsGrid) {
@@ -329,7 +302,7 @@ function updateTestimonialsUI(testimonials) {
     console.log('✅ Updated testimonials UI');
 }
 
-// Fallback to hardcoded testimonials
+
 function useHardcodedTestimonials() {
     const testimonialsGrid = document.querySelector('.testimonials-grid');
     if (!testimonialsGrid) return;
@@ -368,7 +341,7 @@ function useHardcodedTestimonials() {
     `;
 }
 
-// Submit consultation form - FIXED!
+
 async function submitConsultationForm(formData) {
     try {
         console.log('📤 Submitting consultation form:', formData);
@@ -389,7 +362,7 @@ async function submitConsultationForm(formData) {
     }
 }
 
-// Submit work with us form - FIXED!
+
 async function submitWorkWithUsForm(formData) {
     try {
         console.log('📤 Submitting work with us form:', formData);
@@ -410,11 +383,9 @@ async function submitWorkWithUsForm(formData) {
     }
 }
 
-// ============================================================================
-// FORM SETUP - UPDATED!
-// ============================================================================
 
-// Setup consultation form
+
+
 function setupForm() {
     const form = document.getElementById('consultationForm');
     if (!form) {
@@ -437,7 +408,7 @@ function setupForm() {
             message: form.message.value || ''
         };
         
-        // Basic validation
+     
         if (!formData.fullName || !formData.email) {
             showNotification(translations[currentLang].form_required, 'error');
             return;
@@ -446,11 +417,11 @@ function setupForm() {
         const submitBtn = form.querySelector('.submit-btn');
         const originalText = submitBtn.innerHTML;
         
-        // Show loading
+      
         submitBtn.disabled = true;
         submitBtn.innerHTML = `<span>${translations[currentLang].submitting}</span>`;
         
-        // Submit to backend
+        
         const result = await submitConsultationForm(formData);
         
         if (result.success) {
@@ -461,13 +432,13 @@ function setupForm() {
             showNotification(`${translations[currentLang].error_submission}: ${result.error || ''}`, 'error');
         }
         
-        // Reset button
+       
         submitBtn.disabled = false;
         submitBtn.innerHTML = originalText;
     });
 }
 
-// Setup work with us form
+
 function setupWorkWithUsForm() {
     const form = document.getElementById('workWithUsForm');
     if (!form) {
@@ -488,7 +459,7 @@ function setupWorkWithUsForm() {
             message: form.message.value
         };
         
-        // Basic validation
+    
         if (!formData.fullName || !formData.email) {
             showNotification(translations[currentLang].form_required, 'error');
             return;
@@ -514,19 +485,15 @@ function setupWorkWithUsForm() {
     });
 }
 
-// ============================================================================
-// INITIALIZATION - FIXED!
-// ============================================================================
 
-// Initialize when DOM loads
 document.addEventListener('DOMContentLoaded', function() {
 
     console.log('🚀 Initializing TO Abroad site...');
     
-    // Initialize core functionality
+    
     initSlider();
     
-    // Setup navigation
+ 
     const menuLinks = document.querySelectorAll('.menu a, .footer-links a');
     menuLinks.forEach(link => {
         link.addEventListener('click', function(e) {
@@ -537,14 +504,14 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
     
-    // Setup language switcher
+  
     const langButtons = document.querySelectorAll('.lang-btn');
     langButtons.forEach(btn => {
         btn.addEventListener('click', function() {
             const lang = this.getAttribute('data-lang');
             currentLang = lang;
             
-            // Update translations
+          
             const langData = translations[currentLang];
             document.querySelectorAll('[data-translate]').forEach(element => {
                 const key = element.getAttribute('data-translate');
@@ -562,14 +529,13 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
     
-    // Setup forms with API integration
+  
     setupForm();
     setupWorkWithUsForm();
     
-    // Load testimonials from API
+   
     loadTestimonials();
     
-    // Setup country cards scrolling
     const container = document.getElementById('countryCards');
     const progressBar = document.getElementById('scrollProgress');
     
@@ -580,7 +546,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
     
-    // Setup scroll arrows
+
     document.querySelectorAll('.scroll-indicator').forEach(indicator => {
         indicator.addEventListener('click', function() {
             const direction = this.classList.contains('scroll-left') ? -1 : 1;
@@ -588,7 +554,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
     
-    // Modal functions
+    
     window.openModal = function() {
         document.getElementById('modalOverlay').style.display = 'flex';
     };
@@ -597,7 +563,7 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('modalOverlay').style.display = 'none';
     };
     
-    // Close modal when clicking outside
+    
     document.getElementById('modalOverlay').addEventListener('click', function(e) {
         if (e.target === this) {
             closeModal();
